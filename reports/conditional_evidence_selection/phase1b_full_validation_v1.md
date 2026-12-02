@@ -1,6 +1,6 @@
 # Phase 1B: Full Validation of Conditional Removability
 
-Status: Seed 0 and Seed 1 completed; Seed 2 intentionally not started.
+Status: Seed 0, Seed 1, and Seed 2 completed; Phase 1B stopped after the planned three-seed validation.
 
 Branch base: `598e6ed` (`research/conditional-evidence-selection-m4-m5-smoke-v2`)
 
@@ -200,34 +200,98 @@ time was `0.1300 s` for Seed 0 and `0.1365 s` for Seed 1. M4 was `0.0145 s`
 and `0.0091 s`, respectively. The exact ratio is affected by timing noise and
 GPU state, but M5 remains roughly an order of magnitude more expensive.
 
+## Seed 2 and final three-seed comparison
+
+Seed 2 output is isolated under `seed_2_full/`. Its raw files include the
+complete `predictions.csv`, `prediction_preservation_per_wsi.csv`,
+`m5_vs_m4_paired_effects_per_wsi.csv`, manifest, timing tables, ranking tables,
+plots, and run log. The final three-seed tables are isolated under
+`cross_seed_summary_3seed/`; the earlier two-seed directory is preserved.
+
+Integrity:
+
+- All three seeds processed the same 54 WSI IDs.
+- All three used the same five budgets and 5% removal batch.
+- LOO passed for 54/54 WSI in every seed.
+- Maximum absolute LOO probability errors were `1.192e-7` (Seed 0) and
+  `1.788e-7` (Seeds 1 and 2).
+- All three manifests record `partition=val` and `test_data_accessed=false`.
+- The three Teacher checkpoints load into the same Gated-ABMIL structure with
+  263,553 parameters and identical state-key/shape sets.
+- HPC contains the nested `prediction_preservation/` files for Seeds 0 and 1;
+  no rerun was needed. The GitHub-root per-WSI CSVs were compared row-by-row
+  against those nested files and matched exactly, including numeric values.
+
+Three-seed ranking Mean ± SD:
+
+| Retained budget | Spearman | Kendall | Top-K overlap |
+|---:|---:|---:|---:|
+| 1% | 0.628 ± 0.019 | 0.519 ± 0.014 | 0.576 ± 0.008 |
+| 5% | 0.564 ± 0.032 | 0.471 ± 0.032 | 0.298 ± 0.022 |
+| 10% | 0.452 ± 0.023 | 0.384 ± 0.028 | 0.227 ± 0.026 |
+| 20% | 0.356 ± 0.024 | 0.311 ± 0.030 | 0.221 ± 0.024 |
+| 40% | 0.281 ± 0.031 | 0.250 ± 0.033 | 0.326 ± 0.025 |
+
+The decreasing Spearman/Kendall trend is stable across all three seeds. The
+Top-K overlap has the same low-overlap region around 10–20% and a partial
+rebound at 40%, so the phenomenon is not a simple monotonic ranking collapse.
+
+Three-seed M4/M5 Teacher-preservation Mean ± SD for mean absolute probability
+drift is:
+
+| Retained budget | M4 | M5 |
+|---:|---:|---:|
+| 1% | 0.0496 ± 0.0163 | 0.0360 ± 0.0108 |
+| 5% | 0.0319 ± 0.0114 | 0.0212 ± 0.0052 |
+| 10% | 0.0245 ± 0.0074 | 0.0185 ± 0.0044 |
+| 20% | 0.0163 ± 0.0034 | 0.0151 ± 0.0037 |
+| 40% | 0.0090 ± 0.0016 | 0.0105 ± 0.0026 |
+
+The M5 advantage is consistent in the mean at 1–20%, strongest at 1–5%, and
+reverses at 40%. Per-seed WSI-level Bootstrap CIs are stored in each
+`m5_vs_m4_paired_effects_bootstrap.csv`; the three-seed Mean ± SD of the
+per-seed estimates is in `cross_seed_paired_effects_mean_std.csv`. This is a
+summary of per-seed effects, not a pooled-patch confidence interval.
+
+Classification remains close to saturated. Across three seeds, M4 AUROC is
+`0.9995 ± 0.0008` at 1%/5% and `1.0 ± 0.0` at 10–40%; M5 AUROC is `1.0 ± 0.0`
+at every budget. M5 has slightly better low-budget accuracy than M4 because
+Seed 2 has four false positives for M4 at 1%/5%, but this is not a robust
+pathology-evidence result. No XML/Mask lesion metric was computed.
+
+Mean selection time across the three seeds was `0.0115 ± 0.0027 s` for M4 and
+`0.1394 ± 0.0112 s` for M5 per method-budget row. The exact M5/M4 ratio varies
+with GPU timing state, but the dynamic method consistently costs about an order
+of magnitude more.
+
 ## Current Go/No-Go interpretation
 
 ### Phenomenon
 
-**Cross-Seed provisional Go.** Seed 0 and Seed 1 both show substantial
-static/dynamic ranking disagreement, with mean Spearman decreasing from about
-0.62 at 1% retained budget to about 0.26 at 40%. Kendall and Top-K overlap
-show the same broad direction. This supports completing the pre-specified
-cross-seed audit with Seed 2.
+**Go for the phenomenon, with bounded interpretation.** All three seeds show
+substantial static/dynamic ranking disagreement, with mean Spearman decreasing
+from `0.628 ± 0.019` at 1% retained budget to `0.281 ± 0.031` at 40%.
+Kendall follows the same direction. This is stable evidence for conditional
+ranking change in the frozen-feature/Gated-ABMIL diagnostic.
 
 ### Utility
 
 **Partially supported for Teacher preservation, not for pathology evidence.**
-Both seeds have saturated M4/M5 classification metrics: AUROC 1.0, AUPRC 1.0,
-accuracy 0.9815, F1 0.9778, and sensitivity at 95% specificity 1.0. M5 has
-lower mean absolute probability drift than M4 at 1% and 5% in both seeds. The
-WSI-level paired bootstrap for Seed 1 gives M5−M4 drift differences of
-`-0.00692` (95% CI `[-0.01092, -0.00403]`) at 1% and `-0.00335`
-(`[−0.00670, −0.00090]`) at 5%; the 10% and larger-budget intervals include
-zero. Seed 0 shows the same low-budget direction, but the high-budget effect
-reverses. There is still no independently validated lesion evidence metric.
+Across three seeds, M5 has lower mean absolute probability drift than M4 at
+1–20%, with the clearest and most stable paired effects at 1% and 5%; the
+advantage reverses at 40%. Classification is saturated or nearly saturated,
+and no independently validated lesion evidence metric exists. Therefore the
+utility result is a Teacher-preservation signal, not proof of better pathology
+evidence retention.
 
 ### Method / Router
 
-**No-Go for now.** Do not develop a Router yet. Seed 2 is still required for
-the planned three-seed stability check. If the phenomenon and utility survive,
-a later Student Aggregator experiment is still required before claiming a
-complete method.
+**No-Go for Router development.** The phenomenon is supported, but the current
+utility evidence is limited to frozen-Teacher prediction preservation and the
+classification set is saturated. A later Student Aggregator experiment,
+independently verified lesion mapping, and the planned novelty checks against
+CoRePrune, DeCo-MIL, CICS, and related dynamic selection work are still
+required before claiming a complete method.
 Novelty must also be checked explicitly against CoRePrune, DeCo-MIL, CICS, and
 other dynamic or context-conditioned selection work; conditional reranking
 alone must not be called an original contribution.
@@ -245,28 +309,21 @@ Git branch/commit and checked by SHA-256 on the actual HPC files:
 | Phase 1B `analyze_phase1b.py` | `2e75cceebad0c45a4938c6d751e43cc655a82615952fdec8df3e0d4cb0d20d77` |
 | Phase 1B `summarize_sensitivity.py` | recorded with the branch commit |
 | Phase 1B `paired_effects.py` | `5c72c6435dfa0849f40c35b3007d55700dd9712c0a26277b39542341e5787ff0` |
-| Phase 1B `compare_seeds.py` | `659162506200533460f48c1cfea5fd1ee54405dc52c0b9eb00d1183efb1de736` |
+| Phase 1B `compare_seeds.py` | `6a70ea0b06f0f9aa042d798305350e68e5f6b1463cca625f2523fcf4f5c3e258` |
 | `configs/experiments/abmil_gated.yaml` | `e4acc625c2dd559d3db5ddbd113310c49d4a5a58fdf1f0f1b1a3e3a10a002b18` |
 | `data/splits/seed1234.csv` | `dd07e2e746c88effb7b74b3e71df3257a986b936a3a166717042a7e9ebe7710e` |
 | Seed 0 Teacher checkpoint | `c18507b582ddd2eeb949814f6034395260ebcda2e1005e7d1d370e57df5fa50d` |
+| Seed 2 Teacher checkpoint | `b1b96240f7213407564cad35b1102cbaf0dd2e3eae659d9ac60c98a2850cb01a` |
 
 The previous v2 branch and its outputs remain untouched. The first failed
 full-run command only created an empty `seed_0/run.log` directory and was
 retained separately as a command-layer failure record; the successful output
 is isolated under `seed_0_full`.
 
-## Next command, after user confirmation
+## Next gate
 
-Do not run this automatically in the current phase. After confirmation, run
-the same command with Seed 2's existing checkpoint and a new output directory:
-
-```text
-.venv/bin/python experiments/conditional_evidence_selection/full-validation-v1/runner.py \
-  --project-root /data2/lyt/WSI-MIL-Resarch \
-  --config configs/experiments/abmil_gated.yaml \
-  --checkpoint outputs/camelyon16_uni/gated_abmil/seed_2/checkpoint_best.pt \
-  --partition val --max-wsis 0 --seed 2 \
-  --removal-batch-fraction 0.05 \
-  --output-dir experiments/conditional_evidence_selection/full-validation-v1/seed_2_full
-```
+Phase 1B is complete and no further experiment was started automatically.
+The next decision is whether to pursue annotation acquisition/round-trip
+validation and a Student Aggregator diagnostic. Router development remains
+paused pending that decision.
 

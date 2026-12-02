@@ -42,6 +42,35 @@ def main() -> None:
     paired.to_csv(args.output_dir / "cross_seed_paired_effects_bootstrap.csv", index=False)
     timing.to_csv(args.output_dir / "cross_seed_timing.csv", index=False)
 
+    preservation_columns = [
+        "mean_absolute_probability_difference",
+        "mean_signed_probability_drift",
+        "prediction_flip_rate",
+        "mean_absolute_logit_difference",
+    ]
+    preservation_summary = preservation.groupby(["method", "budget"])[preservation_columns].agg(["mean", "std"]).reset_index()
+    preservation_summary.columns = [
+        "method", "budget",
+        *[f"{column}_{stat}" for column in preservation_columns for stat in ("mean", "std")],
+    ]
+    preservation_summary.to_csv(args.output_dir / "cross_seed_prediction_preservation_mean_std.csv", index=False)
+
+    paired_columns = ["mean_delta_m5_minus_m4", "bootstrap_ci95_low", "bootstrap_ci95_high"]
+    paired_summary = paired.groupby(["metric", "budget"])[paired_columns].agg(["mean", "std"]).reset_index()
+    paired_summary.columns = [
+        "metric", "budget",
+        *[f"{column}_{stat}" for column in paired_columns for stat in ("mean", "std")],
+    ]
+    paired_summary.to_csv(args.output_dir / "cross_seed_paired_effects_mean_std.csv", index=False)
+
+    timing_columns = ["mean_selection_seconds", "mean_subset_inference_seconds", "mean_total_seconds"]
+    timing_summary = timing.groupby("method")[timing_columns].agg(["mean", "std"]).reset_index()
+    timing_summary.columns = [
+        "method",
+        *[f"{column}_{stat}" for column in timing_columns for stat in ("mean", "std")],
+    ]
+    timing_summary.to_csv(args.output_dir / "cross_seed_timing_mean_std.csv", index=False)
+
     keep_metrics = ["auroc", "auprc", "accuracy", "f1", "sensitivity_at_95_specificity"]
     metric_summary = metrics.groupby(["method", "budget"])[keep_metrics].agg(["mean", "std"]).reset_index()
     metric_summary.columns = [

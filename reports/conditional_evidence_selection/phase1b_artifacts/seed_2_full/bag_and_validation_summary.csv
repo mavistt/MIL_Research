@@ -1,0 +1,2 @@
+wsi_count,min_bag_size,median_bag_size,mean_bag_size,max_bag_size,loo_all_passed
+54,296,9084.0,9075.296296296296,24270,True
