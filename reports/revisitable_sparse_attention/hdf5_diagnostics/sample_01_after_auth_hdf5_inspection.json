@@ -1,0 +1,32 @@
+{
+  "file": "experiments/revisitable_sparse_attention/dataset_feature_audit/diagnostics/sample_01_after_auth/hf_download/TCGA/TCGA-LUAD/TCGA-05-4384-01Z-00-DX1.CA68BF29-BBE3-4C8E-B48B-554431A9EE13.h5",
+  "size_bytes": 394696,
+  "sha256": "bdd9a1debb27bb99d000f64f42be5a55b411d3f36dd41e8bb67bf6a87642e94f",
+  "datasets": {
+    "coords": {
+      "shape": [
+        62,
+        2
+      ],
+      "dtype": "int64"
+    },
+    "features": {
+      "shape": [
+        62,
+        1536
+      ],
+      "dtype": "float32"
+    }
+  },
+  "attributes": {},
+  "features": {
+    "empty": false,
+    "finite": true,
+    "min": -1.8892995119094849,
+    "max": 1.895327091217041
+  },
+  "coordinates": {
+    "finite": true,
+    "shape_matches_features": true
+  }
+}

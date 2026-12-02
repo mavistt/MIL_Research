@@ -1,0 +1,139 @@
+{
+  "repo_id": "sofieneb/uni2h_features",
+  "filename": "TCGA/TCGA-KIRC/TCGA-A3-3365-01Z-00-DX1.dc5b8d77-b5ba-47c8-b536-a8f1ed458ed3.h5",
+  "resolve_url": "https://huggingface.co/datasets/sofieneb/uni2h_features/resolve/main/TCGA/TCGA-KIRC/TCGA-A3-3365-01Z-00-DX1.dc5b8d77-b5ba-47c8-b536-a8f1ed458ed3.h5",
+  "http": {
+    "status_code": 401,
+    "url": "https://huggingface.co/datasets/sofieneb/uni2h_features/resolve/main/TCGA/TCGA-KIRC/TCGA-A3-3365-01Z-00-DX1.dc5b8d77-b5ba-47c8-b536-a8f1ed458ed3.h5",
+    "effective_url": "https://huggingface.co/datasets/sofieneb/uni2h_features/resolve/main/TCGA/TCGA-KIRC/TCGA-A3-3365-01Z-00-DX1.dc5b8d77-b5ba-47c8-b536-a8f1ed458ed3.h5",
+    "effective_hostname": "huggingface.co",
+    "redirect_count": 0,
+    "history": [],
+    "headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "x-request-id": "Root=1-6b103234-0067cf71476abe506e37e4d8",
+      "x-error-code": "GatedRepo",
+      "x-error-message": "Access to dataset sofieneb/uni2h_features is restricted. You must have access to it and be authenticated to access it. Please log in.",
+      "www-authenticate": "Bearer realm=\"Authentication required\", charset=\"UTF-8\""
+    }
+  },
+  "connectivity": [
+    {
+      "hostname": "huggingface.co",
+      "dns_addresses": [
+        "2600:9000:2014:2a00:17:b174:6d00:93a1",
+        "2600:9000:2014:3600:17:b174:6d00:93a1",
+        "2600:9000:2014:4800:17:b174:6d00:93a1",
+        "2600:9000:2014:7400:17:b174:6d00:93a1",
+        "2600:9000:2014:7600:17:b174:6d00:93a1",
+        "2600:9000:2014:8200:17:b174:6d00:93a1",
+        "2600:9000:2014:c000:17:b174:6d00:93a1",
+        "2600:9000:2014:e00:17:b174:6d00:93a1",
+        "54.230.70.111",
+        "54.230.70.2",
+        "54.230.70.79",
+        "54.230.70.81"
+      ],
+      "tcp443_failures": [
+        {
+          "address": "2600:9000:2014:2a00:17:b174:6d00:93a1",
+          "exception_type": "OSError",
+          "message": "[Errno 101] Network is unreachable"
+        },
+        {
+          "address": "2600:9000:2014:3600:17:b174:6d00:93a1",
+          "exception_type": "OSError",
+          "message": "[Errno 101] Network is unreachable"
+        },
+        {
+          "address": "2600:9000:2014:4800:17:b174:6d00:93a1",
+          "exception_type": "OSError",
+          "message": "[Errno 101] Network is unreachable"
+        },
+        {
+          "address": "2600:9000:2014:7400:17:b174:6d00:93a1",
+          "exception_type": "OSError",
+          "message": "[Errno 101] Network is unreachable"
+        },
+        {
+          "address": "2600:9000:2014:7600:17:b174:6d00:93a1",
+          "exception_type": "OSError",
+          "message": "[Errno 101] Network is unreachable"
+        },
+        {
+          "address": "2600:9000:2014:8200:17:b174:6d00:93a1",
+          "exception_type": "OSError",
+          "message": "[Errno 101] Network is unreachable"
+        },
+        {
+          "address": "2600:9000:2014:c000:17:b174:6d00:93a1",
+          "exception_type": "OSError",
+          "message": "[Errno 101] Network is unreachable"
+        },
+        {
+          "address": "2600:9000:2014:e00:17:b174:6d00:93a1",
+          "exception_type": "OSError",
+          "message": "[Errno 101] Network is unreachable"
+        }
+      ],
+      "tcp443_success": [
+        "54.230.70.111",
+        "54.230.70.2",
+        "54.230.70.79",
+        "54.230.70.81"
+      ]
+    },
+    {
+      "hostname": "cas-server.xethub.hf.co",
+      "dns_addresses": [
+        "100.24.150.232",
+        "32.195.143.19",
+        "32.197.143.174",
+        "32.202.51.28",
+        "34.234.194.159",
+        "44.211.101.246",
+        "54.156.27.1",
+        "54.166.44.8"
+      ],
+      "tcp443_success": [
+        "100.24.150.232",
+        "32.195.143.19",
+        "32.197.143.174",
+        "32.202.51.28",
+        "34.234.194.159",
+        "44.211.101.246",
+        "54.156.27.1",
+        "54.166.44.8"
+      ]
+    },
+    {
+      "hostname": "transfer.xethub.hf.co",
+      "dns_addresses": [
+        "3.175.214.3",
+        "3.175.214.55",
+        "3.175.214.6",
+        "3.175.214.67"
+      ],
+      "tcp443_success": [
+        "3.175.214.3",
+        "3.175.214.55",
+        "3.175.214.6",
+        "3.175.214.67"
+      ]
+    }
+  ],
+  "hf_hub_download": {
+    "status": "failure",
+    "exception_type": "GatedRepoError",
+    "exception_message": "401 Client Error. (Request ID: Root=1-6b103236-693e716d0c27939f69dece22;288a623e-dedd-4720-b1f1-1b333a7f2d98)\n\nCannot access gated repo for url https://huggingface.co/datasets/sofieneb/uni2h_features/resolve/main/TCGA/TCGA-KIRC/TCGA-A3-3365-01Z-00-DX1.dc5b8d77-b5ba-47c8-b536-a8f1ed458ed3.h5.\nAccess to dataset sofieneb/uni2h_features is restricted. You must have access to it and be authenticated to access it. Please log in.",
+    "status_code": 401,
+    "request_url": "https://huggingface.co/datasets/sofieneb/uni2h_features/resolve/main/TCGA/TCGA-KIRC/TCGA-A3-3365-01Z-00-DX1.dc5b8d77-b5ba-47c8-b536-a8f1ed458ed3.h5",
+    "response_headers": {
+      "content-type": "text/plain; charset=utf-8",
+      "x-request-id": "Root=1-6b103236-693e716d0c27939f69dece22;288a623e-dedd-4720-b1f1-1b333a7f2d98",
+      "x-error-code": "GatedRepo",
+      "x-error-message": "Access to dataset sofieneb/uni2h_features is restricted. You must have access to it and be authenticated to access it. Please log in.",
+      "www-authenticate": "Bearer realm=\"Authentication required\", charset=\"UTF-8\""
+    }
+  }
+}
