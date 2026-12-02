@@ -6,7 +6,7 @@
 - **Date:** 2026-12-02 Asia/Shanghai
 - **Branch:** research/conditional-evidence-selection-m4-m5-smoke-v2
 - **Experiment code commit:** 59fc046
-- **Report commit:** pending
+- **Report commit:** 826fd94
 - **Parent v1 commit preserved:** 25b1fe2
 - **Scientific interpretation:** Smoke Test validates implementation and numerical consistency only; it does not establish the research hypothesis.
 
