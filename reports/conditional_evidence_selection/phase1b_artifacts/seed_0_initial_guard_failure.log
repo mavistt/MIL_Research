@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/data2/lyt/WSI-MIL-Resarch/experiments/conditional_evidence_selection/full-validation-v1/runner.py", line 26, in <module>
+    main()
+  File "/data2/lyt/WSI-MIL-Resarch/experiments/conditional_evidence_selection/full-validation-v1/runner.py", line 22, in main
+    module.main()
+  File "/data2/lyt/WSI-MIL-Resarch/experiments/conditional_evidence_selection/m4-m5-diagnostic-smoke-v2/diagnostic.py", line 414, in main
+    raise FileExistsError(f"Refusing to mix with existing attempt output: {output}")
+FileExistsError: Refusing to mix with existing attempt output: /data2/lyt/WSI-MIL-Resarch/experiments/conditional_evidence_selection/full-validation-v1/seed_0
