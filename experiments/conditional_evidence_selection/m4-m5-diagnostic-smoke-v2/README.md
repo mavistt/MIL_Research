@@ -21,7 +21,7 @@ python experiments/conditional_evidence_selection/m4-m5-diagnostic-smoke-v2/diag
   --partition val \
   --max-wsis 8 \
   --seed 0 \
-  --output-dir experiments/conditional_evidence_selection/m4-m5-diagnostic-smoke-v2/outputs/val_seed_0_n8
+  --output-dir experiments/conditional_evidence_selection/m4-m5-diagnostic-smoke-v2/outputs/val_seed_0_n8_sync_timing
 
 The script refuses test as a selection partition and refuses to reuse a
 non-empty output directory. XML/Mask lesion metrics are intentionally not

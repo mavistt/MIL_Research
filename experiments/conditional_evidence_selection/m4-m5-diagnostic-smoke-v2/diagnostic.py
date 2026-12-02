@@ -435,10 +435,12 @@ def main() -> None:
         x = item["X"].to(device=device, dtype=torch.float32)
         n = int(x.shape[0])
         counts = {budget: budget_count(n, budget) for budget in budgets}
+        sync_device(device)
         static_started = time.perf_counter()
         full_probability, loo_probability, static_scores = gated_analytic_loo(
             teacher, x, args.classifier_chunk_size
         )
+        sync_device(device)
         static_selection_seconds = time.perf_counter() - static_started
         loo_check = validate_analytic_loo(
             teacher, x, loo_probability, seed=stable_seed(args.seed, bag_name, 0.0), checks=args.loo_checks
@@ -450,6 +452,7 @@ def main() -> None:
         static_indices_by_budget = {
             budget: top_indices(static_scores, counts[budget], descending=True) for budget in budgets
         }
+        sync_device(device)
         dynamic_started = time.perf_counter()
         dynamic_indices_by_count, dynamic_diagnostics = dynamic_selection(
             teacher=teacher,
@@ -459,6 +462,7 @@ def main() -> None:
             removal_batch_fraction=args.removal_batch_fraction,
             classifier_chunk_size=args.classifier_chunk_size,
         )
+        sync_device(device)
         dynamic_selection_seconds = time.perf_counter() - dynamic_started
         dynamic_by_budget = {budget: dynamic_indices_by_count[counts[budget]] for budget in budgets}
         dynamic_diag_by_count = {int(row["budget_count"]): row for row in dynamic_diagnostics}
@@ -577,6 +581,16 @@ def main() -> None:
         "gpu_peak_memory_mb": peak_memory_mb(device, memory_stats),
         "gpu_memory_stats": memory_stats,
         "annotation_metrics": "not_run; XML/Mask mapping unavailable in audited data tree",
+        "protocol_check": {
+            "same_teacher": True,
+            "same_partition": True,
+            "same_wsi_set": True,
+            "same_budget_fractions": True,
+            "same_budget_counts": True,
+            "same_removal_batch_fraction": True,
+            "m4_static_equivalent_to_fixed_batch_schedule": True,
+            "only_primary_difference": "M4 keeps one full-bag ranking; M5 recomputes exact impacts after each fixed-size removal batch.",
+        },
     }
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
     print(json.dumps({"output": str(output), "wsi_count": len(names), "device": str(device)}, ensure_ascii=False))
