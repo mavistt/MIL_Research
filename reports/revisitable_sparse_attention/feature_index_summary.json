@@ -1,0 +1,387 @@
+{
+  "target_cohorts": [
+    "TCGA-LUAD",
+    "TCGA-LUSC",
+    "TCGA-KICH",
+    "TCGA-KIRC",
+    "TCGA-KIRP"
+  ],
+  "hdf5_sample_audit": {
+    "status": "blocked_by_huggingface_dataset_access_gate",
+    "attempted": true,
+    "payloads_downloaded": 0,
+    "not_claimed": [
+      "HDF5 integrity",
+      "dataset shapes",
+      "attributes",
+      "patch counts",
+      "NaN/Inf scan",
+      "empty bags"
+    ]
+  },
+  "sources": {
+    "UNI2-h": {
+      "repo": "sofieneb/uni2h_features",
+      "h5_count": 11803,
+      "groups": {
+        "CPTAC/CPTAC_BRCA": {
+          "count": 112,
+          "bytes": 4452559808
+        },
+        "CPTAC/CPTAC_CCRCC": {
+          "count": 244,
+          "bytes": 8109197088
+        },
+        "CPTAC/CPTAC_COAD": {
+          "count": 98,
+          "bytes": 3457085792
+        },
+        "CPTAC/CPTAC_GBM": {
+          "count": 243,
+          "bytes": 5086437192
+        },
+        "CPTAC/CPTAC_HNSCC": {
+          "count": 259,
+          "bytes": 7859371192
+        },
+        "CPTAC/CPTAC_LSCC": {
+          "count": 304,
+          "bytes": 11284774112
+        },
+        "CPTAC/CPTAC_LUAD": {
+          "count": 326,
+          "bytes": 16830071648
+        },
+        "CPTAC/CPTAC_PDA": {
+          "count": 242,
+          "bytes": 4087002560
+        },
+        "CPTAC/CPTAC_UCEC": {
+          "count": 93,
+          "bytes": 1935785848
+        },
+        "TCGA/TCGA-ACC": {
+          "count": 227,
+          "bytes": 26221503944
+        },
+        "TCGA/TCGA-BLCA": {
+          "count": 457,
+          "bytes": 51829079064
+        },
+        "TCGA/TCGA-BRCA": {
+          "count": 1133,
+          "bytes": 102045095240
+        },
+        "TCGA/TCGA-CESC": {
+          "count": 279,
+          "bytes": 18726163896
+        },
+        "TCGA/TCGA-CHOL": {
+          "count": 38,
+          "bytes": 4706742096
+        },
+        "TCGA/TCGA-COAD": {
+          "count": 458,
+          "bytes": 27730081712
+        },
+        "TCGA/TCGA-DLBC": {
+          "count": 44,
+          "bytes": 2939562896
+        },
+        "TCGA/TCGA-ESCA": {
+          "count": 158,
+          "bytes": 12560193152
+        },
+        "TCGA/TCGA-GBM": {
+          "count": 195,
+          "bytes": 11164664008
+        },
+        "TCGA/TCGA-HNSC": {
+          "count": 443,
+          "bytes": 32213531656
+        },
+        "TCGA/TCGA-KICH": {
+          "count": 77,
+          "bytes": 7740178264
+        },
+        "TCGA/TCGA-KIRC": {
+          "count": 519,
+          "bytes": 49342845736
+        },
+        "TCGA/TCGA-KIRP": {
+          "count": 298,
+          "bytes": 25661413008
+        },
+        "TCGA/TCGA-LGG": {
+          "count": 491,
+          "bytes": 32351164552
+        },
+        "TCGA/TCGA-LIHC": {
+          "count": 359,
+          "bytes": 32071938568
+        },
+        "TCGA/TCGA-LUAD": {
+          "count": 541,
+          "bytes": 42256049272
+        },
+        "TCGA/TCGA-LUSC": {
+          "count": 512,
+          "bytes": 41971480448
+        },
+        "TCGA/TCGA-MESO": {
+          "count": 75,
+          "bytes": 5373671624
+        },
+        "TCGA/TCGA-OV": {
+          "count": 83,
+          "bytes": 8587617432
+        },
+        "TCGA/TCGA-PAAD": {
+          "count": 176,
+          "bytes": 15579839728
+        },
+        "TCGA/TCGA-PCPG": {
+          "count": 176,
+          "bytes": 17960145936
+        },
+        "TCGA/TCGA-PRAD": {
+          "count": 401,
+          "bytes": 33729647992
+        },
+        "TCGA/TCGA-RCC": {
+          "count": 44,
+          "bytes": 3768317040
+        },
+        "TCGA/TCGA-READ": {
+          "count": 166,
+          "bytes": 7686171008
+        },
+        "TCGA/TCGA-SARC": {
+          "count": 253,
+          "bytes": 22914641416
+        },
+        "TCGA/TCGA-SKCM": {
+          "count": 432,
+          "bytes": 40765778656
+        },
+        "TCGA/TCGA-STAD": {
+          "count": 438,
+          "bytes": 31515198528
+        },
+        "TCGA/TCGA-TGCT": {
+          "count": 149,
+          "bytes": 15779979592
+        },
+        "TCGA/TCGA-THCA": {
+          "count": 504,
+          "bytes": 46033032128
+        },
+        "TCGA/TCGA-THYM": {
+          "count": 117,
+          "bytes": 13328069384
+        },
+        "TCGA/TCGA-UCEC": {
+          "count": 502,
+          "bytes": 55580442464
+        },
+        "TCGA/TCGA-UCS": {
+          "count": 57,
+          "bytes": 5635125992
+        },
+        "TCGA/TCGA-UVM": {
+          "count": 80,
+          "bytes": 5622600928
+        }
+      },
+      "target_counts": {
+        "TCGA-LUAD": 541,
+        "TCGA-LUSC": 512,
+        "TCGA-KICH": 77,
+        "TCGA-KIRC": 519,
+        "TCGA-KIRP": 298
+      }
+    },
+    "CONCH v1.5": {
+      "repo": "sofieneb/conch_v15_features",
+      "h5_count": 11804,
+      "groups": {
+        "CPTAC/CPTAC_BRCA": {
+          "count": 112,
+          "bytes": 595742848
+        },
+        "CPTAC/CPTAC_CCRCC": {
+          "count": 245,
+          "bytes": 1106074472
+        },
+        "CPTAC/CPTAC_COAD": {
+          "count": 98,
+          "bytes": 465921168
+        },
+        "CPTAC/CPTAC_GBM": {
+          "count": 243,
+          "bytes": 696941000
+        },
+        "CPTAC/CPTAC_HNSCC": {
+          "count": 259,
+          "bytes": 1067696472
+        },
+        "CPTAC/CPTAC_LSCC": {
+          "count": 304,
+          "bytes": 1503299824
+        },
+        "CPTAC/CPTAC_LUAD": {
+          "count": 326,
+          "bytes": 2213483696
+        },
+        "CPTAC/CPTAC_PDA": {
+          "count": 242,
+          "bytes": 564792176
+        },
+        "CPTAC/CPTAC_UCEC": {
+          "count": 93,
+          "bytes": 264906664
+        },
+        "TCGA/TCGA-ACC": {
+          "count": 227,
+          "bytes": 3440425992
+        },
+        "TCGA/TCGA-BLCA": {
+          "count": 457,
+          "bytes": 6879534408
+        },
+        "TCGA/TCGA-BRCA": {
+          "count": 1133,
+          "bytes": 13441554200
+        },
+        "TCGA/TCGA-CESC": {
+          "count": 279,
+          "bytes": 2499802936
+        },
+        "TCGA/TCGA-CHOL": {
+          "count": 38,
+          "bytes": 614964624
+        },
+        "TCGA/TCGA-COAD": {
+          "count": 458,
+          "bytes": 3678333968
+        },
+        "TCGA/TCGA-DLBC": {
+          "count": 44,
+          "bytes": 390049280
+        },
+        "TCGA/TCGA-ESCA": {
+          "count": 158,
+          "bytes": 1658066848
+        },
+        "TCGA/TCGA-GBM": {
+          "count": 195,
+          "bytes": 1507396200
+        },
+        "TCGA/TCGA-HNSC": {
+          "count": 443,
+          "bytes": 4271243288
+        },
+        "TCGA/TCGA-KICH": {
+          "count": 77,
+          "bytes": 1017793368
+        },
+        "TCGA/TCGA-KIRC": {
+          "count": 519,
+          "bytes": 6470107576
+        },
+        "TCGA/TCGA-KIRP": {
+          "count": 298,
+          "bytes": 3392469472
+        },
+        "TCGA/TCGA-LGG": {
+          "count": 491,
+          "bytes": 4357314344
+        },
+        "TCGA/TCGA-LIHC": {
+          "count": 359,
+          "bytes": 4210042152
+        },
+        "TCGA/TCGA-LUAD": {
+          "count": 541,
+          "bytes": 5573822680
+        },
+        "TCGA/TCGA-LUSC": {
+          "count": 512,
+          "bytes": 5536434384
+        },
+        "TCGA/TCGA-MESO": {
+          "count": 75,
+          "bytes": 716502536
+        },
+        "TCGA/TCGA-OV": {
+          "count": 83,
+          "bytes": 1145683160
+        },
+        "TCGA/TCGA-PAAD": {
+          "count": 176,
+          "bytes": 2048646784
+        },
+        "TCGA/TCGA-PCPG": {
+          "count": 176,
+          "bytes": 2367133840
+        },
+        "TCGA/TCGA-PRAD": {
+          "count": 401,
+          "bytes": 4430707512
+        },
+        "TCGA/TCGA-RCC": {
+          "count": 44,
+          "bytes": 495675776
+        },
+        "TCGA/TCGA-READ": {
+          "count": 166,
+          "bytes": 1025781840
+        },
+        "TCGA/TCGA-SARC": {
+          "count": 253,
+          "bytes": 3013951832
+        },
+        "TCGA/TCGA-SKCM": {
+          "count": 432,
+          "bytes": 5363581136
+        },
+        "TCGA/TCGA-STAD": {
+          "count": 438,
+          "bytes": 4145344272
+        },
+        "TCGA/TCGA-TGCT": {
+          "count": 149,
+          "bytes": 2071910808
+        },
+        "TCGA/TCGA-THCA": {
+          "count": 504,
+          "bytes": 6060659536
+        },
+        "TCGA/TCGA-THYM": {
+          "count": 117,
+          "bytes": 1750129240
+        },
+        "TCGA/TCGA-UCEC": {
+          "count": 502,
+          "bytes": 7296939744
+        },
+        "TCGA/TCGA-UCS": {
+          "count": 57,
+          "bytes": 743236184
+        },
+        "TCGA/TCGA-UVM": {
+          "count": 80,
+          "bytes": 782723456
+        }
+      },
+      "target_counts": {
+        "TCGA-LUAD": 541,
+        "TCGA-LUSC": 512,
+        "TCGA-KICH": 77,
+        "TCGA-KIRC": 519,
+        "TCGA-KIRP": 298
+      }
+    }
+  },
+  "inventory_rows": 3894
+}
