@@ -67,6 +67,69 @@ H3：在相同 Patch Budget 下，条件化选择有可能改善分类性能、�
 
 ---
 
+# Research Scope and Interpretation
+
+当前 M4/M5 实验的首要目的，是检验 **Conditional Removability 是否存在于冻结的 WSI Foundation Model Features + MIL 场景中**。这是一项 Selection Diagnostic，而不是证明 SCPS 已经具有创新性、临床价值或完整方法性能的实验。Smoke Test 只能验证实现正确性、数值一致性和运行稳定性，不能作为研究假设成立的证据。
+
+本研究必须区分以下三个层次：
+
+1. **Phenomenon：条件依赖现象**
+
+   Patch 的删除影响是否依赖当前保留集合？也就是，同一个 Patch 的 \(d_i(S)\) 是否会随着其他 Patch 被删除而发生可测量变化，进而导致 Static 与 Dynamic 排名发生变化。这是 M4/M5 第一阶段最直接要回答的问题。
+
+2. **Utility：实际选择价值**
+
+   在相同 Token Budget、相同 Teacher、相同 WSI 和相同数据划分下，条件化选择是否能够改善病灶证据保留、预测表现或计算效率。这里的“证据保留”必须通过独立的 CAMELYON16 病灶标注进行评估，不能只依据 Teacher 的预测变化。
+
+3. **Method：可发展的方法模块**
+
+   如果前两个层次得到支持，能否进一步将这种现象发展为轻量、可训练、可插拔的 Selection Module，例如在冻结 Foundation Model Encoder 的前提下训练 Student Aggregator 或 Router。Method 层不是当前 M4/M5 Diagnostic 已经证明的结论。
+
+## Prediction Sensitivity Is Not Pathology Value
+
+JS Prediction Difference 只表示模型预测对删除操作的敏感度：
+
+\[
+d_i(S)=JS\left(p_T(S),p_T(S\setminus\{x_i\})\right)
+\]
+
+它不等于 Patch 的真实病理诊断价值，也不等于临床可解释性。一个 Patch 可能对当前 Teacher 很敏感但并不对应病灶；反之，真实病灶证据也可能因为冗余、模型偏差或聚合器行为而产生较小的预测变化。因此，病灶覆盖率、病灶命中率和预算—证据曲线必须使用经过验证的 XML/Mask 与 Feature Coordinates 映射独立评估。
+
+当前仓库审计未发现可用的 XML、Mask 或原始 SVS 标注文件。现阶段不得把 \(y_{\mathrm{inst}}\) 或数据集 patch label 自动等同于已验证的几何病灶标注，也不得报告未经映射验证的 Lesion Coverage@K 或 Lesion Hit Rate@K。
+
+## Frozen Teacher Diagnostic Versus Complete Method
+
+当前 M4/M5 使用已经训练好的冻结 Gated-ABMIL Teacher，只比较不同 Selection 规则对同一个 Teacher 输出的影响。这种设计用于控制变量，属于 Selection Diagnostic：
+
+- 它可以检验集合条件依赖、Static/Dynamic 排名变化和初步预算行为；
+- 它不能证明一个可训练 Router 或 SCPS 模块在端到端训练后仍然有效；
+- 如果 Phenomenon 和 Utility 得到支持，后续仍需训练 Student Aggregator，比较 Full-Bag Teacher、Compressed Student、不同 Aggregator 以及不同 Seed 下的完整方法性能。
+
+因此，当前结果不得表述为“SCPS 已经优于现有方法”，而应表述为“在冻结 Teacher 的受控条件下，对条件化删除敏感度进行诊断”。
+
+## Novelty Check
+
+以下工作是明确的 Novelty Check 对象：
+
+- **CoRePrune**：检查 Conditional Removability、删除影响重估和集合条件依赖是否已经覆盖本研究的核心机制；
+- **DeCo-MIL**：检查其动态/条件化证据压缩、MIL 选择或重排序机制是否与 M4/M5 在问题定义或算法层面重叠；
+- **CICS**：检查 Context-aware Compression、Global Memory、Proximity-aware Dynamic Selection 以及其动态选择更新过程是否已经覆盖本研究主张。
+
+不得把 Conditional Removability 这个术语、普通 Dynamic Re-ranking、Attention Top-K 或“删除后重新排序”直接声称为原创贡献。只有在完成论文、公式、代码和实验设置的逐项比较后，才能界定 M4/M5 与上述方法的实质差异；如果已有工作已覆盖核心机制，应收窄或改变研究主张。
+
+## Go/No-Go Criteria
+
+只有同时满足以下条件，才进入 Router 开发：
+
+- **Phenomenon Go：** 在预注册的 WSI、Budget 和 Seed 设置下，Dynamic 的条件删除影响相对 Static 出现稳定且可重复的排名变化，而不是单个 WSI 或单个 Seed 的偶然现象；
+- **Utility Go：** 在相同 Token Budget 下，Dynamic 相对 Static 或其他对照至少在病灶证据保留、预测表现或计算效率中的一个主要目标上显示可解释且可复现的收益，并且没有用 Test 调参；
+- **Stability Go：** 至少在 Seed 0、1、2 以及预先指定的 Validation WSI 上方向一致，汇总结果以 Mean ± Std 报告；
+- **Novelty Go：** CoRePrune、DeCo-MIL、CICS 等 Novelty Check 完成后，仍存在清晰、非术语层面的研究缺口。
+
+若只观察到排序变化但没有独立病灶证据或任务效用，结论只能停留在 Phenomenon；若排序变化不稳定、效用不存在或与已有方法等价，则应 No-Go，停止 Router 开发并重新界定研究问题。任何 Smoke Test 通过都不自动触发 Go。
+
+---
+
 # 2. 相关研究与创新边界
 
 必须先确认已有工作，不能把普通的动态注意力、特征压缩或 Prototype 机制当作新贡献。
