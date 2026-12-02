@@ -1,6 +1,6 @@
 # Phase 1B: Full Validation of Conditional Removability
 
-Status: Seed 0 completed; Seed 1 and Seed 2 intentionally not started.
+Status: Seed 0 and Seed 1 completed; Seed 2 intentionally not started.
 
 Branch base: `598e6ed` (`research/conditional-evidence-selection-m4-m5-smoke-v2`)
 
@@ -162,28 +162,72 @@ means were `0.0182 s` versus `0.1338 s` per method-budget row. M5's cost is
 therefore a measurable consequence of exact re-scoring and should be reported
 against bag size; this is not a free replacement for static selection.
 
+## Seed 1 and cross-seed comparison
+
+Seed 1 output is isolated under `seed_1_full/`. The raw files include
+`predictions.csv`, `prediction_preservation/prediction_preservation_per_wsi.csv`,
+`m5_vs_m4_paired_effects_per_wsi.csv`, and the corresponding summary CSVs. The
+cross-seed tables are under `cross_seed_summary/`.
+
+Integrity checks:
+
+- Seed 1 processed 54 WSI, with the exact same WSI ID list as Seed 0.
+- All five budgets and the 5% removal batch are identical.
+- Seed 1 LOO checks: 54/54 passed; maximum absolute probability error `1.7881393432617188e-07`.
+- Seed 1 manifest records `partition=val` and `test_data_accessed=false`.
+- Seed 1 GPU fallback is the same explicit `RuntimeError: Invalid device argument` and stores `null`.
+
+The ranking trend is consistent across seeds:
+
+| Retained budget | Spearman Seed 0 | Spearman Seed 1 | Kendall Seed 0 | Kendall Seed 1 | Top-K overlap Seed 0 | Top-K overlap Seed 1 |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1% | 0.614 | 0.621 | 0.511 | 0.511 | 0.585 | 0.573 |
+| 5% | 0.556 | 0.537 | 0.455 | 0.450 | 0.322 | 0.292 |
+| 10% | 0.426 | 0.468 | 0.352 | 0.401 | 0.256 | 0.214 |
+| 20% | 0.342 | 0.344 | 0.289 | 0.298 | 0.249 | 0.211 |
+| 40% | 0.273 | 0.254 | 0.237 | 0.226 | 0.354 | 0.318 |
+
+Both seeds therefore support a conditional ranking shift, although the
+WSI-level standard deviations remain substantial.
+
+M5's mean absolute probability drift relative to Full Bag was lower than M4
+at 1%, 5%, and 10% in Seed 1, and the paired Seed 1 Bootstrap analysis confirms
+the clearest effects at 1% and 5%. At 20% and 40%, the M5 advantage disappears
+or reverses. Prediction flip rate was zero for both M4 and M5 in both seeds.
+
+The extra M5 selection cost is stable in order of magnitude: mean selection
+time was `0.1300 s` for Seed 0 and `0.1365 s` for Seed 1. M4 was `0.0145 s`
+and `0.0091 s`, respectively. The exact ratio is affected by timing noise and
+GPU state, but M5 remains roughly an order of magnitude more expensive.
+
 ## Current Go/No-Go interpretation
 
 ### Phenomenon
 
-**Provisional Go.** Seed 0 across all 54 Validation WSI shows substantial
-static/dynamic ranking disagreement, especially at more aggressive retention
-budgets. This supports continuing the phenomenon test across Seeds 1 and 2.
+**Cross-Seed provisional Go.** Seed 0 and Seed 1 both show substantial
+static/dynamic ranking disagreement, with mean Spearman decreasing from about
+0.62 at 1% retained budget to about 0.26 at 40%. Kendall and Top-K overlap
+show the same broad direction. This supports completing the pre-specified
+cross-seed audit with Seed 2.
 
 ### Utility
 
-**Not yet established.** M5 has a limited low-budget Teacher-preservation
-advantage over M4, but no classification advantage and no independently
-validated lesion evidence metric. The result is compatible with conditional
-removability affecting model sensitivity without proving better pathology
-evidence retention.
+**Partially supported for Teacher preservation, not for pathology evidence.**
+Both seeds have saturated M4/M5 classification metrics: AUROC 1.0, AUPRC 1.0,
+accuracy 0.9815, F1 0.9778, and sensitivity at 95% specificity 1.0. M5 has
+lower mean absolute probability drift than M4 at 1% and 5% in both seeds. The
+WSI-level paired bootstrap for Seed 1 gives M5−M4 drift differences of
+`-0.00692` (95% CI `[-0.01092, -0.00403]`) at 1% and `-0.00335`
+(`[−0.00670, −0.00090]`) at 5%; the 10% and larger-budget intervals include
+zero. Seed 0 shows the same low-budget direction, but the high-budget effect
+reverses. There is still no independently validated lesion evidence metric.
 
 ### Method / Router
 
-**No-Go for now.** Do not develop a Router yet. The required next check is
-cross-Seed replication using the same protocol and the existing Seed 1/2
-Teacher checkpoints. If the phenomenon and utility survive, a later Student
-Aggregator experiment is still required before claiming a complete method.
+**No-Go for now.** Do not develop a Router yet. Seed 2 is still required for
+the planned three-seed stability check. If the phenomenon and utility survive,
+a later Student Aggregator experiment is still required before claiming a
+complete method.
 Novelty must also be checked explicitly against CoRePrune, DeCo-MIL, CICS, and
 other dynamic or context-conditioned selection work; conditional reranking
 alone must not be called an original contribution.
@@ -200,7 +244,10 @@ Git branch/commit and checked by SHA-256 on the actual HPC files:
 | Phase 1B `prediction_preservation.py` | `1bc84fa664207c384dc53646c7092fb6cb65089d65c24271f5d78f1dcedb748d` |
 | Phase 1B `analyze_phase1b.py` | `2e75cceebad0c45a4938c6d751e43cc655a82615952fdec8df3e0d4cb0d20d77` |
 | Phase 1B `summarize_sensitivity.py` | recorded with the branch commit |
+| Phase 1B `paired_effects.py` | `5c72c6435dfa0849f40c35b3007d55700dd9712c0a26277b39542341e5787ff0` |
+| Phase 1B `compare_seeds.py` | `659162506200533460f48c1cfea5fd1ee54405dc52c0b9eb00d1183efb1de736` |
 | `configs/experiments/abmil_gated.yaml` | `e4acc625c2dd559d3db5ddbd113310c49d4a5a58fdf1f0f1b1a3e3a10a002b18` |
+| `data/splits/seed1234.csv` | `dd07e2e746c88effb7b74b3e71df3257a986b936a3a166717042a7e9ebe7710e` |
 | Seed 0 Teacher checkpoint | `c18507b582ddd2eeb949814f6034395260ebcda2e1005e7d1d370e57df5fa50d` |
 
 The previous v2 branch and its outputs remain untouched. The first failed
@@ -211,16 +258,15 @@ is isolated under `seed_0_full`.
 ## Next command, after user confirmation
 
 Do not run this automatically in the current phase. After confirmation, run
-the same command with Seed 1's existing checkpoint and a new output directory,
-then repeat for Seed 2 only after checking Seed 1:
+the same command with Seed 2's existing checkpoint and a new output directory:
 
 ```text
 .venv/bin/python experiments/conditional_evidence_selection/full-validation-v1/runner.py \
   --project-root /data2/lyt/WSI-MIL-Resarch \
   --config configs/experiments/abmil_gated.yaml \
-  --checkpoint outputs/camelyon16_uni/gated_abmil/seed_1/checkpoint_best.pt \
-  --partition val --max-wsis 0 --seed 1 \
+  --checkpoint outputs/camelyon16_uni/gated_abmil/seed_2/checkpoint_best.pt \
+  --partition val --max-wsis 0 --seed 2 \
   --removal-batch-fraction 0.05 \
-  --output-dir experiments/conditional_evidence_selection/full-validation-v1/seed_1_full
+  --output-dir experiments/conditional_evidence_selection/full-validation-v1/seed_2_full
 ```
 
