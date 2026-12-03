@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import subprocess
 import time
 from pathlib import Path
 
@@ -54,7 +55,7 @@ def _make_model(cfg: dict):
     raise ValueError(f"Unknown v0 model: {model['name']}")
 
 
-def _loader(root: Path, cfg: dict, split: str, max_wsis: int = 0) -> DataLoader:
+def _loader(root: Path, cfg: dict, split: str, max_wsis: int = 0, seed: int = 0) -> DataLoader:
     data = cfg["data"]
     dataset = Uni2HHDF5Bags(
         _resolve(root, data["manifest"]),
@@ -69,7 +70,8 @@ def _loader(root: Path, cfg: dict, split: str, max_wsis: int = 0) -> DataLoader:
         positions = np.linspace(0, len(indices) - 1, max_wsis, dtype=int).tolist()
         indices = [indices[position] for position in positions]
         dataset = Subset(dataset, indices)
-    return DataLoader(dataset, batch_size=1, shuffle=split == "train", num_workers=0, collate_fn=collate_uni2h)
+    generator = torch.Generator().manual_seed(int(seed) + (0 if split == "train" else 1))
+    return DataLoader(dataset, batch_size=1, shuffle=split == "train", generator=generator, num_workers=0, collate_fn=collate_uni2h)
 
 
 def _step(model, batch, device, optimizer=None):
@@ -97,13 +99,10 @@ def _scorer_diagnostics(model: torch.nn.Module, before: list[torch.Tensor] | Non
     diagnostics = []
     for layer, scorer in enumerate(_scorer_modules(model)):
         weight_grad = scorer.weight.grad
-        bias_grad = scorer.bias.grad
         row = {
             "layer": layer,
             "weight_grad_is_none": weight_grad is None,
-            "bias_grad_is_none": bias_grad is None,
             "weight_grad_norm": None if weight_grad is None else float(torch.linalg.vector_norm(weight_grad.detach())),
-            "bias_grad_norm": None if bias_grad is None else float(torch.linalg.vector_norm(bias_grad.detach())),
             "head_weight_grad_norms": None if weight_grad is None else [float(torch.linalg.vector_norm(row.detach())) for row in weight_grad],
         }
         if before is not None:
@@ -128,7 +127,21 @@ def _evaluate(model, loader, device, n_classes: int):
         row = {"slide_id": batch["slide_id"][0], "patient_id": batch["patient_id"][0], "label": label, "predicted_label": int(probability.argmax())}
         row.update({f"probability_{i}": float(probability[i]) for i in range(n_classes)})
         rows.append(row)
-    return {"loss": float(np.mean(losses)), "metrics": classification_metrics(labels, probs, n_classes), "predictions": pd.DataFrame(rows)}
+    predictions = pd.DataFrame(rows)
+    patient_rows = []
+    for patient_id, group in predictions.groupby("patient_id", sort=True):
+        row = {"patient_id": patient_id, "label": int(group["label"].iloc[0])}
+        for class_id in range(n_classes):
+            row[f"probability_{class_id}"] = float(group[f"probability_{class_id}"].mean())
+        row["predicted_label"] = int(np.argmax([row[f"probability_{class_id}"] for class_id in range(n_classes)]))
+        patient_rows.append(row)
+    patient_predictions = pd.DataFrame(patient_rows)
+    patient_metrics = classification_metrics(
+        patient_predictions["label"],
+        patient_predictions[[f"probability_{i}" for i in range(n_classes)]],
+        n_classes,
+    )
+    return {"loss": float(np.mean(losses)), "metrics": classification_metrics(labels, probs, n_classes), "patient_metrics": patient_metrics, "predictions": predictions, "patient_predictions": patient_predictions}
 
 
 def main() -> None:
@@ -151,9 +164,12 @@ def main() -> None:
     device = _device(str(cfg["training"].get("device", "auto")))
     model = _make_model(cfg).to(device)
     optimizer = torch.optim.Adam(model.parameters(), lr=float(cfg["training"]["learning_rate"]), weight_decay=float(cfg["training"].get("weight_decay", 0.0)))
-    train_loader = _loader(root, cfg, "train", args.max_train_wsis)
-    val_loader = _loader(root, cfg, "val", args.max_val_wsis)
+    train_loader = _loader(root, cfg, "train", args.max_train_wsis, args.seed)
+    val_loader = _loader(root, cfg, "val", args.max_val_wsis, args.seed)
     history = []
+    best_score = -float("inf")
+    best_epoch = 0
+    stale_epochs = 0
     started = time.perf_counter()
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
@@ -177,15 +193,35 @@ def main() -> None:
                 "max_weight_grad_norm_by_layer": [max(float(batch[layer]["weight_grad_norm"]) for batch in scorer_diagnostics if batch[layer]["weight_grad_norm"] is not None) for layer in range(len(scorer_diagnostics[-1]))],
                 "changed_batches_by_layer": [sum(bool(batch[layer]["weight_parameter_changed"]) for batch in scorer_diagnostics) for layer in range(len(scorer_diagnostics[-1]))],
             }
-        record = {"epoch": epoch, "train_loss": float(np.mean(train_losses)), "val_loss": val["loss"], "val_metrics": val["metrics"], "train_seconds": time.perf_counter() - train_started, "scorer_diagnostics": scorer_summary}
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
+        record = {"epoch": epoch, "train_loss": float(np.mean(train_losses)), "val_loss": val["loss"], "val_metrics": val["metrics"], "val_patient_metrics": val["patient_metrics"], "train_seconds": time.perf_counter() - train_started, "scorer_diagnostics": scorer_summary}
         history.append(record)
         val["predictions"].to_csv(output / f"predictions_val_epoch_{epoch}.csv", index=False)
+        val["patient_predictions"].to_csv(output / f"predictions_val_patient_epoch_{epoch}.csv", index=False)
         torch.save({"model": model.state_dict(), "config": cfg, "seed": args.seed, "epoch": epoch, "val_metrics": val["metrics"]}, output / f"checkpoint_epoch_{epoch}.pt")
+        score = float(val["metrics"]["auroc_macro_ovr"])
+        improved = (np.isfinite(score) and score > best_score) or (best_epoch == 0 and np.isfinite(val["loss"]))
+        if improved:
+            best_score = score if np.isfinite(score) else best_score
+            best_epoch = epoch
+            stale_epochs = 0
+            torch.save({"model": model.state_dict(), "config": cfg, "seed": args.seed, "epoch": epoch, "val_metrics": val["metrics"], "val_patient_metrics": val["patient_metrics"]}, output / "checkpoint_best.pt")
+            val["predictions"].to_csv(output / "predictions_val_wsi_best.csv", index=False)
+            val["patient_predictions"].to_csv(output / "predictions_val_patient_best.csv", index=False)
+        elif bool(cfg["training"].get("early_stopping", True)):
+            stale_epochs += 1
+            if stale_epochs >= int(cfg["training"].get("early_stopping_patience", 10)):
+                break
         print({"epoch": epoch, "train_loss": record["train_loss"], "val_loss": record["val_loss"], "val_auroc": record["val_metrics"]["auroc_macro_ovr"]}, flush=True)
     metadata = {
         "model": cfg["model"]["name"], "task": cfg["data"]["task"], "seed": args.seed, "device": str(device),
-        "epochs": len(history), "total_seconds": time.perf_counter() - started,
+        "gpu_name": torch.cuda.get_device_name(device) if device.type == "cuda" else None,
+        "gpu_total_memory_mb": round(torch.cuda.get_device_properties(device).total_memory / (1024 * 1024), 2) if device.type == "cuda" else None,
+        "epochs": len(history), "best_epoch": best_epoch, "total_seconds": time.perf_counter() - started,
         "peak_gpu_memory_mb": round(torch.cuda.max_memory_allocated(device) / (1024 * 1024), 2) if device.type == "cuda" else None,
+        "code_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=False).stdout.strip(),
+        "config_sha256": hashlib.sha256(config_path.read_bytes()).hexdigest(),
         "manifest_sha256": hashlib.sha256(_resolve(root, cfg["data"]["manifest"]).read_bytes()).hexdigest(),
         "max_train_wsis": args.max_train_wsis,
         "max_val_wsis": args.max_val_wsis,

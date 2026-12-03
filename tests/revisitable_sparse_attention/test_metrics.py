@@ -13,4 +13,5 @@ def test_binary_metrics_use_positive_class_probability():
     )
     assert np.isfinite(result["auroc_macro_ovr"])
     assert np.isfinite(result["auprc_macro_ovr"])
+    assert np.isfinite(result["auprc_positive_class_ap"])
     assert result["auroc_macro_ovr"] == 1.0

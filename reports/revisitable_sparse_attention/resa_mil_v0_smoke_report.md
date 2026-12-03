@@ -93,3 +93,14 @@ patient overlap, no Test rows, and the source manifest SHA-256 is
 All 48 selected HDF5 files loaded successfully with 1536-dimensional finite
 features and `[N,2]` finite coordinates.
 
+## Phase 2B.1 review gate
+
+After the P0/P1 review fixes, the full regression suite passed `35 passed`.
+It includes explicit sorted Gate/token alignment, real module-forward strict
+zero scatter output, budget-1 Dense/ReSA equivalence, scorer gradient/update,
+shared initialization, multiple Bag lengths, HDF5 adapter, and binary metric
+tests. A CUDA Event profiling smoke on GPU 7 completed successfully with
+separate QKV, Selection, Attention, Scatter/Output Projection, Forward,
+Backward, and Forward+Backward fields. No formal training was started during
+this review.
+

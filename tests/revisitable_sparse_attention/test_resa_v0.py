@@ -4,7 +4,7 @@ import torch
 import pytest
 
 from src.models.revisitable_sparse_attention.v0.attention import DenseSelfAttention, RevisitableSparseAttention
-from src.models.revisitable_sparse_attention.v0.models import DenseTransformerMIL, ReSAMilV0
+from src.models.revisitable_sparse_attention.v0.models import DenseTransformerMIL, ReSAMilV0, synchronize_dense_resa_initialization
 
 
 def test_resa_selects_cls_and_scatter_restores_length():
@@ -16,6 +16,20 @@ def test_resa_selects_cls_and_scatter_restores_length():
     assert trace.indices.shape == (2, 4, 5)  # CLS + ceil(16 * .25)
     assert torch.all(trace.indices[:, :, 0] == 0)
     assert int(trace.indices.max()) < x.shape[1]
+
+
+def test_sorted_st_gate_probabilities_align_with_sorted_token_indices():
+    torch.manual_seed(11)
+    module = RevisitableSparseAttention(dim=8, heads=2, budget=0.5)
+    x = torch.randn(1, 9, 8)
+    indices, _, _, soft_gate = module._select_with_straight_through_gate(x)
+    scores = module.scorer(x[:, 1:]).transpose(1, 2)
+    unsorted = scores.topk(4, dim=-1, largest=True, sorted=False).indices
+    sorted_patch = unsorted.sort(dim=-1).values
+    expected_indices = torch.cat([torch.zeros(1, 2, 1, dtype=torch.long), sorted_patch + 1], dim=-1)
+    expected_probabilities = torch.gather(torch.softmax(scores, dim=-1), -1, sorted_patch)
+    assert torch.equal(indices, expected_indices)
+    assert torch.allclose(soft_gate[..., 1:], expected_probabilities)
 
 
 def test_unselected_attention_output_is_zero_before_residual():
@@ -61,6 +75,18 @@ def test_budget_one_matches_dense_attention_when_weights_match():
     assert torch.allclose(dense_out, sparse_out, atol=1e-6, rtol=1e-5)
 
 
+def test_forward_scatter_is_strict_zero_for_tokens_unselected_by_all_heads():
+    torch.manual_seed(12)
+    module = RevisitableSparseAttention(dim=16, heads=2, budget=0.25, dropout=0.0).eval()
+    x = torch.randn(1, 17, 16)
+    output, trace = module(x, return_trace=True)
+    selected = torch.zeros(1, 2, 17, dtype=torch.bool)
+    selected.scatter_(2, trace.indices, True)
+    omitted_by_all_heads = ~selected.any(dim=1)
+    assert omitted_by_all_heads.any()
+    assert torch.equal(output.masked_select(omitted_by_all_heads.unsqueeze(-1)), torch.zeros_like(output.masked_select(omitted_by_all_heads.unsqueeze(-1))))
+
+
 def test_resa_dense_forward_backward_and_checkpoint():
     torch.manual_seed(5)
     dense = DenseTransformerMIL(input_dim=32, n_classes=2, hidden_dim=32, heads=4, layers=2)
@@ -103,11 +129,9 @@ def test_scorer_gradients_are_finite_nonzero_and_update_after_step():
     loss.backward()
     for block in model.blocks:
         gradient = block.attn.scorer.weight.grad
-        bias_gradient = block.attn.scorer.bias.grad
+        assert block.attn.scorer.bias is None
         assert gradient is not None
-        assert bias_gradient is not None
         assert torch.isfinite(gradient).all()
-        assert torch.isfinite(bias_gradient).all()
         assert torch.linalg.vector_norm(gradient) > 0
         assert all(torch.linalg.vector_norm(head_gradient) > 0 for head_gradient in gradient)
     optimizer.step()
@@ -124,3 +148,14 @@ def test_scorer_gradient_path_is_stable_for_multiple_bag_lengths(patch_count: in
     logits.square().mean().backward()
     assert torch.isfinite(logits).all()
     assert all(block.attn.scorer.weight.grad is not None for block in model.blocks)
+
+
+def test_dense_and_resa_share_backbone_initialization_but_not_scorer():
+    torch.manual_seed(13)
+    dense = DenseTransformerMIL(input_dim=16, n_classes=2, hidden_dim=16, heads=2, layers=2)
+    resa = ReSAMilV0(input_dim=16, n_classes=2, hidden_dim=16, heads=2, layers=2, budget=0.25)
+    shared = synchronize_dense_resa_initialization(dense, resa)
+    assert shared
+    for key in shared:
+        assert torch.equal(dense.state_dict()[key], resa.state_dict()[key])
+    assert not any(key.endswith("scorer.weight") for key in shared)

@@ -11,6 +11,23 @@ import torch.nn.functional as F
 from .attention import AttentionTrace, DenseSelfAttention, RevisitableSparseAttention
 
 
+def synchronize_dense_resa_initialization(dense: nn.Module, resa: nn.Module) -> list[str]:
+    """Copy only shared Dense/ReSA backbone parameters into ReSA.
+
+    The scorer is intentionally excluded. This makes the matched control and
+    sparse model start from identical projection, CLS, Transformer, norm, and
+    classifier weights without coupling the selector parameters.
+    """
+    dense_state = dense.state_dict()
+    resa_state = resa.state_dict()
+    shared = {key: value for key, value in dense_state.items() if key in resa_state and resa_state[key].shape == value.shape}
+    result = resa.load_state_dict(shared, strict=False)
+    unexpected_missing = [key for key in result.missing_keys if ".scorer." not in key]
+    if result.unexpected_keys or unexpected_missing:
+        raise RuntimeError(f"Dense/ReSA shared initialization mismatch: missing={unexpected_missing}, unexpected={result.unexpected_keys}")
+    return sorted(shared)
+
+
 class _MLP(nn.Module):
     def __init__(self, dim: int, mlp_ratio: float, dropout: float) -> None:
         super().__init__()

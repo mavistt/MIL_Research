@@ -20,6 +20,7 @@ def classification_metrics(labels, probabilities, n_classes: int) -> dict:
     p = np.asarray(probabilities, dtype=float)
     pred = p.argmax(axis=1)
     one_hot = np.eye(n_classes, dtype=float)[y]
+    auprc_positive = None
     try:
         if n_classes == 2:
             auroc = float(roc_auc_score(y, p[:, 1]))
@@ -28,10 +29,8 @@ def classification_metrics(labels, probabilities, n_classes: int) -> dict:
     except ValueError:
         auroc = float("nan")
     try:
-        if n_classes == 2:
-            auprc = float(average_precision_score(y, p[:, 1]))
-        else:
-            auprc = float(average_precision_score(one_hot, p, average="macro"))
+        auprc_positive = float(average_precision_score(y, p[:, 1])) if n_classes == 2 else None
+        auprc = float(average_precision_score(one_hot, p, average="macro"))
     except ValueError:
         auprc = float("nan")
     precision, recall, f1, support = precision_recall_fscore_support(y, pred, labels=list(range(n_classes)), zero_division=0)
@@ -40,6 +39,7 @@ def classification_metrics(labels, probabilities, n_classes: int) -> dict:
         "n_classes": int(n_classes),
         "auroc_macro_ovr": auroc,
         "auprc_macro_ovr": auprc,
+        "auprc_positive_class_ap": auprc_positive,
         "accuracy": float(accuracy_score(y, pred)),
         "balanced_accuracy": float(balanced_accuracy_score(y, pred)),
         "macro_f1": float(f1_score(y, pred, average="macro", zero_division=0)),

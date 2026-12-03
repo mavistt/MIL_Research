@@ -18,24 +18,47 @@ def measure(model: torch.nn.Module, x: torch.Tensor, device: torch.device) -> di
     if device.type == "cuda":
         torch.cuda.empty_cache()
         torch.cuda.reset_peak_memory_stats(device)
-    started = time.perf_counter()
-    logits, traces = model(x, return_trace=True)
-    loss = logits.square().mean()
-    loss.backward()
     if device.type == "cuda":
-        torch.cuda.synchronize(device)
-    total = time.perf_counter() - started
+        forward_started = torch.cuda.Event(enable_timing=True)
+        forward_finished = torch.cuda.Event(enable_timing=True)
+        backward_started = torch.cuda.Event(enable_timing=True)
+        backward_finished = torch.cuda.Event(enable_timing=True)
+        total_started = time.perf_counter()
+        forward_started.record()
+        logits, traces = model(x, return_trace=True)
+        forward_finished.record()
+        loss = logits.square().mean()
+        backward_started.record()
+        loss.backward()
+        backward_finished.record()
+        backward_finished.synchronize()
+        forward_seconds = forward_started.elapsed_time(forward_finished) / 1000.0
+        backward_seconds = backward_started.elapsed_time(backward_finished) / 1000.0
+        total = time.perf_counter() - total_started
+    else:
+        total_started = time.perf_counter()
+        forward_started = time.perf_counter()
+        logits, traces = model(x, return_trace=True)
+        forward_seconds = time.perf_counter() - forward_started
+        loss = logits.square().mean()
+        backward_started = time.perf_counter()
+        loss.backward()
+        backward_seconds = time.perf_counter() - backward_started
+        total = time.perf_counter() - total_started
     result = {
         "status": "ok",
         "logits_shape": list(logits.shape),
+        "forward_seconds": forward_seconds,
+        "backward_seconds": backward_seconds,
         "total_forward_backward_seconds": total,
         "peak_gpu_memory_bytes": int(torch.cuda.max_memory_allocated(device)) if device.type == "cuda" else None,
         "gradients_finite": all(p.grad is None or bool(torch.isfinite(p.grad).all()) for p in model.parameters()),
         "layers": [
             {
+                "qkv_projection_seconds": trace.qkv_projection_seconds,
                 "selection_seconds": trace.selection_seconds,
                 "attention_seconds": trace.attention_seconds,
-                "scatter_seconds": trace.scatter_seconds,
+                "scatter_output_projection_seconds": trace.scatter_output_projection_seconds,
                 "selected_tokens_per_head": int(trace.indices.shape[-1]),
             }
             for trace in traces

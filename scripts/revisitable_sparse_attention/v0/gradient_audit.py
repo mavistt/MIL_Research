@@ -26,16 +26,12 @@ def main() -> None:
     layers = []
     for layer, block in enumerate(model.blocks):
         weight_grad = block.attn.scorer.weight.grad
-        bias_grad = block.attn.scorer.bias.grad
         layers.append(
             {
                 "layer": layer,
                 "weight_grad_is_none": weight_grad is None,
-                "bias_grad_is_none": bias_grad is None,
                 "weight_grad_finite": bool(torch.isfinite(weight_grad).all()),
-                "bias_grad_finite": bool(torch.isfinite(bias_grad).all()),
                 "weight_grad_norm": float(torch.linalg.vector_norm(weight_grad)),
-                "bias_grad_norm": float(torch.linalg.vector_norm(bias_grad)),
                 "head_weight_grad_norms": [float(torch.linalg.vector_norm(row)) for row in weight_grad],
             }
         )

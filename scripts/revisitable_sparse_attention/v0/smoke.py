@@ -48,9 +48,10 @@ def _measure(model, features: torch.Tensor, device: torch.device, *, trace: bool
         trace_rows.append(
             {
                 "layer": layer,
+                "qkv_projection_seconds": item.qkv_projection_seconds,
                 "selection_seconds": item.selection_seconds,
                 "attention_seconds": item.attention_seconds,
-                "scatter_seconds": item.scatter_seconds,
+                "scatter_output_projection_seconds": item.scatter_output_projection_seconds,
                 "selected_tokens_per_head": int(item.indices.shape[-1]),
             }
         )

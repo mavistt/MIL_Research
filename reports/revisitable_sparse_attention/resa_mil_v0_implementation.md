@@ -45,6 +45,11 @@ The strict audit requires non-None, finite, nonzero per-head gradients and
 actual scorer parameter changes after optimizer steps. It does not claim that
 the discrete arg-top-k operation itself is differentiable.
 
+The post-review implementation also sorts the Top-K patch indices before both
+Q/K/V gathering and soft-gate gathering, removes scorer bias, and removes the
+attention output-projection bias so omitted-by-all-heads tokens remain strict
+zero attention contributions.
+
 ## Matched dense control
 
 `DenseTransformerMIL` uses the same projection, hidden size, head count, layer

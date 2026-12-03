@@ -64,7 +64,7 @@ def _optimizer(model: torch.nn.Module, cfg: dict):
     return torch.optim.Adam(model.parameters(), lr=lr, betas=betas, weight_decay=wd)
 
 
-def _loader(root: Path, cfg: dict, split: str, max_wsis: int = 0) -> DataLoader:
+def _loader(root: Path, cfg: dict, split: str, max_wsis: int = 0, seed: int = 0) -> DataLoader:
     data_cfg = cfg["data"]
     manifest = _resolve(root, data_cfg["manifest"])
     dataset = Uni2HHDF5Bags(
@@ -79,6 +79,7 @@ def _loader(root: Path, cfg: dict, split: str, max_wsis: int = 0) -> DataLoader:
         indices = sorted(indices, key=lambda i: dataset.records[i].patch_count)
         positions = np.linspace(0, len(indices) - 1, max_wsis, dtype=int).tolist()
         dataset = Subset(dataset, [indices[position] for position in positions])
+    generator = torch.Generator().manual_seed(int(seed) + (0 if split == "train" else 1))
     return DataLoader(
         dataset,
         batch_size=1,
@@ -86,6 +87,7 @@ def _loader(root: Path, cfg: dict, split: str, max_wsis: int = 0) -> DataLoader:
         num_workers=int(cfg["training"].get("num_workers", 0)),
         pin_memory=False,
         collate_fn=collate_uni2h,
+        generator=generator,
     )
 
 
@@ -172,8 +174,8 @@ def main() -> None:
         raise FileExistsError(f"Refusing to overwrite non-empty output: {output}")
     device = _device(str(cfg["training"].get("device", "auto")))
     n_classes = int(cfg["model"]["n_classes"])
-    train_loader = _loader(root, cfg, "train", args.max_train_wsis)
-    val_loader = _loader(root, cfg, "val", args.max_val_wsis)
+    train_loader = _loader(root, cfg, "train", args.max_train_wsis, args.seed)
+    val_loader = _loader(root, cfg, "val", args.max_val_wsis, args.seed)
     model = build_baseline(cfg).to(device)
     optimizer = _optimizer(model, cfg["training"])
     scheduler = None
@@ -187,7 +189,11 @@ def main() -> None:
         torch.cuda.reset_peak_memory_stats(device)
     started_all = time.perf_counter()
     for epoch in range(1, int(cfg["training"]["epochs"]) + 1):
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
         train_loss, train_seconds, train_count = _train_epoch(model, train_loader, optimizer, device)
+        if device.type == "cuda":
+            torch.cuda.synchronize(device)
         val = _evaluate(model, val_loader, device, n_classes)
         score = float(val["wsi_metrics"]["auroc_macro_ovr"])
         history.append({"epoch": epoch, "train_loss": train_loss, "val_loss": val["loss"], "val_auroc_macro_ovr": score, "val_auprc_macro_ovr": val["wsi_metrics"]["auprc_macro_ovr"], "train_seconds": train_seconds, "train_wsi_count": train_count, "val_seconds": val["elapsed_seconds"]})
@@ -222,10 +228,11 @@ def main() -> None:
     metadata = {
         "task": cfg["data"]["task"], "baseline": cfg["model"]["name"], "seed": args.seed, "device": str(device),
         "code_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=False).stdout.strip(),
+        "config_sha256": hashlib.sha256(config_path.read_bytes()).hexdigest(),
         "config_path": str(config_path), "manifest": str(manifest), "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
         "input_dim": cfg["model"]["input_dim"], "n_classes": n_classes, "best_epoch": best_epoch, "actual_epochs": len(history),
         "max_train_wsis": args.max_train_wsis, "max_val_wsis": args.max_val_wsis,
-        "total_training_seconds": time.perf_counter() - started_all, "peak_gpu_memory_mb": round(torch.cuda.max_memory_allocated(device) / (1024 * 1024), 2) if device.type == "cuda" else None,
+        "total_training_seconds": time.perf_counter() - started_all, "gpu_name": torch.cuda.get_device_name(device) if device.type == "cuda" else None, "gpu_total_memory_mb": round(torch.cuda.get_device_properties(device).total_memory / (1024 * 1024), 2) if device.type == "cuda" else None, "peak_gpu_memory_mb": round(torch.cuda.max_memory_allocated(device) / (1024 * 1024), 2) if device.type == "cuda" else None,
         "test_hdf5_access": "forbidden_and_not_performed", "selection_metric": "val_wsi_auroc_macro_ovr", "patient_aggregation": "mean_probability_per_patient",
     }
     save_json(metadata, output / "run_metadata.json")

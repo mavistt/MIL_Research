@@ -1,0 +1,65 @@
+{
+  "model_config": {
+    "input_dim": 32,
+    "n_classes": 2,
+    "hidden_dim": 32,
+    "heads": 4,
+    "layers": 3,
+    "sparse_budget": 0.25,
+    "selection_temperature": 1.0
+  },
+  "input_shape": [
+    1,
+    41,
+    32
+  ],
+  "loss": 0.9477352499961853,
+  "logits_finite": true,
+  "layers": [
+    {
+      "layer": 0,
+      "weight_grad_is_none": false,
+      "weight_grad_finite": true,
+      "weight_grad_norm": 0.04231388121843338,
+      "head_weight_grad_norms": [
+        0.024876439943909645,
+        0.027060965076088905,
+        0.015644652768969536,
+        0.013949059881269932
+      ],
+      "weight_parameter_change_norm": 0.0021156910806894302,
+      "weight_parameter_changed": true
+    },
+    {
+      "layer": 1,
+      "weight_grad_is_none": false,
+      "weight_grad_finite": true,
+      "weight_grad_norm": 0.05684109777212143,
+      "head_weight_grad_norms": [
+        0.009391248226165771,
+        0.0385357066988945,
+        0.037666454911231995,
+        0.015458076260983944
+      ],
+      "weight_parameter_change_norm": 0.0028420565649867058,
+      "weight_parameter_changed": true
+    },
+    {
+      "layer": 2,
+      "weight_grad_is_none": false,
+      "weight_grad_finite": true,
+      "weight_grad_norm": 0.019847774878144264,
+      "head_weight_grad_norms": [
+        0.008245588280260563,
+        0.012592608109116554,
+        0.010570084676146507,
+        0.007459486369043589
+      ],
+      "weight_parameter_change_norm": 0.0009923866018652916,
+      "weight_parameter_changed": true
+    }
+  ],
+  "selection_forward": "hard_topk_deterministic",
+  "selection_backward": "straight_through_softmax_surrogate",
+  "interpretation": "The hard selected set is discrete; scorer gradients use a straight-through surrogate and therefore train the score function without changing the hard forward selection rule."
+}
