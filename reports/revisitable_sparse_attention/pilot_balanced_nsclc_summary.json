@@ -1,0 +1,32 @@
+{
+  "source_manifest": "reports/revisitable_sparse_attention/tcga_nsclc_patient_manifest.csv",
+  "source_manifest_sha256": "4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23",
+  "output_manifest": "reports/revisitable_sparse_attention/pilot_balanced_nsclc_manifest.csv",
+  "seed": 20261203,
+  "test_rows_in_output": 0,
+  "slide_count": 48,
+  "patient_count": 48,
+  "patient_overlap_train_val": [],
+  "counts_by_split_label": {
+    "train": {
+      "0": 16,
+      "1": 16
+    },
+    "val": {
+      "0": 8,
+      "1": 8
+    }
+  },
+  "patch_count_by_split": {
+    "train": {
+      "min": 88,
+      "median": 11948.5,
+      "max": 47520
+    },
+    "val": {
+      "min": 114,
+      "median": 11594.5,
+      "max": 31230
+    }
+  }
+}

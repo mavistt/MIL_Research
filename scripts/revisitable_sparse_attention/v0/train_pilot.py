@@ -50,7 +50,7 @@ def _make_model(cfg: dict):
     if model["name"] == "dense_transformer":
         return DenseTransformerMIL(**common)
     if model["name"] == "resa_v0":
-        return ReSAMilV0(**common, budget=float(model["budget"]))
+        return ReSAMilV0(**common, budget=float(model["budget"]), selection_temperature=float(model.get("selection_temperature", 1.0)))
     raise ValueError(f"Unknown v0 model: {model['name']}")
 
 
@@ -87,6 +87,30 @@ def _step(model, batch, device, optimizer=None):
             raise FloatingPointError(f"Non-finite gradient for {batch['slide_id'][0]}")
         optimizer.step()
     return logits.detach(), loss.detach()
+
+
+def _scorer_modules(model: torch.nn.Module):
+    return [block.attn.scorer for block in getattr(model, "blocks", []) if hasattr(block.attn, "scorer")]
+
+
+def _scorer_diagnostics(model: torch.nn.Module, before: list[torch.Tensor] | None = None) -> list[dict]:
+    diagnostics = []
+    for layer, scorer in enumerate(_scorer_modules(model)):
+        weight_grad = scorer.weight.grad
+        bias_grad = scorer.bias.grad
+        row = {
+            "layer": layer,
+            "weight_grad_is_none": weight_grad is None,
+            "bias_grad_is_none": bias_grad is None,
+            "weight_grad_norm": None if weight_grad is None else float(torch.linalg.vector_norm(weight_grad.detach())),
+            "bias_grad_norm": None if bias_grad is None else float(torch.linalg.vector_norm(bias_grad.detach())),
+            "head_weight_grad_norms": None if weight_grad is None else [float(torch.linalg.vector_norm(row.detach())) for row in weight_grad],
+        }
+        if before is not None:
+            row["weight_parameter_change_norm"] = float(torch.linalg.vector_norm(scorer.weight.detach() - before[layer]))
+            row["weight_parameter_changed"] = bool(not torch.equal(scorer.weight.detach(), before[layer]))
+        diagnostics.append(row)
+    return diagnostics
 
 
 @torch.no_grad()
@@ -136,12 +160,24 @@ def main() -> None:
     for epoch in range(1, int(cfg["training"]["epochs"]) + 1):
         model.train()
         train_losses = []
+        scorer_diagnostics = []
         train_started = time.perf_counter()
         for batch in train_loader:
+            scorer_before = [scorer.weight.detach().clone() for scorer in _scorer_modules(model)]
             _, loss = _step(model, batch, device, optimizer)
             train_losses.append(float(loss.cpu()))
+            if scorer_before:
+                scorer_diagnostics.append(_scorer_diagnostics(model, scorer_before))
         val = _evaluate(model, val_loader, device, int(cfg["model"]["n_classes"]))
-        record = {"epoch": epoch, "train_loss": float(np.mean(train_losses)), "val_loss": val["loss"], "val_metrics": val["metrics"], "train_seconds": time.perf_counter() - train_started}
+        scorer_summary = None
+        if scorer_diagnostics:
+            scorer_summary = {
+                "batches": len(scorer_diagnostics),
+                "last_batch": scorer_diagnostics[-1],
+                "max_weight_grad_norm_by_layer": [max(float(batch[layer]["weight_grad_norm"]) for batch in scorer_diagnostics if batch[layer]["weight_grad_norm"] is not None) for layer in range(len(scorer_diagnostics[-1]))],
+                "changed_batches_by_layer": [sum(bool(batch[layer]["weight_parameter_changed"]) for batch in scorer_diagnostics) for layer in range(len(scorer_diagnostics[-1]))],
+            }
+        record = {"epoch": epoch, "train_loss": float(np.mean(train_losses)), "val_loss": val["loss"], "val_metrics": val["metrics"], "train_seconds": time.perf_counter() - train_started, "scorer_diagnostics": scorer_summary}
         history.append(record)
         val["predictions"].to_csv(output / f"predictions_val_epoch_{epoch}.csv", index=False)
         torch.save({"model": model.state_dict(), "config": cfg, "seed": args.seed, "epoch": epoch, "val_metrics": val["metrics"]}, output / f"checkpoint_epoch_{epoch}.pt")

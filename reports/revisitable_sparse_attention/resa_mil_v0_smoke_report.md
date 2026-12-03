@@ -75,3 +75,21 @@ attention, scatter, and total forward/backward timing, is retained at
 This is a resource/forward smoke result only; it is not a trained-model
 classification result.
 
+## Critical gradient gate
+
+After the original hard-Top-K gradient issue was identified, the scorer path
+was repaired with a deterministic straight-through softmax surrogate. The
+updated v0 suite passed `11 passed`; the combined v0, baseline compatibility,
+HDF5, and binary-metric regression suite passed `31 passed`. The standalone
+gradient audit reports finite nonzero weight gradients for every layer and
+every head, and actual parameter changes after an optimizer step.
+
+## Balanced pilot data gate
+
+The new pilot manifest contains 32 Train and 16 Val WSI, with 16/16 and 8/8
+class counts respectively. It contains 48 unique patients, no Train/Val
+patient overlap, no Test rows, and the source manifest SHA-256 is
+`4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23`.
+All 48 selected HDF5 files loaded successfully with 1536-dimensional finite
+features and `[N,2]` finite coordinates.
+

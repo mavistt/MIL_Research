@@ -60,3 +60,28 @@ These results establish that the four isolated paths can execute on the same
 small Train/Val subset. They do not establish a classification ranking,
 generalization result, or ReSA speedup.
 
+## Balanced pilot after gradient and metric gates
+
+The original size-spaced subset was not retained for interpretation because
+its Val labels were incomplete. A new deterministic manifest was constructed
+from the existing patient-level split and used identically for all four models:
+32 Train WSI (16 per class) and 16 Val WSI (8 per class), 48 unique patients,
+no Train/Val patient overlap, and no Test rows. The selected HDF5 gate passed
+48/48.
+
+| Model | Train loss | Val loss | AUROC | AUPRC | Macro-F1 | Balanced Acc. | Train time (s) | Peak GPU (MiB) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| ABMIL | 0.6712 | 0.6628 | 0.7344 | 0.8147 | 0.6190 | 0.6250 | 153.58 | 367.43 |
+| CLAM-SB | 0.6808 | 0.6404 | 0.8438 | 0.7481 | 0.8118 | 0.8125 | 143.42 | 1237.45 |
+| Dense Transformer | 0.9625 | 0.6041 | 0.7500 | 0.6964 | 0.7460 | 0.7500 | 157.09 | 2103.65 |
+| ReSA-MIL v0 (25%) | 0.9130 | 0.6806 | 0.8594 | 0.7603 | 0.6537 | 0.6875 | 117.82 | 2271.80 |
+
+The ReSA scorer audit during this run recorded non-None finite gradients for
+both layers and all 8 heads. Every one of the 32 Train batches changed both
+layer scorer weights; maximum per-layer weight gradient norms were `0.00571`
+and `0.00471`.
+
+These are one-epoch, 16-WSI validation pilot numbers. They are useful for
+checking training and diagnostics, not for claiming final performance,
+generalization, or innovation. Complete 1,053-WSI training remains deferred.
+

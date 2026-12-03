@@ -30,6 +30,21 @@ This is deliberately synchronous Q/K/V compression and scatter restoration. It
 is not the different approximation in which every query attends to a reduced
 key/value set.
 
+## Scorer gradient repair
+
+Hard Top-K indices are discrete, so the original implementation had no
+differentiable path from classification loss to the scorer parameters. v0 now
+uses deterministic hard Top-K in the forward pass plus a straight-through gate:
+the forward gate is exactly one on selected Q/K/V tokens, while the backward
+surrogate follows a temperature-controlled softmax over all patch scores. This
+keeps the hard selection, synchronous compression, scatter, residual, and later
+re-selection semantics intact while making the score function trainable through
+an explicit biased surrogate estimator.
+
+The strict audit requires non-None, finite, nonzero per-head gradients and
+actual scorer parameter changes after optimizer steps. It does not claim that
+the discrete arg-top-k operation itself is differentiable.
+
 ## Matched dense control
 
 `DenseTransformerMIL` uses the same projection, hidden size, head count, layer

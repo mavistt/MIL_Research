@@ -1,0 +1,74 @@
+{
+  "model_config": {
+    "input_dim": 32,
+    "n_classes": 2,
+    "hidden_dim": 32,
+    "heads": 4,
+    "layers": 3,
+    "sparse_budget": 0.25,
+    "selection_temperature": 1.0
+  },
+  "input_shape": [
+    1,
+    41,
+    32
+  ],
+  "loss": 1.2099751234054565,
+  "logits_finite": true,
+  "layers": [
+    {
+      "layer": 0,
+      "weight_grad_is_none": false,
+      "bias_grad_is_none": false,
+      "weight_grad_finite": true,
+      "bias_grad_finite": true,
+      "weight_grad_norm": 0.026941008865833282,
+      "bias_grad_norm": 1.208772804073277e-10,
+      "head_weight_grad_norms": [
+        0.014993557706475258,
+        0.011059233918786049,
+        0.013837942853569984,
+        0.01368268858641386
+      ],
+      "weight_parameter_change_norm": 0.0013470464618876576,
+      "weight_parameter_changed": true
+    },
+    {
+      "layer": 1,
+      "weight_grad_is_none": false,
+      "bias_grad_is_none": false,
+      "weight_grad_finite": true,
+      "bias_grad_finite": true,
+      "weight_grad_norm": 0.05277492105960846,
+      "bias_grad_norm": 1.0165530639483222e-09,
+      "head_weight_grad_norms": [
+        0.01755678839981556,
+        0.010011091828346252,
+        0.026120323687791824,
+        0.04116379842162132
+      ],
+      "weight_parameter_change_norm": 0.0026387511752545834,
+      "weight_parameter_changed": true
+    },
+    {
+      "layer": 2,
+      "weight_grad_is_none": false,
+      "bias_grad_is_none": false,
+      "weight_grad_finite": true,
+      "bias_grad_finite": true,
+      "weight_grad_norm": 0.027242615818977356,
+      "bias_grad_norm": 6.05786310003964e-10,
+      "head_weight_grad_norms": [
+        0.0074987346306443214,
+        0.013449183665215969,
+        0.017971035093069077,
+        0.013494092039763927
+      ],
+      "weight_parameter_change_norm": 0.0013621316757053137,
+      "weight_parameter_changed": true
+    }
+  ],
+  "selection_forward": "hard_topk_deterministic",
+  "selection_backward": "straight_through_softmax_surrogate",
+  "interpretation": "The hard selected set is discrete; scorer gradients use a straight-through surrogate and therefore train the score function without changing the hard forward selection rule."
+}

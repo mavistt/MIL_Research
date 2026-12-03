@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import torch
+import pytest
 
 from src.models.revisitable_sparse_attention.v0.attention import DenseSelfAttention, RevisitableSparseAttention
 from src.models.revisitable_sparse_attention.v0.models import DenseTransformerMIL, ReSAMilV0
@@ -89,3 +90,37 @@ def test_model_exposes_layerwise_headwise_reselection_trace():
     assert all(trace.indices.shape == (1, 3, 10) for trace in traces)  # CLS + ceil(33 * .25)
     assert all(torch.all(trace.indices[:, :, 0] == 0) for trace in traces)
     assert any(not torch.equal(traces[0].indices, trace.indices) for trace in traces[1:])
+
+
+def test_scorer_gradients_are_finite_nonzero_and_update_after_step():
+    torch.manual_seed(7)
+    model = ReSAMilV0(input_dim=24, n_classes=2, hidden_dim=24, heads=3, layers=2, budget=0.25)
+    optimizer = torch.optim.SGD(model.parameters(), lr=0.05)
+    x = torch.randn(1, 25, 24)
+    y = torch.tensor([1])
+    before = [block.attn.scorer.weight.detach().clone() for block in model.blocks]
+    logits, loss, _ = model.compute_training_loss(y, x, torch.ones(1, 25, dtype=torch.bool))
+    loss.backward()
+    for block in model.blocks:
+        gradient = block.attn.scorer.weight.grad
+        bias_gradient = block.attn.scorer.bias.grad
+        assert gradient is not None
+        assert bias_gradient is not None
+        assert torch.isfinite(gradient).all()
+        assert torch.isfinite(bias_gradient).all()
+        assert torch.linalg.vector_norm(gradient) > 0
+        assert all(torch.linalg.vector_norm(head_gradient) > 0 for head_gradient in gradient)
+    optimizer.step()
+    for old, block in zip(before, model.blocks):
+        assert not torch.equal(old, block.attn.scorer.weight.detach())
+
+
+@pytest.mark.parametrize("patch_count", [2, 9, 31, 67])
+def test_scorer_gradient_path_is_stable_for_multiple_bag_lengths(patch_count: int):
+    torch.manual_seed(8 + patch_count)
+    model = ReSAMilV0(input_dim=16, n_classes=2, hidden_dim=16, heads=2, layers=2, budget=0.25)
+    x = torch.randn(1, patch_count, 16)
+    logits = model(x)
+    logits.square().mean().backward()
+    assert torch.isfinite(logits).all()
+    assert all(block.attn.scorer.weight.grad is not None for block in model.blocks)

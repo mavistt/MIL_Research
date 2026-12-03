@@ -21,11 +21,17 @@ def classification_metrics(labels, probabilities, n_classes: int) -> dict:
     pred = p.argmax(axis=1)
     one_hot = np.eye(n_classes, dtype=float)[y]
     try:
-        auroc = float(roc_auc_score(y, p, multi_class="ovr", average="macro"))
+        if n_classes == 2:
+            auroc = float(roc_auc_score(y, p[:, 1]))
+        else:
+            auroc = float(roc_auc_score(y, p, multi_class="ovr", average="macro"))
     except ValueError:
         auroc = float("nan")
     try:
-        auprc = float(average_precision_score(one_hot, p, average="macro"))
+        if n_classes == 2:
+            auprc = float(average_precision_score(y, p[:, 1]))
+        else:
+            auprc = float(average_precision_score(one_hot, p, average="macro"))
     except ValueError:
         auprc = float("nan")
     precision, recall, f1, support = precision_recall_fscore_support(y, pred, labels=list(range(n_classes)), zero_division=0)

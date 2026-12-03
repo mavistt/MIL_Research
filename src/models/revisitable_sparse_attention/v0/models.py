@@ -22,10 +22,10 @@ class _MLP(nn.Module):
 
 
 class _EncoderBlock(nn.Module):
-    def __init__(self, dim: int, heads: int, mlp_ratio: float, dropout: float, sparse_budget: float | None) -> None:
+    def __init__(self, dim: int, heads: int, mlp_ratio: float, dropout: float, sparse_budget: float | None, selection_temperature: float = 1.0) -> None:
         super().__init__()
         self.norm1 = nn.LayerNorm(dim)
-        self.attn = DenseSelfAttention(dim, heads, dropout) if sparse_budget is None else RevisitableSparseAttention(dim, heads, sparse_budget, dropout)
+        self.attn = DenseSelfAttention(dim, heads, dropout) if sparse_budget is None else RevisitableSparseAttention(dim, heads, sparse_budget, dropout, selection_temperature)
         self.norm2 = nn.LayerNorm(dim)
         self.mlp = _MLP(dim, mlp_ratio, dropout)
 
@@ -41,7 +41,7 @@ class _EncoderBlock(nn.Module):
 
 
 class _TransformerMIL(nn.Module):
-    def __init__(self, input_dim: int, n_classes: int, hidden_dim: int, heads: int, layers: int, mlp_ratio: float, dropout: float, sparse_budget: float | None) -> None:
+    def __init__(self, input_dim: int, n_classes: int, hidden_dim: int, heads: int, layers: int, mlp_ratio: float, dropout: float, sparse_budget: float | None, selection_temperature: float = 1.0) -> None:
         super().__init__()
         self.input_dim = input_dim
         self.n_classes = n_classes
@@ -49,10 +49,11 @@ class _TransformerMIL(nn.Module):
         self.heads = heads
         self.layers = layers
         self.sparse_budget = sparse_budget
+        self.selection_temperature = selection_temperature
         self.proj = nn.Linear(input_dim, hidden_dim)
         self.cls_token = nn.Parameter(torch.zeros(1, 1, hidden_dim))
         nn.init.normal_(self.cls_token, std=0.02)
-        self.blocks = nn.ModuleList([_EncoderBlock(hidden_dim, heads, mlp_ratio, dropout, sparse_budget) for _ in range(layers)])
+        self.blocks = nn.ModuleList([_EncoderBlock(hidden_dim, heads, mlp_ratio, dropout, sparse_budget, selection_temperature) for _ in range(layers)])
         self.norm = nn.LayerNorm(hidden_dim)
         self.classifier = nn.Linear(hidden_dim, n_classes)
 
@@ -91,7 +92,7 @@ class _TransformerMIL(nn.Module):
         return logits, loss, {"bag_loss": loss}
 
     def parameter_config(self) -> dict[str, Any]:
-        return {"input_dim": self.input_dim, "n_classes": self.n_classes, "hidden_dim": self.hidden_dim, "heads": self.heads, "layers": self.layers, "sparse_budget": self.sparse_budget}
+        return {"input_dim": self.input_dim, "n_classes": self.n_classes, "hidden_dim": self.hidden_dim, "heads": self.heads, "layers": self.layers, "sparse_budget": self.sparse_budget, "selection_temperature": self.selection_temperature}
 
 
 class DenseTransformerMIL(_TransformerMIL):
@@ -104,5 +105,5 @@ class DenseTransformerMIL(_TransformerMIL):
 class ReSAMilV0(_TransformerMIL):
     """Revisitable sparse attention with per-layer, per-head token selection."""
 
-    def __init__(self, input_dim: int = 1536, n_classes: int = 2, hidden_dim: int = 256, heads: int = 8, layers: int = 2, mlp_ratio: float = 4.0, dropout: float = 0.0, budget: float = 0.25) -> None:
-        super().__init__(input_dim, n_classes, hidden_dim, heads, layers, mlp_ratio, dropout, sparse_budget=budget)
+    def __init__(self, input_dim: int = 1536, n_classes: int = 2, hidden_dim: int = 256, heads: int = 8, layers: int = 2, mlp_ratio: float = 4.0, dropout: float = 0.0, budget: float = 0.25, selection_temperature: float = 1.0) -> None:
+        super().__init__(input_dim, n_classes, hidden_dim, heads, layers, mlp_ratio, dropout, sparse_budget=budget, selection_temperature=selection_temperature)
