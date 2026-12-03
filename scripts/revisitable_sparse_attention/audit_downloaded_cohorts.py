@@ -55,10 +55,19 @@ def h5_summary(path: Path, sample_rows: int) -> dict:
                 coords_dtype=str(coords.dtype),
                 patch_count=int(features.shape[0]) if len(features.shape) == 2 else None,
             )
-            if len(features.shape) != 2 or len(coords.shape) != 2:
-                result["error"] = "datasets are not rank-2"
+            if len(features.shape) != 2:
+                result["error"] = "features must be rank-2"
                 return result
-            if features.shape[0] != coords.shape[0] or coords.shape[1] != 2:
+            if len(coords.shape) != 2:
+                result["error"] = "coords must be rank-2"
+                return result
+            if features.shape[1] != 1536:
+                result["error"] = f"features dimension mismatch: {features.shape[1]} != 1536"
+                return result
+            if coords.shape[1] != 2:
+                result["error"] = f"coords dimension mismatch: {coords.shape[1]} != 2"
+                return result
+            if features.shape[0] != coords.shape[0]:
                 result["error"] = "feature/coordinate row mismatch"
                 return result
             count = int(features.shape[0])
@@ -124,7 +133,10 @@ def main() -> None:
         if summary["patch_count"] is not None:
             patient["Patch count"] += summary["patch_count"]
             cohort_patch_counts[cohort].append(summary["patch_count"])
-        if summary["sample_finite"]:
+        if actual != expected:
+            mismatch = f"file size mismatch: {actual} != {expected}"
+            summary["error"] = f"{summary['error']}; {mismatch}" if summary["error"] else mismatch
+        if summary["sample_finite"] and not summary["error"]:
             with h5py.File(local_path, "r") as handle:
                 count = int(handle["features"].shape[0])
                 take = min(args.sample_rows_per_file, count)
@@ -196,8 +208,17 @@ def main() -> None:
         "errors": [row for row in integrity_rows if row["error"]],
         "sample_rows_per_file": args.sample_rows_per_file,
     }
+    audit["passed"] = bool(
+        audit["manifest_rows"] > 0
+        and audit["size_matches"] == audit["manifest_rows"]
+        and audit["h5_open"] == audit["manifest_rows"]
+        and audit["sample_finite"] == audit["manifest_rows"]
+        and not audit["errors"]
+    )
     (args.output_dir / "audit_summary.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
     print(json.dumps(audit, indent=2))
+    if not audit["passed"]:
+        raise SystemExit("Downloaded-cohort audit failed; see audit_summary.json and file_integrity.csv")
 
 
 if __name__ == "__main__":

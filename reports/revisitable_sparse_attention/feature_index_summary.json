@@ -7,17 +7,24 @@
     "TCGA-KIRP"
   ],
   "hdf5_sample_audit": {
-    "status": "blocked_by_huggingface_dataset_access_gate",
+    "status": "full_target_payload_audit_passed",
     "attempted": true,
-    "payloads_downloaded": 0,
-    "not_claimed": [
-      "HDF5 integrity",
-      "dataset shapes",
-      "attributes",
-      "patch counts",
-      "NaN/Inf scan",
-      "empty bags"
-    ]
+    "payloads_downloaded": 1947,
+    "target_counts": {
+      "TCGA-LUAD": 541,
+      "TCGA-LUSC": 512,
+      "TCGA-KICH": 77,
+      "TCGA-KIRC": 519,
+      "TCGA-KIRP": 298
+    },
+    "audit_summary": {
+      "manifest_rows": 1947,
+      "size_matches": 1947,
+      "h5_open": 1947,
+      "sample_finite": 1947,
+      "errors": []
+    },
+    "not_downloaded": ["CONCH v1.5 payload", "CPTAC", "WSI", "UNI2-h encoder weights"]
   },
   "sources": {
     "UNI2-h": {

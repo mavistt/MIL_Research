@@ -1,0 +1,17 @@
+dataset:
+  name: uni2h_hdf5
+  data_root: data/external/uni2h_features
+  nsclc_manifest: reports/revisitable_sparse_attention/tcga_nsclc_patient_manifest.csv
+  rcc_manifest: reports/revisitable_sparse_attention/tcga_rcc_patient_manifest.csv
+  input_dim: 1536
+  feature_dataset: features
+  coordinate_dataset: coords
+  patch_size: 256
+  magnification: 20
+  overlap: 0
+split:
+  seed: 1234
+  policy: patient_level_cohort_and_patch_count_stratified
+  proportions: [0.7, 0.2, 0.1]
+development:
+  test_hdf5_access: forbidden

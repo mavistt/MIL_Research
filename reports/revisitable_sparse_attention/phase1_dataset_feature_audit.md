@@ -9,13 +9,13 @@
 - **Branch:** `research/revisitable-sparse-attention`
 - **Audit base:** `origin/main` at `9597588f65e463893d1a43790234fc47a2c43249`
 - **Scope:** TCGA-LUAD, TCGA-LUSC, TCGA-KICH, TCGA-KIRC, TCGA-KIRP; UNI2-h and CONCH v1.5 feature indexes
-- **Prohibited actions respected:** no training, no WSI download, no baseline/checkpoint modification, no Test use, no ReSA-MIL implementation; only the five explicitly authorized UNI2-h Cohorts were downloaded
+- **Prohibited actions respected:** no training, no WSI download, no baseline/checkpoint modification, no Test-based model development or tuning, no ReSA-MIL implementation; only the five explicitly authorized UNI2-h Cohorts were downloaded
 
 ## Executive conclusion
 
 The two proposed tasks are feasible for the target UNI2-h payload. The complete target set contains exactly 1,947 HDF5 files: LUAD 541, LUSC 512, KICH 77, KIRC 519, and KIRP 298. All 1,947 files were downloaded into the independent HPC workspace, matched the remote byte-size manifest, opened successfully as HDF5, and passed finite-value/row-alignment checks on deterministic sampled rows. The CONCH v1.5 index remains a later robustness candidate and was not downloaded.
 
-The earlier failure was an authentication-state problem, not a bad path or an HPC Xet/CDN connectivity failure. The Hugging Face page is publicly viewable and its README says “no login is needed,” but the same page marks the repository as gated and shows that the account has been granted access. Unauthenticated HDF5 requests return `401 GatedRepo`; after the authorized HPC account logged in, the official `hf_hub_download` call succeeded. The complete target payload and metadata/feature-profile audit are now complete. No model training, WSI download, Test use, or ReSA-MIL implementation was performed.
+The earlier failure was an authentication-state problem, not a bad path or an HPC Xet/CDN connectivity failure. The Hugging Face page is publicly viewable and its README says “no login is needed,” but the same page marks the repository as gated and shows that the account has been granted access. Unauthenticated HDF5 requests return `401 GatedRepo`; after the authorized HPC account logged in, the official `hf_hub_download` call succeeded. The complete target payload and metadata/feature-profile audit are now complete. No model training, WSI download, Test-based model selection/metric tuning, or ReSA-MIL implementation was performed.
 
 ## 1. Feature source audit
 
@@ -79,7 +79,7 @@ The download used the official `huggingface_hub` snapshot mechanism with the fiv
 | TCGA-KIRP | 298 | 25.66 GB |
 | **Total** | **1,947** | **166.97 GB indexed** |
 
-The post-download audit reported `manifest_rows=1947`, `size_matches=1947`, `h5_open=1947`, `sample_finite=1947`, and `errors=[]`. Every file exposed rank-2 `features` and `coords` datasets with aligned row counts; the feature width was 1536, and deterministic 32-row-per-file samples were finite. Detailed machine-readable outputs are in `full_download_audit/file_integrity.csv`, `audit_summary.json`, and the cohort/patient summaries.
+The post-download audit reported `manifest_rows=1947`, `size_matches=1947`, `h5_open=1947`, `sample_finite=1947`, and `errors=[]`. Every file exposed rank-2 `features` and `coords` datasets with aligned row counts; the feature width was 1536, and deterministic 32-row-per-file samples were finite. The detailed per-file CSV is HPC-only at `/data2/lyt/WSI-MIL-ReSA-MIL/experiments/revisitable_sparse_attention/dataset_feature_audit/reports/full_download_audit/file_integrity.csv`; the compact audit summary and cohort/patient summaries are retained in the repository.
 
 ### 1.4 Download failure diagnosis
 
@@ -157,7 +157,7 @@ This confirms the user’s concern: the classes are not identical in Bag-size pr
 | NSCLC | train / val / test | 670 / 192 / 94 | 734 / 207 / 112 | 9,388,649 / 2,609,378 / 1,468,273 |
 | RCC | train / val / test | 605 / 172 / 87 | 624 / 176 / 94 | 9,223,908 / 2,575,284 / 1,430,315 |
 
-The per-Cohort split table is in `patient_split_summary.csv`; the separate manifests are `tcga_nsclc_patient_manifest.csv` and `tcga_rcc_patient_manifest.csv`. These are data manifests, not model results, and no Test metric was used to construct them.
+The per-Cohort split table is in `patient_split_summary.csv`; the separate manifests are `tcga_nsclc_patient_manifest.csv` and `tcga_rcc_patient_manifest.csv`. These are data manifests, not model results. Test rows were included in the pre-model data-integrity audit and Bag-size profiling used to document the frozen dataset, but no Test HDF5, label, metric, or output was used for training, model selection, threshold choice, or metric tuning.
 
 ## 4. Compatibility with MIL_Research
 
@@ -206,7 +206,7 @@ The UNI2-h card states that the features use CC BY-NC-ND 4.0 and that the underl
 - Download diagnostics: `reports/revisitable_sparse_attention/hdf5_diagnostics/sample_1.json` through `sample_10.json`
 - Authenticated sample inspection: `reports/revisitable_sparse_attention/hdf5_diagnostics/sample_01_after_auth_hdf5_inspection.json`
 - Full download integrity: `reports/revisitable_sparse_attention/full_download_audit/audit_summary.json`
-- Per-file integrity: `reports/revisitable_sparse_attention/full_download_audit/file_integrity.csv`
+- Per-file integrity: HPC-only at `/data2/lyt/WSI-MIL-ReSA-MIL/experiments/revisitable_sparse_attention/dataset_feature_audit/reports/full_download_audit/file_integrity.csv`; intentionally omitted from GitHub because it is a large derived CSV
 - Cohort Patch profile: `reports/revisitable_sparse_attention/full_download_audit/cohort_patch_summary.csv`
 - Sampled feature profile: `reports/revisitable_sparse_attention/full_download_audit/sampled_feature_summary.csv`
 - Patient-level split summary: `reports/revisitable_sparse_attention/patient_split_summary.csv`
