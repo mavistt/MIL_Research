@@ -1,0 +1,98 @@
+{
+  "status": "PASS",
+  "device": "cuda:0",
+  "slide_id": "TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0",
+  "patient_id": "TCGA-J2-8192",
+  "patch_count": 47520,
+  "hdf5": "/data2/lyt/WSI-MIL-ReSA-MIL/data/external/uni2h_features/TCGA/TCGA-LUAD/TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0.h5",
+  "results": [
+    {
+      "model": "dense",
+      "status": "ok",
+      "logits_shape": [
+        1,
+        2
+      ],
+      "token_count_in": 47520,
+      "loss": 0.629261314868927,
+      "logits_finite": true,
+      "loss_finite": true,
+      "gradients_finite": true,
+      "scorer_grad_norms": [],
+      "scorer_parameter_update_norms": [],
+      "elapsed_seconds": 8.88603181950748,
+      "peak_gpu_memory_mb": 2091.18,
+      "selected_token_counts": [
+        [
+          47521
+        ],
+        [
+          47521
+        ]
+      ]
+    },
+    {
+      "model": "resa10",
+      "status": "ok",
+      "logits_shape": [
+        1,
+        2
+      ],
+      "token_count_in": 47520,
+      "loss": 0.2969507575035095,
+      "logits_finite": true,
+      "loss_finite": true,
+      "gradients_finite": true,
+      "scorer_grad_norms": [
+        4.7068868298083544e-05,
+        1.9757044356083497e-05
+      ],
+      "scorer_parameter_update_norms": [
+        0.004347583744674921,
+        0.004299926571547985
+      ],
+      "elapsed_seconds": 0.6679895082488656,
+      "peak_gpu_memory_mb": 2219.41,
+      "selected_token_counts": [
+        [
+          4753
+        ],
+        [
+          4753
+        ]
+      ]
+    },
+    {
+      "model": "resa25",
+      "status": "ok",
+      "logits_shape": [
+        1,
+        2
+      ],
+      "token_count_in": 47520,
+      "loss": 0.7400000691413879,
+      "logits_finite": true,
+      "loss_finite": true,
+      "gradients_finite": true,
+      "scorer_grad_norms": [
+        8.116918615996838e-05,
+        4.223734140396118e-05
+      ],
+      "scorer_parameter_update_norms": [
+        0.004401591140776873,
+        0.004363382700830698
+      ],
+      "elapsed_seconds": 0.6658771503716707,
+      "peak_gpu_memory_mb": 2384.59,
+      "selected_token_counts": [
+        [
+          11881
+        ],
+        [
+          11881
+        ]
+      ]
+    }
+  ],
+  "test_hdf5_access": false
+}

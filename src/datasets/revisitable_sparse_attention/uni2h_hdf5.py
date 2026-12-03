@@ -29,33 +29,37 @@ class Uni2HRecord:
     patch_count: int
 
 
-def _read_manifest(path: Path) -> list[Uni2HRecord]:
+def _read_manifest(path: Path, split: str | None = None) -> list[Uni2HRecord]:
     with path.open(newline="", encoding="utf-8") as handle:
-        rows = list(csv.DictReader(handle))
-    required = {
-        "Task", "Cohort", "Numeric label", "Slide ID", "Patient ID",
-        "Source path", "Feature dimension", "Split", "Patch count",
-    }
-    if not rows:
-        raise ValueError(f"Manifest is empty: {path}")
-    missing = required.difference(rows[0])
-    if missing:
-        raise ValueError(f"Manifest missing columns {sorted(missing)}: {path}")
-    records = []
-    for row in rows:
-        records.append(
-            Uni2HRecord(
-                task=row["Task"],
-                cohort=row["Cohort"],
-                label=int(row["Numeric label"]),
-                slide_id=row["Slide ID"],
-                patient_id=row["Patient ID"],
-                source_path=row["Source path"],
-                split=row["Split"],
-                feature_dim=int(row["Feature dimension"]),
-                patch_count=int(row["Patch count"]),
+        reader = csv.DictReader(handle)
+        required = {
+            "Task", "Cohort", "Numeric label", "Slide ID", "Patient ID",
+            "Source path", "Feature dimension", "Split", "Patch count",
+        }
+        if reader.fieldnames is None:
+            raise ValueError(f"Manifest is empty: {path}")
+        missing = required.difference(reader.fieldnames)
+        if missing:
+            raise ValueError(f"Manifest missing columns {sorted(missing)}: {path}")
+        records = []
+        for row in reader:
+            # Filter before converting the label field. A Train/Val dataset
+            # therefore never loads Test labels into the Python process.
+            if split is not None and row["Split"] != split:
+                continue
+            records.append(
+                Uni2HRecord(
+                    task=row["Task"],
+                    cohort=row["Cohort"],
+                    label=int(row["Numeric label"]),
+                    slide_id=row["Slide ID"],
+                    patient_id=row["Patient ID"],
+                    source_path=row["Source path"],
+                    split=row["Split"],
+                    feature_dim=int(row["Feature dimension"]),
+                    patch_count=int(row["Patch count"]),
+                )
             )
-        )
     return records
 
 
@@ -78,13 +82,12 @@ class Uni2HHDF5Bags(Dataset):
         self.manifest_path = Path(manifest)
         self.data_root = Path(data_root)
         self.expected_feature_dim = int(expected_feature_dim)
-        records = _read_manifest(self.manifest_path)
+        records = _read_manifest(self.manifest_path, split=split)
         allowed_cohorts = None if cohorts is None else set(cohorts)
         self._records = [
             record
             for record in records
-            if (split is None or record.split == split)
-            and (task is None or record.task == task)
+            if (task is None or record.task == task)
             and (allowed_cohorts is None or record.cohort in allowed_cohorts)
         ]
         if not self._records:

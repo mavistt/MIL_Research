@@ -155,6 +155,7 @@ def main() -> None:
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--resume", type=Path, default=None)
     parser.add_argument("--max-train-wsis", type=int, default=0)
     parser.add_argument("--max-val-wsis", type=int, default=0)
     args = parser.parse_args()
@@ -163,7 +164,7 @@ def main() -> None:
     cfg = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     output = _resolve(root, str(args.output_dir))
     output.mkdir(parents=True, exist_ok=True)
-    if any(output.iterdir()):
+    if any(output.iterdir()) and args.resume is None:
         raise FileExistsError(f"Refusing to overwrite non-empty output: {output}")
     _seed(args.seed)
     device = _device(str(cfg["training"].get("device", "auto")))
@@ -175,10 +176,21 @@ def main() -> None:
     best_score = -float("inf")
     best_epoch = 0
     stale_epochs = 0
+    start_epoch = 1
+    if args.resume is not None:
+        resume_path = _resolve(root, str(args.resume))
+        checkpoint = torch.load(resume_path, map_location=device, weights_only=False)
+        model.load_state_dict(checkpoint["model"])
+        optimizer.load_state_dict(checkpoint["optimizer"])
+        history = list(checkpoint.get("history", []))
+        best_score = float(checkpoint.get("best_score", best_score))
+        best_epoch = int(checkpoint.get("best_epoch", best_epoch))
+        stale_epochs = int(checkpoint.get("stale_epochs", stale_epochs))
+        start_epoch = int(checkpoint["epoch"]) + 1
     started = time.perf_counter()
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
-    for epoch in range(1, int(cfg["training"]["epochs"]) + 1):
+    for epoch in range(start_epoch, int(cfg["training"]["epochs"]) + 1):
         model.train()
         train_losses = []
         scorer_diagnostics = []
@@ -204,14 +216,14 @@ def main() -> None:
         history.append(record)
         val["predictions"].to_csv(output / f"predictions_val_epoch_{epoch}.csv", index=False)
         val["patient_predictions"].to_csv(output / f"predictions_val_patient_epoch_{epoch}.csv", index=False)
-        torch.save({"model": model.state_dict(), "config": cfg, "seed": args.seed, "epoch": epoch, "val_metrics": val["metrics"]}, output / f"checkpoint_epoch_{epoch}.pt")
+        torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(), "config": cfg, "seed": args.seed, "epoch": epoch, "val_metrics": val["metrics"], "history": history, "best_score": best_score, "best_epoch": best_epoch, "stale_epochs": stale_epochs}, output / f"checkpoint_epoch_{epoch}.pt")
         score = float(val["metrics"]["auroc_macro_ovr"])
         improved = (np.isfinite(score) and score > best_score) or (best_epoch == 0 and np.isfinite(val["loss"]))
         if improved:
             best_score = score if np.isfinite(score) else best_score
             best_epoch = epoch
             stale_epochs = 0
-            torch.save({"model": model.state_dict(), "config": cfg, "seed": args.seed, "epoch": epoch, "val_metrics": val["metrics"], "val_patient_metrics": val["patient_metrics"]}, output / "checkpoint_best.pt")
+            torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(), "config": cfg, "seed": args.seed, "epoch": epoch, "val_metrics": val["metrics"], "val_patient_metrics": val["patient_metrics"], "history": history, "best_score": best_score, "best_epoch": best_epoch, "stale_epochs": stale_epochs}, output / "checkpoint_best.pt")
             val["predictions"].to_csv(output / "predictions_val_wsi_best.csv", index=False)
             val["patient_predictions"].to_csv(output / "predictions_val_patient_best.csv", index=False)
         elif bool(cfg["training"].get("early_stopping", True)):
@@ -231,6 +243,7 @@ def main() -> None:
         "max_train_wsis": args.max_train_wsis,
         "max_val_wsis": args.max_val_wsis,
         "test_hdf5_access": "forbidden_and_not_performed",
+        "resumed_from": None if args.resume is None else str(_resolve(root, str(args.resume))),
     }
     (output / "history.json").write_text(json.dumps(history, indent=2, allow_nan=True), encoding="utf-8")
     (output / "run_metadata.json").write_text(json.dumps(metadata, indent=2, allow_nan=True), encoding="utf-8")

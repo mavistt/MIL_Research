@@ -104,3 +104,14 @@ separate QKV, Selection, Attention, Scatter/Output Projection, Forward,
 Backward, and Forward+Backward fields. No formal training was started during
 this review.
 
+## Phase 2B.2 full-data preflight
+
+The maximum Train bag gate passed at 47,520 patches for Dense, ReSA-10%, and
+ReSA-25%, including Forward, Backward, Optimizer Step, finite gradients, and
+ReSA scorer updates. The synchronized 10-warmup/30-measurement benchmark and
+the full-data one-epoch rehearsal are documented separately in
+`phase2b_full_data_preflight.md` and the `phase2b2_artifacts/` directory.
+Dense and ReSA-25% each processed the complete 734/207 Train/Val split with
+no Test access. These are preflight/resource results, not final model
+performance.
+

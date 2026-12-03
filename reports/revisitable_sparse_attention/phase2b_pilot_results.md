@@ -90,3 +90,12 @@ These are one-epoch, 16-WSI validation pilot numbers. They are useful for
 checking training and diagnostics, not for claiming final performance,
 generalization, or innovation. Complete 1,053-WSI training remains deferred.
 
+## Phase 2B.2 status
+
+The prior bounded pilot remains unchanged and is not mixed with the new
+preflight outputs. Full-data one-epoch rehearsals were subsequently completed
+in new directories for Dense and ReSA-25% using 734 Train and 207 Val WSI.
+The rehearsal metrics and runtimes are recorded in
+`phase2b_full_data_preflight.md`; they are explicitly not formal performance
+results. No multi-epoch or multi-seed training was started.
+

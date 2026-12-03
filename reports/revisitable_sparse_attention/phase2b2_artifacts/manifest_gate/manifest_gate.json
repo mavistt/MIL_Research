@@ -1,0 +1,63 @@
+{
+  "manifest": "/data2/lyt/WSI-MIL-ReSA-MIL/reports/revisitable_sparse_attention/tcga_nsclc_patient_manifest.csv",
+  "manifest_sha256": "4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23",
+  "split_rows": {
+    "test": 112,
+    "train": 734,
+    "val": 207
+  },
+  "split_patient_counts": {
+    "test": 94,
+    "train": 670,
+    "val": 192
+  },
+  "split_slide_counts": {
+    "test": 112,
+    "train": 734,
+    "val": 207
+  },
+  "split_feature_dimensions": {
+    "test": [
+      1536
+    ],
+    "train": [
+      1536
+    ],
+    "val": [
+      1536
+    ]
+  },
+  "train_labels": {
+    "0": 371,
+    "1": 363
+  },
+  "val_labels": {
+    "0": 111,
+    "1": 96
+  },
+  "patient_overlap": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "patient_total_patch_consistent_train_val": true,
+  "max_train_bag": {
+    "slide_id": "TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0",
+    "patient_id": "TCGA-J2-8192",
+    "source_path": "TCGA/TCGA-LUAD/TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0.h5",
+    "patch_count": 47520
+  },
+  "test_labels_accessed": false,
+  "test_hdf5_accessed": false,
+  "checks": {
+    "expected_split_rows_and_patients": true,
+    "unique_slide_ids": true,
+    "no_patient_leakage": true,
+    "train_val_both_classes": true,
+    "train_val_feature_dim_1536": true,
+    "patient_total_patch_consistency": true,
+    "max_train_patch_count_47520": true,
+    "test_not_read": true
+  },
+  "status": "PASS"
+}

@@ -68,3 +68,13 @@ path, so the mechanism comparison has a defined control.
 - A budget of 1.0 is a numerical mechanism control, not the intended sparse
   operating point.
 
+## Phase 2B.2 implementation readiness
+
+The isolated preflight adds a full-data formal dispatcher, independent full
+NSCLC configurations, resumable optimizer-bearing checkpoints, and a
+Split-filtered manifest reader. Dense and ReSA configurations remain matched
+at hidden dimension 256, 8 heads, 2 layers, MLP ratio 4, dropout 0, Adam,
+learning rate `1e-4`, and weight decay `1e-5`; ReSA-25% is the main setting.
+The full-data rehearsal used no max-WSI limits and passed on 734 Train / 207
+Val WSI. Formal multi-epoch training remains outside this preflight.
+

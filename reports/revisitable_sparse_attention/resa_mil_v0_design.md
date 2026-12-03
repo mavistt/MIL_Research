@@ -58,3 +58,14 @@ the data adapter for later analysis, but v0 does not use coordinates in the
 selector. Spatially aware scoring and stronger selection objectives are deferred
 until the minimal architecture passes its correctness and pilot gates.
 
+## Phase 2B.2 full-data preflight update
+
+The migration design passed the maximum-bag and full-data rehearsal gates on
+the complete NSCLC Train/Val split. The exact 47,520-patch Train bag ran
+without truncation for Dense, ReSA-10%, and ReSA-25%. A separate synchronized
+CUDA benchmark measured end-to-end and traced stage costs; no efficiency
+claim is inferred from asymptotic complexity alone. Full-data one-epoch
+rehearsals also completed for Dense and ReSA-25% with 734 Train and 207 Val
+WSI. These remain trainability/resource checks rather than classification
+evidence.
+

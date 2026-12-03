@@ -28,6 +28,7 @@ def _args() -> argparse.Namespace:
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--resume", type=Path, default=None)
     parser.add_argument("--max-train-wsis", type=int, default=0)
     parser.add_argument("--max-val-wsis", type=int, default=0)
     return parser.parse_args()
@@ -170,7 +171,7 @@ def main() -> None:
     _seed_everything(args.seed)
     output = _resolve(root, str(args.output_dir))
     output.mkdir(parents=True, exist_ok=True)
-    if any(output.iterdir()):
+    if any(output.iterdir()) and args.resume is None:
         raise FileExistsError(f"Refusing to overwrite non-empty output: {output}")
     device = _device(str(cfg["training"].get("device", "auto")))
     n_classes = int(cfg["model"]["n_classes"])
@@ -185,10 +186,21 @@ def main() -> None:
     best_epoch = 0
     stale = 0
     history = []
+    start_epoch = 1
+    if args.resume is not None:
+        resume_path = _resolve(root, str(args.resume))
+        checkpoint = torch.load(resume_path, map_location=device, weights_only=False)
+        model.load_state_dict(checkpoint["model"])
+        optimizer.load_state_dict(checkpoint["optimizer"])
+        history = list(checkpoint.get("history", []))
+        best = float(checkpoint.get("best", best))
+        best_epoch = int(checkpoint.get("best_epoch", best_epoch))
+        stale = int(checkpoint.get("stale", stale))
+        start_epoch = int(checkpoint["epoch"]) + 1
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
     started_all = time.perf_counter()
-    for epoch in range(1, int(cfg["training"]["epochs"]) + 1):
+    for epoch in range(start_epoch, int(cfg["training"]["epochs"]) + 1):
         if device.type == "cuda":
             torch.cuda.synchronize(device)
         train_loss, train_seconds, train_count = _train_epoch(model, train_loader, optimizer, device)
@@ -203,7 +215,7 @@ def main() -> None:
             best = score
             best_epoch = epoch
             stale = 0
-            torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(), "epoch": epoch, "val_metrics": val["wsi_metrics"], "config": cfg}, output / "checkpoint_best.pt")
+            torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(), "epoch": epoch, "val_metrics": val["wsi_metrics"], "config": cfg, "history": history, "best": best, "best_epoch": best_epoch, "stale": stale}, output / "checkpoint_best.pt")
             val["wsi_predictions"].to_csv(output / "predictions_val_wsi.csv", index=False)
             val["patient_predictions"].to_csv(output / "predictions_val_patient.csv", index=False)
             save_json(val["wsi_metrics"], output / "metrics_val_wsi.json")
@@ -233,7 +245,7 @@ def main() -> None:
         "input_dim": cfg["model"]["input_dim"], "n_classes": n_classes, "best_epoch": best_epoch, "actual_epochs": len(history),
         "max_train_wsis": args.max_train_wsis, "max_val_wsis": args.max_val_wsis,
         "total_training_seconds": time.perf_counter() - started_all, "gpu_name": torch.cuda.get_device_name(device) if device.type == "cuda" else None, "gpu_total_memory_mb": round(torch.cuda.get_device_properties(device).total_memory / (1024 * 1024), 2) if device.type == "cuda" else None, "peak_gpu_memory_mb": round(torch.cuda.max_memory_allocated(device) / (1024 * 1024), 2) if device.type == "cuda" else None,
-        "test_hdf5_access": "forbidden_and_not_performed", "selection_metric": "val_wsi_auroc_macro_ovr", "patient_aggregation": "mean_probability_per_patient",
+        "test_hdf5_access": "forbidden_and_not_performed", "selection_metric": "val_wsi_auroc_macro_ovr", "patient_aggregation": "mean_probability_per_patient", "resumed_from": None if args.resume is None else str(_resolve(root, str(args.resume))),
     }
     save_json(metadata, output / "run_metadata.json")
     print(f"completed={output}", flush=True)

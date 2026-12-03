@@ -1,0 +1,123 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.3063966640138733,
+    "val_loss": 0.19167915049542172,
+    "val_metrics": {
+      "n": 207,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9819819819819819,
+      "auprc_macro_ovr": 0.9827637136676296,
+      "auprc_positive_class_ap": 0.9814320641212236,
+      "accuracy": 0.9227053140096618,
+      "balanced_accuracy": 0.9244087837837838,
+      "macro_f1": 0.9225589225589226,
+      "per_class": {
+        "0": {
+          "precision": 0.9523809523809523,
+          "recall": 0.9009009009009009,
+          "f1": 0.9259259259259259,
+          "support": 111
+        },
+        "1": {
+          "precision": 0.8921568627450981,
+          "recall": 0.9479166666666666,
+          "f1": 0.9191919191919192,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          100,
+          11
+        ],
+        [
+          5,
+          91
+        ]
+      ]
+    },
+    "val_patient_metrics": {
+      "n": 192,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9800347222222223,
+      "auprc_macro_ovr": 0.9808433505761022,
+      "auprc_positive_class_ap": 0.9819932036955209,
+      "accuracy": 0.921875,
+      "balanced_accuracy": 0.921875,
+      "macro_f1": 0.9218219821384945,
+      "per_class": {
+        "0": {
+          "precision": 0.945054945054945,
+          "recall": 0.8958333333333334,
+          "f1": 0.9197860962566845,
+          "support": 96
+        },
+        "1": {
+          "precision": 0.900990099009901,
+          "recall": 0.9479166666666666,
+          "f1": 0.9238578680203046,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          86,
+          10
+        ],
+        [
+          5,
+          91
+        ]
+      ]
+    },
+    "train_seconds": 2193.3343208851293,
+    "scorer_diagnostics": {
+      "batches": 734,
+      "last_batch": [
+        {
+          "layer": 0,
+          "weight_grad_is_none": false,
+          "weight_grad_norm": 1.1620451914495789e-05,
+          "head_weight_grad_norms": [
+            1.1114323115180014e-06,
+            3.693693770401296e-06,
+            1.6095892760858987e-06,
+            1.4121058029559208e-06,
+            8.761518074607011e-06,
+            2.1022215150878765e-06,
+            5.824707841384225e-06,
+            6.787278152842191e-07
+          ],
+          "weight_parameter_change_norm": 0.00023199596034828573,
+          "weight_parameter_changed": true
+        },
+        {
+          "layer": 1,
+          "weight_grad_is_none": false,
+          "weight_grad_norm": 5.752469860453857e-06,
+          "head_weight_grad_norms": [
+            5.480329150486796e-07,
+            4.776795776706422e-06,
+            4.213617330606212e-07,
+            1.9856045128108235e-06,
+            9.115688612837403e-07,
+            1.573515191921615e-06,
+            1.0115148825207143e-06,
+            1.2339169188635424e-06
+          ],
+          "weight_parameter_change_norm": 0.0002770047867670655,
+          "weight_parameter_changed": true
+        }
+      ],
+      "max_weight_grad_norm_by_layer": [
+        0.10427897423505783,
+        0.01429634727537632
+      ],
+      "changed_batches_by_layer": [
+        734,
+        734
+      ]
+    }
+  }
+]
