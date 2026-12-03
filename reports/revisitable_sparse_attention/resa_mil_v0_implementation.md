@@ -1,0 +1,50 @@
+# ReSA-MIL v0 Implementation
+
+## Scope
+
+This document describes the first minimal ReSA-MIL implementation. It is an
+architecture and mechanism validation artifact, not a claim of final model
+quality or efficiency.
+
+## Code layout
+
+- `src/models/revisitable_sparse_attention/v0/attention.py`: matched dense
+  attention and per-head revisitable sparse attention.
+- `src/models/revisitable_sparse_attention/v0/models.py`: shared Transformer
+  MIL backbone, `DenseTransformerMIL`, and `ReSAMilV0`.
+- `tests/revisitable_sparse_attention/test_resa_v0.py`: synthetic unit tests.
+
+## Forward mechanism
+
+For each encoder layer, ReSA-MIL first projects the full restored sequence to
+Q/K/V. A learnable linear scorer produces one score per patch and per head.
+The top-k patch indices are selected independently for each head, while the
+CLS index is forcibly added. The same indices gather Q, K, and V. Attention is
+then evaluated only on this compressed sequence. The result is scattered into
+the original sequence positions; positions not selected at this layer receive
+zero attention contribution and retain their previous state through the block
+residual. The full restored sequence is passed to the next layer, which scores
+all patches again.
+
+This is deliberately synchronous Q/K/V compression and scatter restoration. It
+is not the different approximation in which every query attends to a reduced
+key/value set.
+
+## Matched dense control
+
+`DenseTransformerMIL` uses the same projection, hidden size, head count, layer
+count, MLP, normalization, CLS token, and classifier. Its attention path uses
+all tokens. ReSA-MIL adds only the sparse scorer and selection/gather/scatter
+path, so the mechanism comparison has a defined control.
+
+## Known v0 boundaries
+
+- The current adapter expects batch size one or an unpadded common sequence.
+- Variable-length WSI bags are therefore evaluated one bag at a time.
+- There is no causal window, attention cache, memory module, router, or
+  diversity objective.
+- Runtime and memory must be measured empirically; no speedup is inferred from
+  the sparse asymptotic form.
+- A budget of 1.0 is a numerical mechanism control, not the intended sparse
+  operating point.
+

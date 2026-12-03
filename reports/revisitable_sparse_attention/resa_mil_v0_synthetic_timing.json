@@ -1,0 +1,317 @@
+{
+  "device": "cpu",
+  "rows": [
+    {
+      "patch_count": 32,
+      "model": "dense",
+      "status": "ok",
+      "logits_shape": [
+        1,
+        2
+      ],
+      "total_forward_backward_seconds": 0.33991753216832876,
+      "peak_gpu_memory_bytes": null,
+      "gradients_finite": true,
+      "layers": [
+        {
+          "selection_seconds": 0.0,
+          "attention_seconds": 0.0047521935775876045,
+          "scatter_seconds": 0.0,
+          "selected_tokens_per_head": 33
+        },
+        {
+          "selection_seconds": 0.0,
+          "attention_seconds": 0.0004791039973497391,
+          "scatter_seconds": 0.0,
+          "selected_tokens_per_head": 33
+        }
+      ]
+    },
+    {
+      "patch_count": 32,
+      "model": "resa_budget_0.10",
+      "status": "ok",
+      "logits_shape": [
+        1,
+        2
+      ],
+      "total_forward_backward_seconds": 0.016758632846176624,
+      "peak_gpu_memory_bytes": null,
+      "gradients_finite": true,
+      "layers": [
+        {
+          "selection_seconds": 0.0003985520452260971,
+          "attention_seconds": 9.620003402233124e-05,
+          "scatter_seconds": 0.0002983454614877701,
+          "selected_tokens_per_head": 5
+        },
+        {
+          "selection_seconds": 0.00020730774849653244,
+          "attention_seconds": 7.816310971975327e-05,
+          "scatter_seconds": 0.00017826631665229797,
+          "selected_tokens_per_head": 5
+        }
+      ]
+    },
+    {
+      "patch_count": 32,
+      "model": "resa_budget_0.25",
+      "status": "ok",
+      "logits_shape": [
+        1,
+        2
+      ],
+      "total_forward_backward_seconds": 0.01181549858301878,
+      "peak_gpu_memory_bytes": null,
+      "gradients_finite": true,
+      "layers": [
+        {
+          "selection_seconds": 0.0002708202227950096,
+          "attention_seconds": 0.0004407670348882675,
+          "scatter_seconds": 0.00021124538034200668,
+          "selected_tokens_per_head": 9
+        },
+        {
+          "selection_seconds": 0.00020815152674913406,
+          "attention_seconds": 7.759407162666321e-05,
+          "scatter_seconds": 0.00023781321942806244,
+          "selected_tokens_per_head": 9
+        }
+      ]
+    },
+    {
+      "patch_count": 32,
+      "model": "resa_budget_1.00",
+      "status": "ok",
+      "logits_shape": [
+        1,
+        2
+      ],
+      "total_forward_backward_seconds": 0.014362338930368423,
+      "peak_gpu_memory_bytes": null,
+      "gradients_finite": true,
+      "layers": [
+        {
+          "selection_seconds": 0.00028024520725011826,
+          "attention_seconds": 0.00012480374425649643,
+          "scatter_seconds": 0.00026555266231298447,
+          "selected_tokens_per_head": 33
+        },
+        {
+          "selection_seconds": 0.00022452138364315033,
+          "attention_seconds": 7.911492139101028e-05,
+          "scatter_seconds": 0.0002463413402438164,
+          "selected_tokens_per_head": 33
+        }
+      ]
+    },
+    {
+      "patch_count": 128,
+      "model": "dense",
+      "status": "ok",
+      "logits_shape": [
+        1,
+        2
+      ],
+      "total_forward_backward_seconds": 0.02114198263734579,
+      "peak_gpu_memory_bytes": null,
+      "gradients_finite": true,
+      "layers": [
+        {
+          "selection_seconds": 0.0,
+          "attention_seconds": 0.0001674443483352661,
+          "scatter_seconds": 0.0,
+          "selected_tokens_per_head": 129
+        },
+        {
+          "selection_seconds": 0.0,
+          "attention_seconds": 0.0001472923904657364,
+          "scatter_seconds": 0.0,
+          "selected_tokens_per_head": 129
+        }
+      ]
+    },
+    {
+      "patch_count": 128,
+      "model": "resa_budget_0.10",
+      "status": "ok",
+      "logits_shape": [
+        1,
+        2
+      ],
+      "total_forward_backward_seconds": 0.056560028344392776,
+      "peak_gpu_memory_bytes": null,
+      "gradients_finite": true,
+      "layers": [
+        {
+          "selection_seconds": 0.00033619068562984467,
+          "attention_seconds": 0.00010804366320371628,
+          "scatter_seconds": 0.0003941105678677559,
+          "selected_tokens_per_head": 14
+        },
+        {
+          "selection_seconds": 0.00028636306524276733,
+          "attention_seconds": 0.00012034457176923752,
+          "scatter_seconds": 0.0004751589149236679,
+          "selected_tokens_per_head": 14
+        }
+      ]
+    },
+    {
+      "patch_count": 128,
+      "model": "resa_budget_0.25",
+      "status": "ok",
+      "logits_shape": [
+        1,
+        2
+      ],
+      "total_forward_backward_seconds": 0.019002691842615604,
+      "peak_gpu_memory_bytes": null,
+      "gradients_finite": true,
+      "layers": [
+        {
+          "selection_seconds": 0.0003752047196030617,
+          "attention_seconds": 0.00012103281915187836,
+          "scatter_seconds": 0.00039703305810689926,
+          "selected_tokens_per_head": 33
+        },
+        {
+          "selection_seconds": 0.0003373771905899048,
+          "attention_seconds": 0.00013488903641700745,
+          "scatter_seconds": 0.000370255671441555,
+          "selected_tokens_per_head": 33
+        }
+      ]
+    },
+    {
+      "patch_count": 128,
+      "model": "resa_budget_1.00",
+      "status": "ok",
+      "logits_shape": [
+        1,
+        2
+      ],
+      "total_forward_backward_seconds": 0.127056241966784,
+      "peak_gpu_memory_bytes": null,
+      "gradients_finite": true,
+      "layers": [
+        {
+          "selection_seconds": 0.00043575745075941086,
+          "attention_seconds": 0.0002112891525030136,
+          "scatter_seconds": 0.0194898946210742,
+          "selected_tokens_per_head": 129
+        },
+        {
+          "selection_seconds": 0.00044480711221694946,
+          "attention_seconds": 0.00019297190010547638,
+          "scatter_seconds": 0.0005631037056446075,
+          "selected_tokens_per_head": 129
+        }
+      ]
+    },
+    {
+      "patch_count": 512,
+      "model": "dense",
+      "status": "ok",
+      "logits_shape": [
+        1,
+        2
+      ],
+      "total_forward_backward_seconds": 0.4249784341081977,
+      "peak_gpu_memory_bytes": null,
+      "gradients_finite": true,
+      "layers": [
+        {
+          "selection_seconds": 0.0,
+          "attention_seconds": 0.004987593740224838,
+          "scatter_seconds": 0.0,
+          "selected_tokens_per_head": 513
+        },
+        {
+          "selection_seconds": 0.0,
+          "attention_seconds": 0.0010927887633442879,
+          "scatter_seconds": 0.0,
+          "selected_tokens_per_head": 513
+        }
+      ]
+    },
+    {
+      "patch_count": 512,
+      "model": "resa_budget_0.10",
+      "status": "ok",
+      "logits_shape": [
+        1,
+        2
+      ],
+      "total_forward_backward_seconds": 0.29538564197719097,
+      "peak_gpu_memory_bytes": null,
+      "gradients_finite": true,
+      "layers": [
+        {
+          "selection_seconds": 0.0006864937022328377,
+          "attention_seconds": 0.00032315123826265335,
+          "scatter_seconds": 0.0013768086209893227,
+          "selected_tokens_per_head": 53
+        },
+        {
+          "selection_seconds": 0.0009448174387216568,
+          "attention_seconds": 0.003160586580634117,
+          "scatter_seconds": 0.008029177784919739,
+          "selected_tokens_per_head": 53
+        }
+      ]
+    },
+    {
+      "patch_count": 512,
+      "model": "resa_budget_0.25",
+      "status": "ok",
+      "logits_shape": [
+        1,
+        2
+      ],
+      "total_forward_backward_seconds": 0.2760239979252219,
+      "peak_gpu_memory_bytes": null,
+      "gradients_finite": true,
+      "layers": [
+        {
+          "selection_seconds": 0.002119113691151142,
+          "attention_seconds": 0.0010165879502892494,
+          "scatter_seconds": 0.0010952502489089966,
+          "selected_tokens_per_head": 129
+        },
+        {
+          "selection_seconds": 0.0005438169464468956,
+          "attention_seconds": 0.00021963007748126984,
+          "scatter_seconds": 0.0021391138434410095,
+          "selected_tokens_per_head": 129
+        }
+      ]
+    },
+    {
+      "patch_count": 512,
+      "model": "resa_budget_1.00",
+      "status": "ok",
+      "logits_shape": [
+        1,
+        2
+      ],
+      "total_forward_backward_seconds": 0.1456166421994567,
+      "peak_gpu_memory_bytes": null,
+      "gradients_finite": true,
+      "layers": [
+        {
+          "selection_seconds": 0.0053029246628284454,
+          "attention_seconds": 0.003215968608856201,
+          "scatter_seconds": 0.005797567777335644,
+          "selected_tokens_per_head": 513
+        },
+        {
+          "selection_seconds": 0.0007834173738956451,
+          "attention_seconds": 0.0008741924539208412,
+          "scatter_seconds": 0.000841435045003891,
+          "selected_tokens_per_head": 513
+        }
+      ]
+    }
+  ]
+}

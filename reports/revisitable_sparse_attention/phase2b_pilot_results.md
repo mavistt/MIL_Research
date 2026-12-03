@@ -1,0 +1,62 @@
+# Phase 2B Pilot Results
+
+## Revised status
+
+The project has switched from a broad six-model baseline matrix to a focused
+architecture pilot: ABMIL, CLAM-SB, Dense Transformer, and ReSA-MIL v0 on
+TCGA-NSCLC Seed 0.
+
+At the start of this revised scope, the earlier matrix was stopped before the
+first ABMIL epoch completed. Therefore this report currently contains no final
+classification result from that abandoned matrix.
+
+The earlier matrix log and empty partial output locations are retained under
+`reports/revisitable_sparse_attention/phase2b_artifacts/`; they were not
+deleted or overwritten. The first revised pilot has not yet been launched
+because all visible GPUs were occupied by unrelated jobs during the resource
+availability check.
+
+## Reporting rule
+
+Results will be added only after the corresponding run has completed and its
+configuration, input split, output directory, log, and checkpoint have been
+verified. Synthetic correctness results and real-bag resource measurements
+remain separate from trained-model metrics.
+
+## Planned comparison
+
+The Dense Transformer and ReSA-MIL runs will use identical bags and matched
+backbone settings. The comparison will report validation classification,
+layer/head selection diagnostics, selection/attention/scatter/forward timing,
+and peak GPU memory when measurable. Test is excluded.
+
+## Seed 0 bounded subset pilot
+
+Because a complete 1,053-WSI epoch did not produce an epoch boundary after
+approximately five minutes, that unbounded run was stopped before an epoch
+completed. A separate deterministic pilot then used the same manifest and the
+same bag-size-spaced subset for all four models: 24 Train WSI and 12 Val WSI.
+This is a trainability/resource pilot, not a full validation experiment.
+
+| Model | Epochs | Train loss | Val loss | Val AUROC | Total time (s) | Peak GPU (MiB) |
+|---|---:|---:|---:|---:|---:|---:|
+| ABMIL | 1 | 0.6945 | 0.6736 | NaN* | 100.35 | 367.43 |
+| CLAM-SB | 1 | 0.6910 | 0.6347 | NaN* | 89.82 | 1236.13 |
+| Dense Transformer | 1 | 0.8495 | 0.2786 | NaN* | 134.16 | 2105.53 |
+| ReSA-MIL v0, 25% | 1 | 1.4754 | 0.4379 | NaN* | 78.97 | 2196.82 |
+
+`*` The 12-WSI Val subset did not contain both classes, so AUROC is undefined;
+the NaN values are not performance evidence. All four runs completed forward,
+backward, checkpoint, and metadata writing. The manifest SHA-256 was identical
+(`4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23`) and
+`test_hdf5_access` was recorded as forbidden and not performed for every run.
+
+The earlier failed ABMIL attempt caused only a metric-gating failure and is
+retained in `revised_abmil_nsclc_seed_0_subset.log`; it was rerun with an
+explicit first-checkpoint fallback for undefined AUROC. No baseline model
+implementation was changed.
+
+These results establish that the four isolated paths can execute on the same
+small Train/Val subset. They do not establish a classification ranking,
+generalization result, or ReSA speedup.
+

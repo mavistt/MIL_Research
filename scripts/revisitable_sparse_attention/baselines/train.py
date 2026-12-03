@@ -15,7 +15,7 @@ import numpy as np
 import pandas as pd
 import torch
 import yaml
-from torch.utils.data import DataLoader
+from torch.utils.data import DataLoader, Subset
 
 from src.datasets.revisitable_sparse_attention import Uni2HHDF5Bags, collate_uni2h
 from src.models.revisitable_sparse_attention.baselines import build_baseline
@@ -28,6 +28,8 @@ def _args() -> argparse.Namespace:
     parser.add_argument("--config", type=Path, required=True)
     parser.add_argument("--seed", type=int, required=True)
     parser.add_argument("--output-dir", type=Path, required=True)
+    parser.add_argument("--max-train-wsis", type=int, default=0)
+    parser.add_argument("--max-val-wsis", type=int, default=0)
     return parser.parse_args()
 
 
@@ -62,7 +64,7 @@ def _optimizer(model: torch.nn.Module, cfg: dict):
     return torch.optim.Adam(model.parameters(), lr=lr, betas=betas, weight_decay=wd)
 
 
-def _loader(root: Path, cfg: dict, split: str) -> DataLoader:
+def _loader(root: Path, cfg: dict, split: str, max_wsis: int = 0) -> DataLoader:
     data_cfg = cfg["data"]
     manifest = _resolve(root, data_cfg["manifest"])
     dataset = Uni2HHDF5Bags(
@@ -72,6 +74,11 @@ def _loader(root: Path, cfg: dict, split: str) -> DataLoader:
         task=str(data_cfg["task"]),
         expected_feature_dim=int(cfg["model"]["input_dim"]),
     )
+    indices = list(range(len(dataset)))
+    if max_wsis > 0 and max_wsis < len(indices):
+        indices = sorted(indices, key=lambda i: dataset.records[i].patch_count)
+        positions = np.linspace(0, len(indices) - 1, max_wsis, dtype=int).tolist()
+        dataset = Subset(dataset, [indices[position] for position in positions])
     return DataLoader(
         dataset,
         batch_size=1,
@@ -165,8 +172,8 @@ def main() -> None:
         raise FileExistsError(f"Refusing to overwrite non-empty output: {output}")
     device = _device(str(cfg["training"].get("device", "auto")))
     n_classes = int(cfg["model"]["n_classes"])
-    train_loader = _loader(root, cfg, "train")
-    val_loader = _loader(root, cfg, "val")
+    train_loader = _loader(root, cfg, "train", args.max_train_wsis)
+    val_loader = _loader(root, cfg, "val", args.max_val_wsis)
     model = build_baseline(cfg).to(device)
     optimizer = _optimizer(model, cfg["training"])
     scheduler = None
@@ -185,7 +192,8 @@ def main() -> None:
         score = float(val["wsi_metrics"]["auroc_macro_ovr"])
         history.append({"epoch": epoch, "train_loss": train_loss, "val_loss": val["loss"], "val_auroc_macro_ovr": score, "val_auprc_macro_ovr": val["wsi_metrics"]["auprc_macro_ovr"], "train_seconds": train_seconds, "train_wsi_count": train_count, "val_seconds": val["elapsed_seconds"]})
         print(history[-1], flush=True)
-        if np.isfinite(score) and score > best:
+        fallback_first_checkpoint = best_epoch == 0 and np.isfinite(val["loss"])
+        if (np.isfinite(score) and score > best) or fallback_first_checkpoint:
             best = score
             best_epoch = epoch
             stale = 0
@@ -216,6 +224,7 @@ def main() -> None:
         "code_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=False).stdout.strip(),
         "config_path": str(config_path), "manifest": str(manifest), "manifest_sha256": hashlib.sha256(manifest.read_bytes()).hexdigest(),
         "input_dim": cfg["model"]["input_dim"], "n_classes": n_classes, "best_epoch": best_epoch, "actual_epochs": len(history),
+        "max_train_wsis": args.max_train_wsis, "max_val_wsis": args.max_val_wsis,
         "total_training_seconds": time.perf_counter() - started_all, "peak_gpu_memory_mb": round(torch.cuda.max_memory_allocated(device) / (1024 * 1024), 2) if device.type == "cuda" else None,
         "test_hdf5_access": "forbidden_and_not_performed", "selection_metric": "val_wsi_auroc_macro_ovr", "patient_aggregation": "mean_probability_per_patient",
     }
