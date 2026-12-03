@@ -1,0 +1,18 @@
+data:
+  task: RCC
+  manifest: reports/revisitable_sparse_attention/tcga_rcc_patient_manifest.csv
+  data_root: data/external/uni2h_features
+model:
+  name: mean_pooling
+  input_dim: 1536
+  n_classes: 3
+  dropout: 0.0
+training:
+  epochs: 30
+  learning_rate: 0.0001
+  weight_decay: 0.0
+  optimizer: adam
+  early_stopping: true
+  early_stopping_patience: 8
+  num_workers: 0
+  device: auto

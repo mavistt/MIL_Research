@@ -1,0 +1,23 @@
+data:
+  task: NSCLC
+  manifest: reports/revisitable_sparse_attention/tcga_nsclc_patient_manifest.csv
+  data_root: data/external/uni2h_features
+model:
+  name: dsmil
+  input_dim: 1536
+  n_classes: 2
+  nonlinear: true
+  passing_v: false
+  dropout_node: 0.0
+training:
+  epochs: 50
+  learning_rate: 0.0001
+  weight_decay: 0.001
+  betas: [0.5, 0.9]
+  optimizer: adam
+  scheduler: cosine
+  scheduler_eta_min: 0.000005
+  early_stopping: true
+  early_stopping_patience: 10
+  num_workers: 0
+  device: auto

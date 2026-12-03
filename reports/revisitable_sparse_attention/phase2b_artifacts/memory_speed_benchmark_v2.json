@@ -1,0 +1,1037 @@
+{
+  "test_hdf5_access": 0,
+  "results": [
+    {
+      "bag": "small",
+      "slide_id": "TCGA-05-4425-01Z-00-DX1.82B093EE-49BC-4FD9-91AC-4CC89944309D",
+      "patch_count": 88,
+      "status": "passed",
+      "forward_seconds": 0.35912620835006237,
+      "forward_shape": [
+        1,
+        2
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 10.45,
+      "training_loss": 0.676928699016571,
+      "training_seconds": 0.4278134759515524,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.676928699016571
+      },
+      "peak_gpu_memory_mb_train": 21.35,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 851.1,
+      "task": "NSCLC",
+      "baseline": "abmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/nsclc_abmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "medium",
+      "slide_id": "TCGA-55-1594-01Z-00-DX1.bd90c500-7c0b-4c45-a3f7-2d9177384b1d",
+      "patch_count": 12121,
+      "status": "passed",
+      "forward_seconds": 0.0050946855917572975,
+      "forward_shape": [
+        1,
+        2
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 106.72,
+      "training_loss": 0.6961548328399658,
+      "training_seconds": 0.018907549791038036,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.6961548328399658
+      },
+      "peak_gpu_memory_mb_train": 113.57,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 1049.64,
+      "task": "NSCLC",
+      "baseline": "abmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/nsclc_abmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "large",
+      "slide_id": "TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0",
+      "patch_count": 47520,
+      "status": "passed",
+      "forward_seconds": 0.0035314373672008514,
+      "forward_shape": [
+        1,
+        2
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 347.76,
+      "training_loss": 0.6643899083137512,
+      "training_seconds": 0.018035276792943478,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.6643899083137512
+      },
+      "peak_gpu_memory_mb_train": 371.76,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 1594.23,
+      "task": "NSCLC",
+      "baseline": "abmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/nsclc_abmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "small",
+      "slide_id": "TCGA-05-4425-01Z-00-DX1.82B093EE-49BC-4FD9-91AC-4CC89944309D",
+      "patch_count": 88,
+      "status": "passed",
+      "forward_seconds": 0.28419128339737654,
+      "forward_shape": [
+        1,
+        2
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 29.26,
+      "training_loss": 0.6884294748306274,
+      "training_seconds": 0.40030735544860363,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.6678730249404907,
+        "instance_loss": 0.7363944053649902,
+        "total_loss": 0.6884294748306274
+      },
+      "peak_gpu_memory_mb_train": 47.49,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 1594.23,
+      "task": "NSCLC",
+      "baseline": "clam_sb",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/nsclc_clam_sb.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "medium",
+      "slide_id": "TCGA-55-1594-01Z-00-DX1.bd90c500-7c0b-4c45-a3f7-2d9177384b1d",
+      "patch_count": 12121,
+      "status": "passed",
+      "forward_seconds": 0.005346718244254589,
+      "forward_shape": [
+        1,
+        2
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 229.91,
+      "training_loss": 0.7049972414970398,
+      "training_seconds": 0.041776008903980255,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.7172876000404358,
+        "instance_loss": 0.6763198375701904,
+        "total_loss": 0.7049972414970398
+      },
+      "peak_gpu_memory_mb_train": 336.6,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 1594.23,
+      "task": "NSCLC",
+      "baseline": "clam_sb",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/nsclc_clam_sb.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "large",
+      "slide_id": "TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0",
+      "patch_count": 47520,
+      "status": "passed",
+      "forward_seconds": 0.014807217754423618,
+      "forward_shape": [
+        1,
+        2
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 816.01,
+      "training_loss": 0.7346397042274475,
+      "training_seconds": 0.08629230502992868,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.7584770917892456,
+        "instance_loss": 0.6790190935134888,
+        "total_loss": 0.7346397042274475
+      },
+      "peak_gpu_memory_mb_train": 1234.31,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 1804.6,
+      "task": "NSCLC",
+      "baseline": "clam_sb",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/nsclc_clam_sb.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "small",
+      "slide_id": "TCGA-05-4425-01Z-00-DX1.82B093EE-49BC-4FD9-91AC-4CC89944309D",
+      "patch_count": 88,
+      "status": "passed",
+      "forward_seconds": 1.1775162545964122,
+      "forward_shape": [
+        1,
+        2
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 25.08,
+      "training_loss": 0.7558066844940186,
+      "training_seconds": 0.8910278379917145,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.7610877156257629,
+        "max_loss": 0.7505255937576294,
+        "total_loss": 0.7558066844940186
+      },
+      "peak_gpu_memory_mb_train": 27.73,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 1804.6,
+      "task": "NSCLC",
+      "baseline": "dsmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/nsclc_dsmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "medium",
+      "slide_id": "TCGA-55-1594-01Z-00-DX1.bd90c500-7c0b-4c45-a3f7-2d9177384b1d",
+      "patch_count": 12121,
+      "status": "passed",
+      "forward_seconds": 0.18590014427900314,
+      "forward_shape": [
+        1,
+        2
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 179.09,
+      "training_loss": 0.7077441215515137,
+      "training_seconds": 0.012410170398652554,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.7181440591812134,
+        "max_loss": 0.697344183921814,
+        "total_loss": 0.7077441215515137
+      },
+      "peak_gpu_memory_mb_train": 196.78,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 1804.6,
+      "task": "NSCLC",
+      "baseline": "dsmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/nsclc_dsmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "large",
+      "slide_id": "TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0",
+      "patch_count": 47520,
+      "status": "passed",
+      "forward_seconds": 0.00904417410492897,
+      "forward_shape": [
+        1,
+        2
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 627.65,
+      "training_loss": 0.7030158042907715,
+      "training_seconds": 0.045848083682358265,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.5616467595100403,
+        "max_loss": 0.8443849086761475,
+        "total_loss": 0.7030158042907715
+      },
+      "peak_gpu_memory_mb_train": 697.19,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2057.93,
+      "task": "NSCLC",
+      "baseline": "dsmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/nsclc_dsmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "small",
+      "slide_id": "TCGA-05-4425-01Z-00-DX1.82B093EE-49BC-4FD9-91AC-4CC89944309D",
+      "patch_count": 88,
+      "status": "passed",
+      "forward_seconds": 0.001529584638774395,
+      "forward_shape": [
+        1,
+        2
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 25.23,
+      "training_loss": 0.41476425528526306,
+      "training_seconds": 0.03596009127795696,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.41476425528526306
+      },
+      "peak_gpu_memory_mb_train": 31.71,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2057.93,
+      "task": "NSCLC",
+      "baseline": "gated_abmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/nsclc_gated_abmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "medium",
+      "slide_id": "TCGA-55-1594-01Z-00-DX1.bd90c500-7c0b-4c45-a3f7-2d9177384b1d",
+      "patch_count": 12121,
+      "status": "passed",
+      "forward_seconds": 0.005073453299701214,
+      "forward_shape": [
+        1,
+        2
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 113.56,
+      "training_loss": 0.7475956678390503,
+      "training_seconds": 0.037143939174711704,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.7475956678390503
+      },
+      "peak_gpu_memory_mb_train": 126.2,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2057.93,
+      "task": "NSCLC",
+      "baseline": "gated_abmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/nsclc_gated_abmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "large",
+      "slide_id": "TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0",
+      "patch_count": 47520,
+      "status": "passed",
+      "forward_seconds": 0.011897084303200245,
+      "forward_shape": [
+        1,
+        2
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 371.72,
+      "training_loss": 0.5527358651161194,
+      "training_seconds": 0.03645287360996008,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.5527358651161194
+      },
+      "peak_gpu_memory_mb_train": 418.92,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2059.93,
+      "task": "NSCLC",
+      "baseline": "gated_abmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/nsclc_gated_abmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "small",
+      "slide_id": "TCGA-05-4425-01Z-00-DX1.82B093EE-49BC-4FD9-91AC-4CC89944309D",
+      "patch_count": 88,
+      "status": "passed",
+      "forward_seconds": 0.0044808946549892426,
+      "forward_shape": [
+        1,
+        2
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 23.65,
+      "training_loss": 0.7348172068595886,
+      "training_seconds": 0.006441859528422356,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.7348172068595886
+      },
+      "peak_gpu_memory_mb_train": 23.65,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2059.93,
+      "task": "NSCLC",
+      "baseline": "mean_pooling",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/nsclc_mean_pooling.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "medium",
+      "slide_id": "TCGA-55-1594-01Z-00-DX1.bd90c500-7c0b-4c45-a3f7-2d9177384b1d",
+      "patch_count": 12121,
+      "status": "passed",
+      "forward_seconds": 0.0026029134169220924,
+      "forward_shape": [
+        1,
+        2
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 226.71,
+      "training_loss": 0.6346242427825928,
+      "training_seconds": 0.003835190087556839,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.6346242427825928
+      },
+      "peak_gpu_memory_mb_train": 226.71,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2059.93,
+      "task": "NSCLC",
+      "baseline": "mean_pooling",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/nsclc_mean_pooling.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "large",
+      "slide_id": "TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0",
+      "patch_count": 47520,
+      "status": "passed",
+      "forward_seconds": 0.001367693766951561,
+      "forward_shape": [
+        1,
+        2
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 640.73,
+      "training_loss": 0.6641321778297424,
+      "training_seconds": 0.006937661208212376,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.6641321778297424
+      },
+      "peak_gpu_memory_mb_train": 640.73,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2061.66,
+      "task": "NSCLC",
+      "baseline": "mean_pooling",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/nsclc_mean_pooling.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "small",
+      "slide_id": "TCGA-05-4425-01Z-00-DX1.82B093EE-49BC-4FD9-91AC-4CC89944309D",
+      "patch_count": 88,
+      "status": "passed",
+      "forward_seconds": 0.10857412591576576,
+      "forward_shape": [
+        1,
+        2
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 64.25,
+      "training_loss": 0.6036025285720825,
+      "training_seconds": 0.2172038946300745,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.6036025285720825
+      },
+      "peak_gpu_memory_mb_train": 217.71,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2061.66,
+      "task": "NSCLC",
+      "baseline": "transmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/nsclc_transmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "medium",
+      "slide_id": "TCGA-55-1594-01Z-00-DX1.bd90c500-7c0b-4c45-a3f7-2d9177384b1d",
+      "patch_count": 12121,
+      "status": "passed",
+      "forward_seconds": 0.03790674824267626,
+      "forward_shape": [
+        1,
+        2
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 869.72,
+      "training_loss": 1.5773653984069824,
+      "training_seconds": 0.22040494997054338,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 1.5773653984069824
+      },
+      "peak_gpu_memory_mb_train": 1597.5,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2061.66,
+      "task": "NSCLC",
+      "baseline": "transmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/nsclc_transmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "large",
+      "slide_id": "TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0",
+      "patch_count": 47520,
+      "status": "passed",
+      "forward_seconds": 0.13993268460035324,
+      "forward_shape": [
+        1,
+        2
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 3206.12,
+      "training_loss": 0.6765085458755493,
+      "training_seconds": 0.6406583515927196,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.6765085458755493
+      },
+      "peak_gpu_memory_mb_train": 5629.59,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "NSCLC",
+      "baseline": "transmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/nsclc_transmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "small",
+      "slide_id": "TCGA-A4-7288-01Z-00-DX1.48597193-160b-486a-9711-f26d24dabeb5",
+      "patch_count": 514,
+      "status": "passed",
+      "forward_seconds": 0.0011858996003866196,
+      "forward_shape": [
+        1,
+        3
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 27.88,
+      "training_loss": 1.0257292985916138,
+      "training_seconds": 0.006944618187844753,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 1.0257292985916138
+      },
+      "peak_gpu_memory_mb_train": 30.48,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "RCC",
+      "baseline": "abmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/rcc_abmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "medium",
+      "slide_id": "TCGA-KL-8336-01Z-00-DX1.bfba9373-efa8-4573-8ee6-8ac961f0b65a",
+      "patch_count": 15119,
+      "status": "passed",
+      "forward_seconds": 0.003936177119612694,
+      "forward_shape": [
+        1,
+        3
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 126.25,
+      "training_loss": 1.0941022634506226,
+      "training_seconds": 0.01820749882608652,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 1.0941022634506226
+      },
+      "peak_gpu_memory_mb_train": 134.45,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "RCC",
+      "baseline": "abmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/rcc_abmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "large",
+      "slide_id": "TCGA-IZ-8196-01Z-00-DX1.A9F5A541-FDDC-4533-B756-218550744EB0",
+      "patch_count": 43703,
+      "status": "passed",
+      "forward_seconds": 0.0021324120461940765,
+      "forward_shape": [
+        1,
+        3
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 321.67,
+      "training_loss": 1.1609601974487305,
+      "training_seconds": 0.014643791131675243,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 1.1609601974487305
+      },
+      "peak_gpu_memory_mb_train": 343.79,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "RCC",
+      "baseline": "abmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/rcc_abmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "small",
+      "slide_id": "TCGA-A4-7288-01Z-00-DX1.48597193-160b-486a-9711-f26d24dabeb5",
+      "patch_count": 514,
+      "status": "passed",
+      "forward_seconds": 0.0020081205293536186,
+      "forward_shape": [
+        1,
+        3
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 35.91,
+      "training_loss": 0.9218332171440125,
+      "training_seconds": 0.022678892128169537,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 1.022469162940979,
+        "instance_loss": 0.687015950679779,
+        "total_loss": 0.9218332171440125
+      },
+      "peak_gpu_memory_mb_train": 50.01,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "RCC",
+      "baseline": "clam_sb",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/rcc_clam_sb.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "medium",
+      "slide_id": "TCGA-KL-8336-01Z-00-DX1.bfba9373-efa8-4573-8ee6-8ac961f0b65a",
+      "patch_count": 15119,
+      "status": "passed",
+      "forward_seconds": 0.009571263566613197,
+      "forward_shape": [
+        1,
+        3
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 277.96,
+      "training_loss": 0.9068225026130676,
+      "training_seconds": 0.06738071609288454,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 1.0241575241088867,
+        "instance_loss": 0.6330407857894897,
+        "total_loss": 0.9068225026130676
+      },
+      "peak_gpu_memory_mb_train": 411.01,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "RCC",
+      "baseline": "clam_sb",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/rcc_clam_sb.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "large",
+      "slide_id": "TCGA-IZ-8196-01Z-00-DX1.A9F5A541-FDDC-4533-B756-218550744EB0",
+      "patch_count": 43703,
+      "status": "passed",
+      "forward_seconds": 0.014812077395617962,
+      "forward_shape": [
+        1,
+        3
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 752.63,
+      "training_loss": 1.0083380937576294,
+      "training_seconds": 0.08460284397006035,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 1.1189002990722656,
+        "instance_loss": 0.7503595352172852,
+        "total_loss": 1.0083380937576294
+      },
+      "peak_gpu_memory_mb_train": 1136.99,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "RCC",
+      "baseline": "clam_sb",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/rcc_clam_sb.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "small",
+      "slide_id": "TCGA-A4-7288-01Z-00-DX1.48597193-160b-486a-9711-f26d24dabeb5",
+      "patch_count": 514,
+      "status": "passed",
+      "forward_seconds": 0.0068765198811888695,
+      "forward_shape": [
+        1,
+        3
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 31.27,
+      "training_loss": 0.8537631034851074,
+      "training_seconds": 0.10134375002235174,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.8054145574569702,
+        "max_loss": 0.9021116495132446,
+        "total_loss": 0.8537631034851074
+      },
+      "peak_gpu_memory_mb_train": 32.13,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "RCC",
+      "baseline": "dsmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/rcc_dsmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "medium",
+      "slide_id": "TCGA-KL-8336-01Z-00-DX1.bfba9373-efa8-4573-8ee6-8ac961f0b65a",
+      "patch_count": 15119,
+      "status": "passed",
+      "forward_seconds": 0.010300753638148308,
+      "forward_shape": [
+        1,
+        3
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 216.12,
+      "training_loss": 0.7603686451911926,
+      "training_seconds": 0.050950003787875175,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.6098195910453796,
+        "max_loss": 0.9109176993370056,
+        "total_loss": 0.7603686451911926
+      },
+      "peak_gpu_memory_mb_train": 238.25,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "RCC",
+      "baseline": "dsmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/rcc_dsmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "large",
+      "slide_id": "TCGA-IZ-8196-01Z-00-DX1.A9F5A541-FDDC-4533-B756-218550744EB0",
+      "patch_count": 43703,
+      "status": "passed",
+      "forward_seconds": 0.013348369859158993,
+      "forward_shape": [
+        1,
+        3
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 579.36,
+      "training_loss": 1.1244628429412842,
+      "training_seconds": 0.0235949931666255,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 0.743065357208252,
+        "max_loss": 1.5058603286743164,
+        "total_loss": 1.1244628429412842
+      },
+      "peak_gpu_memory_mb_train": 643.32,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "RCC",
+      "baseline": "dsmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/rcc_dsmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "small",
+      "slide_id": "TCGA-A4-7288-01Z-00-DX1.48597193-160b-486a-9711-f26d24dabeb5",
+      "patch_count": 514,
+      "status": "passed",
+      "forward_seconds": 0.0010375212877988815,
+      "forward_shape": [
+        1,
+        3
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 28.88,
+      "training_loss": 1.3403222560882568,
+      "training_seconds": 0.009044884704053402,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 1.3403222560882568
+      },
+      "peak_gpu_memory_mb_train": 34.98,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "RCC",
+      "baseline": "gated_abmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/rcc_gated_abmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "medium",
+      "slide_id": "TCGA-KL-8336-01Z-00-DX1.bfba9373-efa8-4573-8ee6-8ac961f0b65a",
+      "patch_count": 15119,
+      "status": "passed",
+      "forward_seconds": 0.003125160001218319,
+      "forward_shape": [
+        1,
+        3
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 134.38,
+      "training_loss": 1.0829001665115356,
+      "training_seconds": 0.02120574191212654,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 1.0829001665115356
+      },
+      "peak_gpu_memory_mb_train": 149.96,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "RCC",
+      "baseline": "gated_abmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/rcc_gated_abmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "large",
+      "slide_id": "TCGA-IZ-8196-01Z-00-DX1.A9F5A541-FDDC-4533-B756-218550744EB0",
+      "patch_count": 43703,
+      "status": "passed",
+      "forward_seconds": 0.0052110580727458,
+      "forward_shape": [
+        1,
+        3
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 343.76,
+      "training_loss": 1.2115809917449951,
+      "training_seconds": 0.021164619363844395,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 1.2115809917449951
+      },
+      "peak_gpu_memory_mb_train": 387.22,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "RCC",
+      "baseline": "gated_abmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/rcc_gated_abmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "small",
+      "slide_id": "TCGA-A4-7288-01Z-00-DX1.48597193-160b-486a-9711-f26d24dabeb5",
+      "patch_count": 514,
+      "status": "passed",
+      "forward_seconds": 0.004383259452879429,
+      "forward_shape": [
+        1,
+        3
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 28.9,
+      "training_loss": 1.1034482717514038,
+      "training_seconds": 0.013196730986237526,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 1.1034482717514038
+      },
+      "peak_gpu_memory_mb_train": 28.9,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "RCC",
+      "baseline": "mean_pooling",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/rcc_mean_pooling.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "medium",
+      "slide_id": "TCGA-KL-8336-01Z-00-DX1.bfba9373-efa8-4573-8ee6-8ac961f0b65a",
+      "patch_count": 15119,
+      "status": "passed",
+      "forward_seconds": 0.0025091972202062607,
+      "forward_shape": [
+        1,
+        3
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 260.88,
+      "training_loss": 1.1230870485305786,
+      "training_seconds": 0.007334701716899872,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 1.1230870485305786
+      },
+      "peak_gpu_memory_mb_train": 260.88,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "RCC",
+      "baseline": "mean_pooling",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/rcc_mean_pooling.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "large",
+      "slide_id": "TCGA-IZ-8196-01Z-00-DX1.A9F5A541-FDDC-4533-B756-218550744EB0",
+      "patch_count": 43703,
+      "status": "passed",
+      "forward_seconds": 0.0017192494124174118,
+      "forward_shape": [
+        1,
+        3
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 595.99,
+      "training_loss": 1.2184208631515503,
+      "training_seconds": 0.005344743840396404,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 1.2184208631515503
+      },
+      "peak_gpu_memory_mb_train": 595.99,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "RCC",
+      "baseline": "mean_pooling",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/rcc_mean_pooling.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "small",
+      "slide_id": "TCGA-A4-7288-01Z-00-DX1.48597193-160b-486a-9711-f26d24dabeb5",
+      "patch_count": 514,
+      "status": "passed",
+      "forward_seconds": 0.012150965631008148,
+      "forward_shape": [
+        1,
+        3
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 92.34,
+      "training_loss": 1.4018690586090088,
+      "training_seconds": 0.08502024598419666,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 1.4018690586090088
+      },
+      "peak_gpu_memory_mb_train": 274.0,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "RCC",
+      "baseline": "transmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/rcc_transmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "medium",
+      "slide_id": "TCGA-KL-8336-01Z-00-DX1.bfba9373-efa8-4573-8ee6-8ac961f0b65a",
+      "patch_count": 15119,
+      "status": "passed",
+      "forward_seconds": 0.04696820769459009,
+      "forward_shape": [
+        1,
+        3
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 1058.26,
+      "training_loss": 1.3757197856903076,
+      "training_seconds": 0.21812279801815748,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 1.3757197856903076
+      },
+      "peak_gpu_memory_mb_train": 1914.93,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "RCC",
+      "baseline": "transmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/rcc_transmil.yaml",
+      "device": "cuda:0"
+    },
+    {
+      "bag": "large",
+      "slide_id": "TCGA-IZ-8196-01Z-00-DX1.A9F5A541-FDDC-4533-B756-218550744EB0",
+      "patch_count": 43703,
+      "status": "passed",
+      "forward_seconds": 0.18301618844270706,
+      "forward_shape": [
+        1,
+        3
+      ],
+      "forward_finite": true,
+      "peak_gpu_memory_mb_forward": 2975.01,
+      "training_loss": 1.5102713108062744,
+      "training_seconds": 0.5458739595487714,
+      "gradient_finite": true,
+      "optimizer_step_changed_parameter": true,
+      "loss_terms": {
+        "bag_loss": 1.5102713108062744
+      },
+      "peak_gpu_memory_mb_train": 5235.42,
+      "checkpoint_saved_and_reloaded": true,
+      "evaluation_output_finite": true,
+      "cpu_maxrss_mb": 2131.38,
+      "task": "RCC",
+      "baseline": "transmil",
+      "config": "/data2/lyt/WSI-MIL-ReSA-MIL/configs/experiments/revisitable_sparse_attention/rcc_transmil.yaml",
+      "device": "cuda:0"
+    }
+  ]
+}
