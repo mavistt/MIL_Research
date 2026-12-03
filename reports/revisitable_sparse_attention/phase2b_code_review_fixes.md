@@ -44,6 +44,9 @@ parameters and excludes the independent scorer. Both trainers now pass an
 independent fixed DataLoader Generator derived from the seed and split, so
 model comparisons do not depend on global RNG consumption.
 
+The ReSA v0 trainer explicitly constructs the matched Dense control under the
+same seed and invokes this synchronization before returning the ReSA model.
+
 ## P1 — formal trainer readiness
 
 The isolated trainers now support best-checkpoint selection, early stopping,

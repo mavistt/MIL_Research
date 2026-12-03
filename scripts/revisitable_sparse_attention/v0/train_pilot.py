@@ -17,7 +17,7 @@ from torch.utils.data import DataLoader, Subset
 
 from scripts.revisitable_sparse_attention.baselines.metrics import classification_metrics
 from src.datasets.revisitable_sparse_attention import Uni2HHDF5Bags, collate_uni2h
-from src.models.revisitable_sparse_attention.v0 import DenseTransformerMIL, ReSAMilV0
+from src.models.revisitable_sparse_attention.v0 import DenseTransformerMIL, ReSAMilV0, synchronize_dense_resa_initialization
 
 
 def _resolve(root: Path, path: str) -> Path:
@@ -51,7 +51,12 @@ def _make_model(cfg: dict):
     if model["name"] == "dense_transformer":
         return DenseTransformerMIL(**common)
     if model["name"] == "resa_v0":
-        return ReSAMilV0(**common, budget=float(model["budget"]), selection_temperature=float(model.get("selection_temperature", 1.0)))
+        # Build the matched Dense control from the same seed, then copy only
+        # shared backbone parameters. The ReSA scorer remains independent.
+        dense_control = DenseTransformerMIL(**common)
+        resa = ReSAMilV0(**common, budget=float(model["budget"]), selection_temperature=float(model.get("selection_temperature", 1.0)))
+        synchronize_dense_resa_initialization(dense_control, resa)
+        return resa
     raise ValueError(f"Unknown v0 model: {model['name']}")
 
 
