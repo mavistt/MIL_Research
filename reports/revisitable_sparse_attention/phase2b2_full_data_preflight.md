@@ -12,6 +12,14 @@ The runs used the HPC project `/data2/lyt/WSI-MIL-ReSA-MIL`, base commit
 split, and UNI2-h 1536-dimensional features. The preflight artifacts are
 isolated under `reports/revisitable_sparse_attention/phase2b2_artifacts/`.
 
+Execution provenance note: the runs were launched from that base HEAD with
+the Phase 2B.2 changes present in the HPC worktree but not yet committed.
+The exact changes used by the runs are now committed and pushed as the final
+Phase 2B.2 commit `832a9652e2603e0bf9aba0130d99c308676f068b`. The
+`run_metadata.json` files consequently retain the base Git commit
+`673d3ef...`; this report records the distinction rather than presenting the
+base commit as a complete reproduction point.
+
 ## A. Data and Manifest Gate — PASS
 
 The full NSCLC manifest was audited without opening Test HDF5 files. Test
