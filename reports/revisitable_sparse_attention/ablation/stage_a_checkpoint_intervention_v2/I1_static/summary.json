@@ -1,0 +1,74 @@
+{
+  "policy": "static",
+  "random_seed": 0,
+  "n_wsi": 207,
+  "n_patients": 192,
+  "metrics": {
+    "n": 207,
+    "n_classes": 2,
+    "auroc_macro_ovr": 0.9829204204204204,
+    "auprc_macro_ovr": 0.9836082092979554,
+    "auprc_positive_class_ap": 0.9824202938581461,
+    "accuracy": 0.9130434782608695,
+    "balanced_accuracy": 0.9161036036036037,
+    "macro_f1": 0.9129927143657762,
+    "per_class": {
+      "0": {
+        "precision": 0.9603960396039604,
+        "recall": 0.8738738738738738,
+        "f1": 0.9150943396226415,
+        "support": 111
+      },
+      "1": {
+        "precision": 0.8679245283018868,
+        "recall": 0.9583333333333334,
+        "f1": 0.9108910891089109,
+        "support": 96
+      }
+    },
+    "confusion_matrix": [
+      [
+        97,
+        14
+      ],
+      [
+        4,
+        92
+      ]
+    ]
+  },
+  "patient_metrics": {
+    "n": 192,
+    "n_classes": 2,
+    "auroc_macro_ovr": 0.9816623263888888,
+    "auprc_macro_ovr": 0.9823248815458898,
+    "auprc_positive_class_ap": 0.98334726057782,
+    "accuracy": 0.9114583333333334,
+    "balanced_accuracy": 0.9114583333333334,
+    "macro_f1": 0.9112633553543756,
+    "per_class": {
+      "0": {
+        "precision": 0.9540229885057471,
+        "recall": 0.8645833333333334,
+        "f1": 0.907103825136612,
+        "support": 96
+      },
+      "1": {
+        "precision": 0.8761904761904762,
+        "recall": 0.9583333333333334,
+        "f1": 0.9154228855721394,
+        "support": 96
+      }
+    },
+    "confusion_matrix": [
+      [
+        83,
+        13
+      ],
+      [
+        4,
+        92
+      ]
+    ]
+  }
+}
