@@ -1,0 +1,367 @@
+{
+  "device": "cuda:0",
+  "n_models": 6,
+  "results": {
+    "nsclc_m2_frozen_scorer.yaml": {
+      "slide_id": "TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0",
+      "patch_count": 47520,
+      "logits_shape": [
+        1,
+        2
+      ],
+      "loss": 1.3825843334197998,
+      "finite_loss": true,
+      "finite_gradients": true,
+      "parameter_updates": {
+        "cls_token": 0.0016000008909031749,
+        "proj.weight": 0.06270673125982285,
+        "proj.bias": 0.0015999971656128764,
+        "blocks.0.norm1.weight": 0.0016002655029296875,
+        "blocks.0.norm1.bias": 0.0015999983297660947,
+        "blocks.0.attn.qkv.weight": 0.04433869197964668,
+        "blocks.0.attn.qkv.bias": 0.0027183182537555695,
+        "blocks.0.attn.out_proj.weight": 0.02560003474354744,
+        "blocks.0.norm2.weight": 0.0016002655029296875,
+        "blocks.0.norm2.bias": 0.0015999982133507729,
+        "blocks.0.mlp.net.0.weight": 0.0511997789144516,
+        "blocks.0.mlp.net.0.bias": 0.003200007136911154,
+        "blocks.0.mlp.net.3.weight": 0.051199693232774734,
+        "blocks.0.mlp.net.3.bias": 0.001599997514858842,
+        "blocks.1.norm1.weight": 0.0016002655029296875,
+        "blocks.1.norm1.bias": 0.0015999976312741637,
+        "blocks.1.attn.qkv.weight": 0.04433362931013107,
+        "blocks.1.attn.qkv.bias": 0.002719059120863676,
+        "blocks.1.attn.out_proj.weight": 0.025599900633096695,
+        "blocks.1.norm2.weight": 0.0016002543270587921,
+        "blocks.1.norm2.bias": 0.0015999252209439874,
+        "blocks.1.mlp.net.0.weight": 0.051195014268159866,
+        "blocks.1.mlp.net.0.bias": 0.003199937054887414,
+        "blocks.1.mlp.net.3.weight": 0.051199574023485184,
+        "blocks.1.mlp.net.3.bias": 0.0015999976312741637,
+        "norm.weight": 0.0016002655029296875,
+        "norm.bias": 0.0015999984461814165,
+        "classifier.weight": 0.0022627597209066153,
+        "classifier.bias": 0.000141421114676632
+      },
+      "scorer": [
+        {
+          "layer": 0,
+          "requires_grad": false,
+          "grad_is_none": true,
+          "grad_norm": null,
+          "parameter_update_norm": null
+        },
+        {
+          "layer": 1,
+          "requires_grad": false,
+          "grad_is_none": true,
+          "grad_norm": null,
+          "parameter_update_norm": null
+        }
+      ],
+      "peak_gpu_memory_mb": 2269.42
+    },
+    "nsclc_m3_static.yaml": {
+      "slide_id": "TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0",
+      "patch_count": 47520,
+      "logits_shape": [
+        1,
+        2
+      ],
+      "loss": 0.9058054685592651,
+      "finite_loss": true,
+      "finite_gradients": true,
+      "parameter_updates": {
+        "cls_token": 0.0016000005416572094,
+        "proj.weight": 0.06270668655633926,
+        "proj.bias": 0.0015999977476894855,
+        "blocks.0.norm1.weight": 0.001600261777639389,
+        "blocks.0.norm1.bias": 0.0015999979805201292,
+        "blocks.0.attn.qkv.weight": 0.04433884844183922,
+        "blocks.0.attn.qkv.bias": 0.0027218544855713844,
+        "blocks.0.attn.out_proj.weight": 0.025599969550967216,
+        "blocks.0.attn.scorer.weight": 0.004435758572071791,
+        "blocks.0.norm2.weight": 0.001600261777639389,
+        "blocks.0.norm2.bias": 0.0015999971656128764,
+        "blocks.0.mlp.net.0.weight": 0.05119961500167847,
+        "blocks.0.mlp.net.0.bias": 0.0032000078354030848,
+        "blocks.0.mlp.net.3.weight": 0.051199715584516525,
+        "blocks.0.mlp.net.3.bias": 0.00159999739844352,
+        "blocks.1.norm1.weight": 0.001600261777639389,
+        "blocks.1.norm1.bias": 0.0015999970491975546,
+        "blocks.1.attn.qkv.weight": 0.04433675855398178,
+        "blocks.1.attn.qkv.bias": 0.0027113992255181074,
+        "blocks.1.attn.out_proj.weight": 0.025599975138902664,
+        "blocks.1.norm2.weight": 0.001600213348865509,
+        "blocks.1.norm2.bias": 0.0015999964671209455,
+        "blocks.1.mlp.net.0.weight": 0.05118107050657272,
+        "blocks.1.mlp.net.0.bias": 0.003199957311153412,
+        "blocks.1.mlp.net.3.weight": 0.051199186593294144,
+        "blocks.1.mlp.net.3.bias": 0.0015999972820281982,
+        "norm.weight": 0.001600261777639389,
+        "norm.bias": 0.001599998096935451,
+        "classifier.weight": 0.0022627594880759716,
+        "classifier.bias": 0.000141421114676632
+      },
+      "scorer": [
+        {
+          "layer": 0,
+          "requires_grad": true,
+          "grad_is_none": false,
+          "grad_norm": 0.0001137050348916091,
+          "parameter_update_norm": 0.004435758572071791
+        },
+        {
+          "layer": 1,
+          "requires_grad": true,
+          "grad_is_none": true,
+          "grad_norm": null,
+          "parameter_update_norm": 0.0
+        }
+      ],
+      "peak_gpu_memory_mb": 2272.14
+    },
+    "nsclc_m4_shared.yaml": {
+      "slide_id": "TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0",
+      "patch_count": 47520,
+      "logits_shape": [
+        1,
+        2
+      ],
+      "loss": 0.4462529420852661,
+      "finite_loss": true,
+      "finite_gradients": true,
+      "parameter_updates": {
+        "cls_token": 0.001600000192411244,
+        "proj.weight": 0.06270647048950195,
+        "proj.bias": 0.0015999977476894855,
+        "blocks.0.norm1.weight": 0.0016002506017684937,
+        "blocks.0.norm1.bias": 0.0015999894822016358,
+        "blocks.0.attn.qkv.weight": 0.04433446004986763,
+        "blocks.0.attn.qkv.bias": 0.0027129696682095528,
+        "blocks.0.attn.out_proj.weight": 0.02559961937367916,
+        "blocks.0.attn.scorer.weight": 0.00426110066473484,
+        "blocks.0.norm2.weight": 0.0016002655029296875,
+        "blocks.0.norm2.bias": 0.0015999949537217617,
+        "blocks.0.mlp.net.0.weight": 0.05119853466749191,
+        "blocks.0.mlp.net.0.bias": 0.003199983388185501,
+        "blocks.0.mlp.net.3.weight": 0.05119948089122772,
+        "blocks.0.mlp.net.3.bias": 0.00159999739844352,
+        "blocks.1.norm1.weight": 0.0016002580523490906,
+        "blocks.1.norm1.bias": 0.001599996816366911,
+        "blocks.1.attn.qkv.weight": 0.0443272590637207,
+        "blocks.1.attn.qkv.bias": 0.0027198679745197296,
+        "blocks.1.attn.out_proj.weight": 0.02559763379395008,
+        "blocks.1.attn.scorer.weight": 0.00424589030444622,
+        "blocks.1.norm2.weight": 0.0016001727199181914,
+        "blocks.1.norm2.bias": 0.0015998354647308588,
+        "blocks.1.mlp.net.0.weight": 0.05119162052869797,
+        "blocks.1.mlp.net.0.bias": 0.003199906088411808,
+        "blocks.1.mlp.net.3.weight": 0.05119825899600983,
+        "blocks.1.mlp.net.3.bias": 0.0015999964671209455,
+        "norm.weight": 0.0016002468764781952,
+        "norm.bias": 0.0015999950701370835,
+        "classifier.weight": 0.0022627573926001787,
+        "classifier.bias": 0.00014142242434900254
+      },
+      "scorer": [
+        {
+          "layer": 0,
+          "requires_grad": true,
+          "grad_is_none": false,
+          "grad_norm": 5.470168161991751e-06,
+          "parameter_update_norm": 0.00426110066473484
+        },
+        {
+          "layer": 1,
+          "requires_grad": true,
+          "grad_is_none": false,
+          "grad_norm": 6.769454103050521e-06,
+          "parameter_update_norm": 0.00424589030444622
+        }
+      ],
+      "peak_gpu_memory_mb": 2322.13
+    },
+    "nsclc_m5_uniform_random.yaml": {
+      "slide_id": "TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0",
+      "patch_count": 47520,
+      "logits_shape": [
+        1,
+        2
+      ],
+      "loss": 0.6553739309310913,
+      "finite_loss": true,
+      "finite_gradients": true,
+      "parameter_updates": {
+        "cls_token": 0.001600002171471715,
+        "proj.weight": 0.06270647048950195,
+        "proj.bias": 0.0015999977476894855,
+        "blocks.0.norm1.weight": 0.001600261777639389,
+        "blocks.0.norm1.bias": 0.001599997514858842,
+        "blocks.0.attn.qkv.weight": 0.044337622821331024,
+        "blocks.0.attn.qkv.bias": 0.002723023993894458,
+        "blocks.0.attn.out_proj.weight": 0.025599820539355278,
+        "blocks.0.norm2.weight": 0.001600261777639389,
+        "blocks.0.norm2.bias": 0.0015999915776774287,
+        "blocks.0.mlp.net.0.weight": 0.05119888857007027,
+        "blocks.0.mlp.net.0.bias": 0.003199830185621977,
+        "blocks.0.mlp.net.3.weight": 0.051199618726968765,
+        "blocks.0.mlp.net.3.bias": 0.0015999976312741637,
+        "blocks.1.norm1.weight": 0.0016002580523490906,
+        "blocks.1.norm1.bias": 0.0015999971656128764,
+        "blocks.1.attn.qkv.weight": 0.044332828372716904,
+        "blocks.1.attn.qkv.bias": 0.0027085335459560156,
+        "blocks.1.attn.out_proj.weight": 0.025599155575037003,
+        "blocks.1.norm2.weight": 0.0016002282500267029,
+        "blocks.1.norm2.bias": 0.0015999955357983708,
+        "blocks.1.mlp.net.0.weight": 0.05118953436613083,
+        "blocks.1.mlp.net.0.bias": 0.0031999098137021065,
+        "blocks.1.mlp.net.3.weight": 0.05119835585355759,
+        "blocks.1.mlp.net.3.bias": 0.0015999972820281982,
+        "norm.weight": 0.0016002468764781952,
+        "norm.bias": 0.0015999969327822328,
+        "classifier.weight": 0.0022627594880759716,
+        "classifier.bias": 0.00014142242434900254
+      },
+      "scorer": [
+        {
+          "layer": 0,
+          "requires_grad": false,
+          "grad_is_none": true,
+          "grad_norm": null,
+          "parameter_update_norm": null
+        },
+        {
+          "layer": 1,
+          "requires_grad": false,
+          "grad_is_none": true,
+          "grad_norm": null,
+          "parameter_update_norm": null
+        }
+      ],
+      "peak_gpu_memory_mb": 2198.9
+    },
+    "nsclc_m6_budget10.yaml": {
+      "slide_id": "TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0",
+      "patch_count": 47520,
+      "logits_shape": [
+        1,
+        2
+      ],
+      "loss": 0.6987631916999817,
+      "finite_loss": true,
+      "finite_gradients": true,
+      "parameter_updates": {
+        "cls_token": 0.0016000006580725312,
+        "proj.weight": 0.06270664185285568,
+        "proj.bias": 0.00159999739844352,
+        "blocks.0.norm1.weight": 0.0016002543270587921,
+        "blocks.0.norm1.bias": 0.0015999943716451526,
+        "blocks.0.attn.qkv.weight": 0.04433652386069298,
+        "blocks.0.attn.qkv.bias": 0.0027184037026017904,
+        "blocks.0.attn.out_proj.weight": 0.025599844753742218,
+        "blocks.0.attn.scorer.weight": 0.004408846143633127,
+        "blocks.0.norm2.weight": 0.0016002655029296875,
+        "blocks.0.norm2.bias": 0.00159999739844352,
+        "blocks.0.mlp.net.0.weight": 0.05119924992322922,
+        "blocks.0.mlp.net.0.bias": 0.0031999985221773386,
+        "blocks.0.mlp.net.3.weight": 0.05119958519935608,
+        "blocks.0.mlp.net.3.bias": 0.001599997514858842,
+        "blocks.1.norm1.weight": 0.0016002655029296875,
+        "blocks.1.norm1.bias": 0.0015999964671209455,
+        "blocks.1.attn.qkv.weight": 0.044334590435028076,
+        "blocks.1.attn.qkv.bias": 0.0027242626529186964,
+        "blocks.1.attn.out_proj.weight": 0.02559974044561386,
+        "blocks.1.attn.scorer.weight": 0.004395144525915384,
+        "blocks.1.norm2.weight": 0.0016002655029296875,
+        "blocks.1.norm2.bias": 0.0015999950701370835,
+        "blocks.1.mlp.net.0.weight": 0.051192644983530045,
+        "blocks.1.mlp.net.0.bias": 0.0031998439226299524,
+        "blocks.1.mlp.net.3.weight": 0.05119917914271355,
+        "blocks.1.mlp.net.3.bias": 0.0015999972820281982,
+        "norm.weight": 0.001600261777639389,
+        "norm.bias": 0.0015999970491975546,
+        "classifier.weight": 0.0022627587895840406,
+        "classifier.bias": 0.000141421114676632
+      },
+      "scorer": [
+        {
+          "layer": 0,
+          "requires_grad": true,
+          "grad_is_none": false,
+          "grad_norm": 9.761707042343915e-05,
+          "parameter_update_norm": 0.004408846143633127
+        },
+        {
+          "layer": 1,
+          "requires_grad": true,
+          "grad_is_none": false,
+          "grad_norm": 6.671573646599427e-05,
+          "parameter_update_norm": 0.004395144525915384
+        }
+      ],
+      "peak_gpu_memory_mb": 2171.6
+    },
+    "nsclc_m7_budget50.yaml": {
+      "slide_id": "TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0",
+      "patch_count": 47520,
+      "logits_shape": [
+        1,
+        2
+      ],
+      "loss": 1.357492208480835,
+      "finite_loss": true,
+      "finite_gradients": true,
+      "parameter_updates": {
+        "cls_token": 0.0016000008909031749,
+        "proj.weight": 0.06270670145750046,
+        "proj.bias": 0.0015999977476894855,
+        "blocks.0.norm1.weight": 0.0016002655029296875,
+        "blocks.0.norm1.bias": 0.0015999983297660947,
+        "blocks.0.attn.qkv.weight": 0.04433881863951683,
+        "blocks.0.attn.qkv.bias": 0.0027201843913644552,
+        "blocks.0.attn.out_proj.weight": 0.025600038468837738,
+        "blocks.0.attn.scorer.weight": 0.004393992014229298,
+        "blocks.0.norm2.weight": 0.0016002543270587921,
+        "blocks.0.norm2.bias": 0.0015999977476894855,
+        "blocks.0.mlp.net.0.weight": 0.05119933560490608,
+        "blocks.0.mlp.net.0.bias": 0.0031999978236854076,
+        "blocks.0.mlp.net.3.weight": 0.051199574023485184,
+        "blocks.0.mlp.net.3.bias": 0.0015999977476894855,
+        "blocks.1.norm1.weight": 0.0016002655029296875,
+        "blocks.1.norm1.bias": 0.0015999889001250267,
+        "blocks.1.attn.qkv.weight": 0.04433412104845047,
+        "blocks.1.attn.qkv.bias": 0.00272328220307827,
+        "blocks.1.attn.out_proj.weight": 0.02559998445212841,
+        "blocks.1.attn.scorer.weight": 0.0043261293321847916,
+        "blocks.1.norm2.weight": 0.0016002319753170013,
+        "blocks.1.norm2.bias": 0.0015999951865524054,
+        "blocks.1.mlp.net.0.weight": 0.05119229480624199,
+        "blocks.1.mlp.net.0.bias": 0.0031998991034924984,
+        "blocks.1.mlp.net.3.weight": 0.05119848996400833,
+        "blocks.1.mlp.net.3.bias": 0.00159999611787498,
+        "norm.weight": 0.0016002394258975983,
+        "norm.bias": 0.0015999479219317436,
+        "classifier.weight": 0.0022627587895840406,
+        "classifier.bias": 0.00014142242434900254
+      },
+      "scorer": [
+        {
+          "layer": 0,
+          "requires_grad": true,
+          "grad_is_none": false,
+          "grad_norm": 6.468741048593074e-05,
+          "parameter_update_norm": 0.004393992014229298
+        },
+        {
+          "layer": 1,
+          "requires_grad": true,
+          "grad_is_none": false,
+          "grad_norm": 3.601143180276267e-05,
+          "parameter_update_norm": 0.0043261293321847916
+        }
+      ],
+      "peak_gpu_memory_mb": 2448.25
+    }
+  }
+}

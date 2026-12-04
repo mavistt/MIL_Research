@@ -49,7 +49,7 @@ def _model(root: Path, cfg: dict, checkpoint: Path, policy: str, device: torch.d
 @torch.no_grad()
 def _run(root: Path, cfg: dict, checkpoint: Path, policy: str, random_seed: int, output: Path, device: torch.device):
     model = _model(root, cfg, checkpoint, policy, device)
-    labels, probabilities, prediction_rows, all_indices = [], [], [], {}
+    labels, probabilities, prediction_rows, all_indices, patch_counts = [], [], [], {}, {}
     for batch in _loader(root, cfg):
         x = batch["features"].to(device)
         mask = batch["mask"].to(device)
@@ -68,6 +68,7 @@ def _run(root: Path, cfg: dict, checkpoint: Path, policy: str, random_seed: int,
             values = trace.indices[0, :, 1:].detach().cpu().numpy()
             layer_indices.append(values)
         all_indices[slide] = np.asarray(layer_indices, dtype=np.int64)
+        patch_counts[slide] = int(x.shape[1] - 1)
     predictions = pd.DataFrame(prediction_rows)
     probs = predictions[[c for c in predictions.columns if c.startswith("probability_")]].to_numpy()
     metrics = classification_metrics(predictions["label"].tolist(), probs, int(cfg["model"]["n_classes"]))
@@ -102,7 +103,7 @@ def _run(root: Path, cfg: dict, checkpoint: Path, policy: str, random_seed: int,
             layer_stats[1]["layer_jaccard_by_head"] = [_jaccard(a, b) for a, b in zip(previous, current)]
             layer_stats[1]["headwise_new_selection_rate"] = [len(b - a) / len(b) for a, b in zip(previous, current)]
         union = set().union(*(set(map(int, row)) for layer in values for row in layer))
-        stats[slide] = {"patch_count": int(max(union) + 1) if union else 0, "layers": layer_stats, "global_union_size": len(union)}
+        stats[slide] = {"patch_count": patch_counts[slide], "layers": layer_stats, "global_union_size": len(union)}
     (output / "selection_statistics.json").write_text(json.dumps(stats, indent=2), encoding="utf-8")
     summary = {"policy": policy, "random_seed": random_seed, "n_wsi": len(predictions), "n_patients": len(patient), "metrics": metrics, "patient_metrics": patient_metrics}
     (output / "summary.json").write_text(json.dumps(summary, indent=2, allow_nan=True), encoding="utf-8")

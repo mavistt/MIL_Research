@@ -1,62 +1,47 @@
-# ReSA-MIL v0 Ablation — Stage B0 Preflight
+# ReSA-MIL v0 Ablation — Stage B0 Preflight Update
 
-## Scope
+## Fairness fixes
 
-This report records the isolated implementation and synthetic gate for the
-architecture-ablation branch. No Test HDF5 or Test labels were read. No active
-Phase 2C process was modified.
-
-## Provenance
-
-- Base commit: b8006d3d92aec9c00e7e3ba60d1a786ddd02f2f9
-- Branch: research/resa-v0-ablation
-- Worktree: /data2/lyt/WSI-MIL-ReSA-MIL-ablation
-- Manifest: existing NSCLC seed-1234 manifest
-- Existing ReSA checkpoint retained in the original worktree:
-  outputs/revisitable_sparse_attention/phase2c_formal/resa25_seed0/checkpoint_best.pt
-- Existing checkpoint SHA-256:
-  f267fabc6c1926514765005e5f1a142e87027658e0a7de9fd8d443badd8c2bf0
-
-## Implemented B0 components
-
-- Selection-policy injection under src/models/revisitable_sparse_attention/ablation/.
-- Learned dynamic independent selection.
-- Frozen scorer selection.
-- Static first-layer index/gate reuse.
-- Shared per-layer score aggregation across Heads.
-- Stable uniform random selection derived from Seed, Slide ID, Layer, Head,
-  and Patch count.
-- M2-M7 YAML configurations.
-- Isolated Stage A entry point and an atomic-checkpoint ablation trainer.
-- User-reviewed architecture-ablation protocol.
-
-The default learned policy has the same scorer parameter names and hard
-sorted-index/ST-gate semantics as v0, allowing strict checkpoint loading.
+- Ablation model construction now follows the original v0 path: construct
+  Dense Transformer first, construct ReSA second, then synchronize only shared
+  backbone parameters.
+- Scorer initialization is therefore matched to the original ReSA Seed 0
+  initialization stream.
+- Uniform Random scorer parameters are frozen and excluded from the optimizer.
+- Stage A Patch count is taken from the actual input bag length, not inferred
+  from the largest selected index.
 
 ## Tests
 
-New isolated tests: 7 passed.
+- New ablation tests: 9 passed.
+- Existing ReSA/model/metrics/HDF5 regression tests: 35 passed.
 
-Existing ReSA, model, metrics, and HDF5 regression suite: 35 passed.
+## Real maximum-bag gate
 
-The synthetic gate covered default v0 equivalence, Static cache reuse,
-Shared Head indices, deterministic Uniform Random indices, Frozen Scorer
-non-update with Backbone update, budget-1 Dense equivalence, and finite
-backward for all policies.
+The exact largest Train bag was used:
 
-## Resource gate
+- Slide: TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0
+- Patch count: 47,520
+- Input feature dimension: 1536
 
-At implementation time all eight RTX 3090 devices had substantial memory
-resident or active jobs. A Dense Phase 2C process was still running. No
-ablation training or 207-WSI Stage A inference was started, and no existing
-process was interrupted.
+All six configurations completed Forward, cross-entropy loss, Backward, and
+Adam Optimizer Step.
 
-The maximum 47,520-patch real-bag B0 gate remains pending until a suitable
-non-interfering GPU resource is available. Stage A checkpoint intervention and
-selection statistics are also pending for the same reason.
+| Variant | Loss finite | Gradients finite | Scorer behavior | Peak GPU MiB |
+|---|---|---|---|---:|
+| M2 Frozen Scorer | yes | yes | frozen/no gradient | 2269.42 |
+| M3 Static | yes | yes | layer 0 updated; layer 1 unused | 2272.14 |
+| M4 Shared | yes | yes | both layers updated | 2322.13 |
+| M5 Uniform Random | yes | yes | frozen/no gradient | 2198.90 |
+| M6 Budget 10% | yes | yes | both layers updated | 2171.60 |
+| M7 Budget 50% | yes | yes | both layers updated | 2448.25 |
 
-## Interpretation
+Output logits were [1, 2] for every variant. No truncation or shortened bag
+was used. The complete machine-readable result is max_bag_gate.json.
 
-Passing the synthetic tests validates implementation invariants only. It is
-not evidence that any ablation improves classification or pathological
-evidence quality.
+## Resource boundary
+
+The original Dense Phase 2C process was still running during this gate. The
+gate used available memory on GPU2 and did not terminate or modify any other
+process. Formal B1 training remains subject to the current GPU resource
+check.

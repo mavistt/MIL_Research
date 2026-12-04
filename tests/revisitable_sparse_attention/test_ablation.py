@@ -2,7 +2,7 @@ from __future__ import annotations
 
 import torch
 
-from src.models.revisitable_sparse_attention.ablation.core import AblationReSAMilV0
+from src.models.revisitable_sparse_attention.ablation.core import AblationReSAMilV0, build_model
 from src.models.revisitable_sparse_attention.v0.models import DenseTransformerMIL, ReSAMilV0, synchronize_dense_resa_initialization
 
 
@@ -89,3 +89,36 @@ def test_all_policies_backward_are_finite():
         loss.backward()
         assert torch.isfinite(logits).all()
         assert torch.isfinite(loss)
+
+
+def test_ablation_initialization_matches_original_resa_path():
+    import yaml
+    from pathlib import Path
+    from src.models.revisitable_sparse_attention.v0.models import DenseTransformerMIL, ReSAMilV0, synchronize_dense_resa_initialization
+
+    cfg = yaml.safe_load(Path("configs/experiments/revisitable_sparse_attention/ablation/nsclc_m2_frozen_scorer.yaml").read_text())
+    torch.manual_seed(123)
+    dense = DenseTransformerMIL(input_dim=1536, n_classes=2, hidden_dim=256, heads=8, layers=2, mlp_ratio=4.0, dropout=0.0)
+    original = ReSAMilV0(input_dim=1536, n_classes=2, hidden_dim=256, heads=8, layers=2, mlp_ratio=4.0, dropout=0.0, budget=0.25, selection_temperature=1.0)
+    synchronize_dense_resa_initialization(dense, original)
+    torch.manual_seed(123)
+    ablation = build_model(cfg)
+    for key, value in original.state_dict().items():
+        assert torch.equal(value, ablation.state_dict()[key]), key
+
+
+def test_all_policies_share_backbone_initialization_but_random_freezes_scorer():
+    import yaml
+    from pathlib import Path
+
+    base = yaml.safe_load(Path("configs/experiments/revisitable_sparse_attention/ablation/nsclc_m2_frozen_scorer.yaml").read_text())
+    models = []
+    for policy in ("frozen_scorer", "static", "shared", "uniform_random"):
+        cfg = yaml.safe_load(Path("configs/experiments/revisitable_sparse_attention/ablation/nsclc_m2_frozen_scorer.yaml").read_text())
+        cfg["model"]["policy"] = policy
+        torch.manual_seed(456)
+        models.append(build_model(cfg))
+    for key in models[0].state_dict():
+        assert all(torch.equal(models[0].state_dict()[key], model.state_dict()[key]) for model in models[1:]), key
+    assert all(not block.attn.scorer.weight.requires_grad for block in models[0].blocks)
+    assert all(not block.attn.scorer.weight.requires_grad for block in models[-1].blocks)

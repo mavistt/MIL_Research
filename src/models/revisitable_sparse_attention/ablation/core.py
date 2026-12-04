@@ -10,6 +10,7 @@ import torch.nn as nn
 import torch.nn.functional as F
 
 from src.models.revisitable_sparse_attention.v0.attention import AttentionTrace, _QKVAttention, _timed
+from src.models.revisitable_sparse_attention.v0.models import DenseTransformerMIL, synchronize_dense_resa_initialization
 
 
 def _st_gate(indices: torch.Tensor, selected_probabilities: torch.Tensor) -> torch.Tensor:
@@ -260,11 +261,22 @@ class AblationReSAMilV0(nn.Module):
 
 def build_model(cfg: dict) -> AblationReSAMilV0:
     model = cfg["model"]
-    return AblationReSAMilV0(
+    common = dict(
         input_dim=int(model["input_dim"]), n_classes=int(model["n_classes"]),
         hidden_dim=int(model["hidden_dim"]), heads=int(model["heads"]),
         layers=int(model["layers"]), mlp_ratio=float(model.get("mlp_ratio", 4.0)),
-        dropout=float(model.get("dropout", 0.0)), budget=float(model.get("budget", 0.25)),
+        dropout=float(model.get("dropout", 0.0)),
+    )
+    # Match v0/train_pilot.py exactly: Dense is constructed first, then ReSA,
+    # and only shared backbone parameters are copied. This preserves the
+    # original scorer initialization stream and excludes scorer weights from
+    # synchronization.
+    dense_control = DenseTransformerMIL(**common)
+    resa = AblationReSAMilV0(
+        **common,
+        budget=float(model.get("budget", 0.25)),
         selection_temperature=float(model.get("selection_temperature", 1.0)),
         policy_name=str(model.get("policy", "learned_dynamic_independent")),
     )
+    synchronize_dense_resa_initialization(dense_control, resa)
+    return resa
