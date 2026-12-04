@@ -1,0 +1,10 @@
+{
+  "n": 207,
+  "n_classes": 2,
+  "auroc_macro_ovr": 0.9847972972972974,
+  "auprc_macro_ovr": 0.9852412373412993,
+  "auprc_positive_class_ap": 0.9842857970827803,
+  "accuracy": 0.9516908212560387,
+  "balanced_accuracy": 0.9507319819819819,
+  "macro_f1": 0.9513627819548872
+}
