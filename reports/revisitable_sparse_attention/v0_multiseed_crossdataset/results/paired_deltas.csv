@@ -1,0 +1,9 @@
+dataset,seed,level,metric,resa_minus_dense
+NSCLC,0,wsi,auroc,-0.0018768768768768762
+NSCLC,0,wsi,auprc,-0.001575248975008603
+NSCLC,0,wsi,macro_f1,-0.03351906332672672
+NSCLC,0,wsi,balanced_accuracy,-0.02942004504504503
+NSCLC,0,patient,auroc,-0.0018446180555555802
+NSCLC,0,patient,auprc,-0.0016016020279379095
+NSCLC,0,patient,macro_f1,-0.03147101900211069
+NSCLC,0,patient,balanced_accuracy,-0.03125

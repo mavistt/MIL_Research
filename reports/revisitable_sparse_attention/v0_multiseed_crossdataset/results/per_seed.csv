@@ -1,0 +1,49 @@
+dataset,model,seed,level,status,historical,source,code_commit,config_sha256,manifest_sha256,peak_gpu_memory_mb,best_epoch,n,auroc,auprc,macro_f1,balanced_accuracy,confusion_matrix
+NSCLC,abmil,0,wsi,complete,True,/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/reports/revisitable_sparse_attention/phase2c_seed0_baselines/abmil_seed0/predictions_val_wsi_final.csv,b8006d3d92aec9c00e7e3ba60d1a786ddd02f2f9,6074e05db2b868d0096b69a25cc793297bac0c448ba453fb16540e129b1cb68b,4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23,368.19,2.0,207.0,0.9779466966966968,0.9784873718937119,0.9416353383458647,0.9410191441441442,"[[106, 5], [7, 89]]"
+NSCLC,abmil,0,patient,complete,True,/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/reports/revisitable_sparse_attention/phase2c_seed0_baselines/abmil_seed0/predictions_val_patient_final.csv,b8006d3d92aec9c00e7e3ba60d1a786ddd02f2f9,6074e05db2b868d0096b69a25cc793297bac0c448ba453fb16540e129b1cb68b,4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23,368.19,2.0,192.0,0.9753689236111112,0.9758295623915674,0.9374932175800326,0.9375,"[[91, 5], [7, 89]]"
+NSCLC,abmil,1,wsi,missing,False,,,,,,,,,,,,
+NSCLC,abmil,1,patient,missing,False,,,,,,,,,,,,
+NSCLC,abmil,2,wsi,missing,False,,,,,,,,,,,,
+NSCLC,abmil,2,patient,missing,False,,,,,,,,,,,,
+NSCLC,clam_sb,0,wsi,complete,True,/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/reports/revisitable_sparse_attention/phase2c_seed0_partial/clam_sb_seed0/predictions_val_wsi_final.csv,9770427fb6bfdd76604b6a0a22f1af361dbe0912,968a029f36b0887728db410493865ad68b2adce78c5d9d34ce38fd8c839021f8,4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23,1237.55,3.0,207.0,0.984984984984985,0.9850612197689981,0.941536433816607,0.9403153153153153,"[[107, 4], [8, 88]]"
+NSCLC,clam_sb,0,patient,complete,True,/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/reports/revisitable_sparse_attention/phase2c_seed0_partial/clam_sb_seed0/predictions_val_patient_final.csv,9770427fb6bfdd76604b6a0a22f1af361dbe0912,968a029f36b0887728db410493865ad68b2adce78c5d9d34ce38fd8c839021f8,4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23,1237.55,3.0,192.0,0.9829644097222222,0.9833344782701263,0.9374728614850196,0.9375,"[[92, 4], [8, 88]]"
+NSCLC,clam_sb,1,wsi,missing,False,,,,,,,,,,,,
+NSCLC,clam_sb,1,patient,missing,False,,,,,,,,,,,,
+NSCLC,clam_sb,2,wsi,missing,False,,,,,,,,,,,,
+NSCLC,clam_sb,2,patient,missing,False,,,,,,,,,,,,
+NSCLC,dense_transformer,0,wsi,complete,True,/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/reports/revisitable_sparse_attention/phase2c_seed0_baselines/dense_seed0/predictions_val_wsi_best.csv,b8006d3d92aec9c00e7e3ba60d1a786ddd02f2f9,7bb9f21225acb6349070d835321a41973578142cfc07799df44da2835bf38c49,4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23,2103.21,8.0,207.0,0.9847972972972974,0.9852412373412993,0.9513627819548872,0.9507319819819819,"[[107, 4], [6, 90]]"
+NSCLC,dense_transformer,0,patient,complete,True,/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/reports/revisitable_sparse_attention/phase2c_seed0_baselines/dense_seed0/predictions_val_patient_best.csv,b8006d3d92aec9c00e7e3ba60d1a786ddd02f2f9,7bb9f21225acb6349070d835321a41973578142cfc07799df44da2835bf38c49,4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23,2103.21,8.0,192.0,0.9833984375,0.9837760117435517,0.9479110146500271,0.9479166666666667,"[[92, 4], [6, 90]]"
+NSCLC,dense_transformer,1,wsi,missing,False,,,,,,,,,,,,
+NSCLC,dense_transformer,1,patient,missing,False,,,,,,,,,,,,
+NSCLC,dense_transformer,2,wsi,missing,False,,,,,,,,,,,,
+NSCLC,dense_transformer,2,patient,missing,False,,,,,,,,,,,,
+NSCLC,resa_v0,0,wsi,complete,True,/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/reports/revisitable_sparse_attention/phase2c_seed0_partial/resa25_seed0/predictions_val_wsi_best.csv,9770427fb6bfdd76604b6a0a22f1af361dbe0912,ba8d45590678da00bca18cbe13b1a284ec54f74e39bd4f36a612e51d7a1c0f59,4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23,2271.09,2.0,207.0,0.9829204204204205,0.9836659883662907,0.9178437186281605,0.9213119369369369,"[[97, 14], [3, 93]]"
+NSCLC,resa_v0,0,patient,complete,True,/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/reports/revisitable_sparse_attention/phase2c_seed0_partial/resa25_seed0/predictions_val_patient_best.csv,9770427fb6bfdd76604b6a0a22f1af361dbe0912,ba8d45590678da00bca18cbe13b1a284ec54f74e39bd4f36a612e51d7a1c0f59,4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23,2271.09,2.0,192.0,0.9815538194444444,0.9821744097156138,0.9164399956479164,0.9166666666666667,"[[83, 13], [3, 93]]"
+NSCLC,resa_v0,1,wsi,missing,False,,,,,,,,,,,,
+NSCLC,resa_v0,1,patient,missing,False,,,,,,,,,,,,
+NSCLC,resa_v0,2,wsi,missing,False,,,,,,,,,,,,
+NSCLC,resa_v0,2,patient,missing,False,,,,,,,,,,,,
+RCC,abmil,0,wsi,missing,False,,,,,,,,,,,,
+RCC,abmil,0,patient,missing,False,,,,,,,,,,,,
+RCC,abmil,1,wsi,missing,False,,,,,,,,,,,,
+RCC,abmil,1,patient,missing,False,,,,,,,,,,,,
+RCC,abmil,2,wsi,missing,False,,,,,,,,,,,,
+RCC,abmil,2,patient,missing,False,,,,,,,,,,,,
+RCC,clam_sb,0,wsi,missing,False,,,,,,,,,,,,
+RCC,clam_sb,0,patient,missing,False,,,,,,,,,,,,
+RCC,clam_sb,1,wsi,missing,False,,,,,,,,,,,,
+RCC,clam_sb,1,patient,missing,False,,,,,,,,,,,,
+RCC,clam_sb,2,wsi,missing,False,,,,,,,,,,,,
+RCC,clam_sb,2,patient,missing,False,,,,,,,,,,,,
+RCC,dense_transformer,0,wsi,missing,False,,,,,,,,,,,,
+RCC,dense_transformer,0,patient,missing,False,,,,,,,,,,,,
+RCC,dense_transformer,1,wsi,missing,False,,,,,,,,,,,,
+RCC,dense_transformer,1,patient,missing,False,,,,,,,,,,,,
+RCC,dense_transformer,2,wsi,missing,False,,,,,,,,,,,,
+RCC,dense_transformer,2,patient,missing,False,,,,,,,,,,,,
+RCC,resa_v0,0,wsi,missing,False,,,,,,,,,,,,
+RCC,resa_v0,0,patient,missing,False,,,,,,,,,,,,
+RCC,resa_v0,1,wsi,missing,False,,,,,,,,,,,,
+RCC,resa_v0,1,patient,missing,False,,,,,,,,,,,,
+RCC,resa_v0,2,wsi,missing,False,,,,,,,,,,,,
+RCC,resa_v0,2,patient,missing,False,,,,,,,,,,,,

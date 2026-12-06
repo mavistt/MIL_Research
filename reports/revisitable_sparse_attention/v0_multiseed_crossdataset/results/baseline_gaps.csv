@@ -1,0 +1,17 @@
+dataset,seed,level,metric,baseline,resa_minus_baseline
+NSCLC,0,wsi,auroc,abmil,0.004973723723723733
+NSCLC,0,wsi,auroc,clam_sb,-0.0020645645645644972
+NSCLC,0,wsi,auprc,abmil,0.005178616472578779
+NSCLC,0,wsi,auprc,clam_sb,-0.0013952314027073642
+NSCLC,0,wsi,macro_f1,abmil,-0.02379161971770416
+NSCLC,0,wsi,macro_f1,clam_sb,-0.02369271518844651
+NSCLC,0,wsi,balanced_accuracy,abmil,-0.01970720720720731
+NSCLC,0,wsi,balanced_accuracy,clam_sb,-0.0190033783783784
+NSCLC,0,patient,auroc,abmil,0.006184895833333259
+NSCLC,0,patient,auroc,clam_sb,-0.0014105902777777901
+NSCLC,0,patient,auprc,abmil,0.006344847324046388
+NSCLC,0,patient,auprc,clam_sb,-0.001160068554512561
+NSCLC,0,patient,macro_f1,abmil,-0.021053221932116117
+NSCLC,0,patient,macro_f1,clam_sb,-0.021032865837103176
+NSCLC,0,patient,balanced_accuracy,abmil,-0.02083333333333326
+NSCLC,0,patient,balanced_accuracy,clam_sb,-0.02083333333333326
