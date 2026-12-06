@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-06T08:38:11.207073+00:00",
+  "generated_at": "2026-12-06T08:43:41.502488+00:00",
   "counts": {
-    "started": 1,
-    "pending": 19
+    "started": 2,
+    "pending": 18
   },
   "tasks": [
     {
@@ -20,7 +20,7 @@
       "model": "clam_sb",
       "seed": "1",
       "config": "configs/experiments/revisitable_sparse_attention/phase2b2_full/phase2b2_full_nsclc_clam_sb.yaml",
-      "status": "pending",
+      "status": "started",
       "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/nsclc/clam_sb_seed1"
     },
     {
