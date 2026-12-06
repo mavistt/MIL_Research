@@ -1,0 +1,5 @@
+dataset,source_path,wsi_count,train_wsi,val_wsi,test_wsi,feature_source,feature_dim,coordinates,independent_roi_or_mask,case_disjoint_split,status,notes
+TCGA-NSCLC,/data2/lyt/WSI-MIL-ReSA-MIL*,1053,734,207,112,UNI2-h HDF5,1536,yes,no_independent_mapping_verified,yes,existing_frozen_source,Do not use as Phase 4 lesion-evidence benchmark without a new annotation gate
+TCGA-RCC,/data2/lyt/WSI-MIL-ReSA-MIL*,894,,, ,UNI2-h HDF5,1536,yes,no,yes,existing_audited_resource,Candidate classification resource; not preferred for lesion-evidence validation
+CAMELYON16,/data2/lyt/WSI-MIL-ReSA-MIL/data/camelyon16,unknown,,, ,existing patch features,unknown,yes,XML_or_mask_mapping_unverified,unknown,backup_candidate,Coordinate and label assets exist but lesion-to-feature mapping is not yet validated in this branch
+TLS_Detection_Starter,/data2/lyt/TLS_Detection_Starter,284,199,57,28,H-optimus-1 PT,1536,yes,XML_and_masks,yes,primary_phase4_candidate,Existing audit reports 5795 XML instances and patch counts 4551-51286; keep Test sealed
