@@ -1,0 +1,35 @@
+{
+  "phase": "phase3b_mechanism_benefit_verification",
+  "task": "NSCLC",
+  "split": "val",
+  "n_validation_wsi": 207,
+  "n_validation_patients": 192,
+  "max_wsis": 0,
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL/outputs/revisitable_sparse_attention/phase2c_formal/resa25_seed0/checkpoint_best.pt",
+  "checkpoint_sha256": "f267fabc6c1926514765005e5f1a142e87027658e0a7de9fd8d443badd8c2bf0",
+  "manifest": "/data2/lyt/WSI-MIL-ReSA-MIL-ablation/reports/revisitable_sparse_attention/tcga_nsclc_patient_manifest.csv",
+  "manifest_sha256": "4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23",
+  "budgets": [
+    0.01,
+    0.05,
+    0.1,
+    0.25
+  ],
+  "random_seeds": [
+    0,
+    1,
+    2,
+    3,
+    4
+  ],
+  "test_hdf5_access": "forbidden_and_not_performed",
+  "code_commit": "e32d3c12edca184524521b8d5e8cbcfbefcb0a45",
+  "bootstrap_replicates": 10000,
+  "bootstrap_seed": 12345,
+  "postprocess_recovered_from": "outputs/revisitable_sparse_attention/ablation/phase3b_mechanism_benefit_verification_full",
+  "postprocess_status": "completed_from_full_wsi_csv_after_bootstrap_bug_fix",
+  "n_wsi_rows_verified": 207,
+  "n_budget_policy_rows_verified": 9108
+}
