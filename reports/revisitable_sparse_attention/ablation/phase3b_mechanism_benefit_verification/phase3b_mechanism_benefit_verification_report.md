@@ -8,7 +8,7 @@
 - The old Phase 3 `no_revisit` output is preserved; this report uses corrected `no_revisit` and explicitly labels the old mask-out behavior as `forced_new`.
 - Checkpoint SHA-256: `f267fabc6c1926514765005e5f1a142e87027658e0a7de9fd8d443badd8c2bf0`
 - Manifest SHA-256: `4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23`
-- Code commit: `e32d3c12edca184524521b8d5e8cbcfbefcb0a45`
+- Code commit: `7cea273`
 
 ## Budget stress-test summary
 

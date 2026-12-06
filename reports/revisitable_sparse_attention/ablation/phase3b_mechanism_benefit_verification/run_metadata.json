@@ -25,11 +25,12 @@
     4
   ],
   "test_hdf5_access": "forbidden_and_not_performed",
-  "code_commit": "e32d3c12edca184524521b8d5e8cbcfbefcb0a45",
+  "code_commit": "7cea273",
   "bootstrap_replicates": 10000,
   "bootstrap_seed": 12345,
   "postprocess_recovered_from": "outputs/revisitable_sparse_attention/ablation/phase3b_mechanism_benefit_verification_full",
   "postprocess_status": "completed_from_full_wsi_csv_after_bootstrap_bug_fix",
   "n_wsi_rows_verified": 207,
-  "n_budget_policy_rows_verified": 9108
+  "n_budget_policy_rows_verified": 9108,
+  "analysis_script_sha256": "1259f4482ec7aef9dab8718c0595dde9c0acb75ef14da13ff184b0d42f5ff449"
 }
