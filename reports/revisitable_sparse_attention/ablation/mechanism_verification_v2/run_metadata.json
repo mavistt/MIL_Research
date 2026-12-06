@@ -12,10 +12,11 @@
   "manifest": "/data2/lyt/WSI-MIL-ReSA-MIL-ablation/reports/revisitable_sparse_attention/tcga_nsclc_patient_manifest.csv",
   "manifest_sha256": "4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23",
   "stage_a_root": "/data2/lyt/WSI-MIL-ReSA-MIL-ablation/outputs/revisitable_sparse_attention/ablation/stage_a_checkpoint_intervention_v2",
-  "code_commit": "71a45f4a15ad3fde1a1061bbbc93fa739b45ef5f",
+  "code_commit": "e955d55",
   "test_hdf5_access": "forbidden_and_not_performed",
   "selection_budget": 0.25,
   "selection_temperature": 1.0,
   "bootstrap_replicates": 10000,
-  "bootstrap_seed": 12345
+  "bootstrap_seed": 12345,
+  "analysis_script_sha256": "a2ebaa58f373aafbc028f185dc81ec3d22cc91ff46b68b8628ce8dde61d82e89"
 }

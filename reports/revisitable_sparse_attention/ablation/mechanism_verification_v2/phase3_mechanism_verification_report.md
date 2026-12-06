@@ -8,7 +8,7 @@
 - Test access: forbidden and not performed
 - Checkpoint SHA-256: `f267fabc6c1926514765005e5f1a142e87027658e0a7de9fd8d443badd8c2bf0`
 - Manifest SHA-256: `4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23`
-- Code commit: `71a45f4a15ad3fde1a1061bbbc93fa739b45ef5f`
+- Code commit: `e955d55`
 
 ## Selection behavior
 
