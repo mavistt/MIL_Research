@@ -1,0 +1,15 @@
+{
+  "model": "uniform_random",
+  "task": "NSCLC",
+  "seed": 0,
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "epochs": 10,
+  "best_epoch": 2,
+  "total_seconds": 43489.55576453544,
+  "peak_gpu_memory_mb": 2195.84,
+  "code_commit": "764a64119721e33841bc57bce33b602da2cb3c5e",
+  "config_sha256": "9508c9646b5d2c847d489aae8bf0948004de9c2b4e4c3619d332b889e3570be6",
+  "manifest_sha256": "4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23",
+  "test_hdf5_access": "forbidden_and_not_performed"
+}

@@ -1,0 +1,15 @@
+{
+  "model": "frozen_scorer",
+  "task": "NSCLC",
+  "seed": 0,
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "epochs": 10,
+  "best_epoch": 2,
+  "total_seconds": 43532.98130137753,
+  "peak_gpu_memory_mb": 2271.0,
+  "code_commit": "764a64119721e33841bc57bce33b602da2cb3c5e",
+  "config_sha256": "e6a017c350b44fcfbd4b1a8d2a553f2891451a2f7ab26029c912108886d754f9",
+  "manifest_sha256": "4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23",
+  "test_hdf5_access": "forbidden_and_not_performed"
+}
