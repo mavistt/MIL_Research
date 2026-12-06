@@ -1,0 +1,189 @@
+{
+  "generated_at": "2026-12-06T08:38:11.207073+00:00",
+  "counts": {
+    "started": 1,
+    "pending": 19
+  },
+  "tasks": [
+    {
+      "task_id": "nsclc_abmil_seed1",
+      "dataset": "NSCLC",
+      "model": "abmil",
+      "seed": "1",
+      "config": "configs/experiments/revisitable_sparse_attention/phase2b2_full/phase2b2_full_nsclc_abmil.yaml",
+      "status": "started",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/nsclc/abmil_seed1"
+    },
+    {
+      "task_id": "nsclc_clam_sb_seed1",
+      "dataset": "NSCLC",
+      "model": "clam_sb",
+      "seed": "1",
+      "config": "configs/experiments/revisitable_sparse_attention/phase2b2_full/phase2b2_full_nsclc_clam_sb.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/nsclc/clam_sb_seed1"
+    },
+    {
+      "task_id": "nsclc_dense_transformer_seed1",
+      "dataset": "NSCLC",
+      "model": "dense_transformer",
+      "seed": "1",
+      "config": "configs/experiments/revisitable_sparse_attention/phase2b2_full/phase2b2_full_nsclc_dense.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/nsclc/dense_transformer_seed1"
+    },
+    {
+      "task_id": "nsclc_resa_v0_seed1",
+      "dataset": "NSCLC",
+      "model": "resa_v0",
+      "seed": "1",
+      "config": "configs/experiments/revisitable_sparse_attention/phase2b2_full/phase2b2_full_nsclc_resa.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/nsclc/resa_v0_seed1"
+    },
+    {
+      "task_id": "nsclc_abmil_seed2",
+      "dataset": "NSCLC",
+      "model": "abmil",
+      "seed": "2",
+      "config": "configs/experiments/revisitable_sparse_attention/phase2b2_full/phase2b2_full_nsclc_abmil.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/nsclc/abmil_seed2"
+    },
+    {
+      "task_id": "nsclc_clam_sb_seed2",
+      "dataset": "NSCLC",
+      "model": "clam_sb",
+      "seed": "2",
+      "config": "configs/experiments/revisitable_sparse_attention/phase2b2_full/phase2b2_full_nsclc_clam_sb.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/nsclc/clam_sb_seed2"
+    },
+    {
+      "task_id": "nsclc_dense_transformer_seed2",
+      "dataset": "NSCLC",
+      "model": "dense_transformer",
+      "seed": "2",
+      "config": "configs/experiments/revisitable_sparse_attention/phase2b2_full/phase2b2_full_nsclc_dense.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/nsclc/dense_transformer_seed2"
+    },
+    {
+      "task_id": "nsclc_resa_v0_seed2",
+      "dataset": "NSCLC",
+      "model": "resa_v0",
+      "seed": "2",
+      "config": "configs/experiments/revisitable_sparse_attention/phase2b2_full/phase2b2_full_nsclc_resa.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/nsclc/resa_v0_seed2"
+    },
+    {
+      "task_id": "rcc_abmil_seed0",
+      "dataset": "RCC",
+      "model": "abmil",
+      "seed": "0",
+      "config": "configs/experiments/revisitable_sparse_attention/rcc_abmil.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/rcc/abmil_seed0"
+    },
+    {
+      "task_id": "rcc_clam_sb_seed0",
+      "dataset": "RCC",
+      "model": "clam_sb",
+      "seed": "0",
+      "config": "configs/experiments/revisitable_sparse_attention/rcc_clam_sb.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/rcc/clam_sb_seed0"
+    },
+    {
+      "task_id": "rcc_dense_transformer_seed0",
+      "dataset": "RCC",
+      "model": "dense_transformer",
+      "seed": "0",
+      "config": "configs/experiments/revisitable_sparse_attention/rcc_dense.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/rcc/dense_transformer_seed0"
+    },
+    {
+      "task_id": "rcc_resa_v0_seed0",
+      "dataset": "RCC",
+      "model": "resa_v0",
+      "seed": "0",
+      "config": "configs/experiments/revisitable_sparse_attention/rcc_resa.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/rcc/resa_v0_seed0"
+    },
+    {
+      "task_id": "rcc_abmil_seed1",
+      "dataset": "RCC",
+      "model": "abmil",
+      "seed": "1",
+      "config": "configs/experiments/revisitable_sparse_attention/rcc_abmil.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/rcc/abmil_seed1"
+    },
+    {
+      "task_id": "rcc_clam_sb_seed1",
+      "dataset": "RCC",
+      "model": "clam_sb",
+      "seed": "1",
+      "config": "configs/experiments/revisitable_sparse_attention/rcc_clam_sb.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/rcc/clam_sb_seed1"
+    },
+    {
+      "task_id": "rcc_dense_transformer_seed1",
+      "dataset": "RCC",
+      "model": "dense_transformer",
+      "seed": "1",
+      "config": "configs/experiments/revisitable_sparse_attention/rcc_dense.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/rcc/dense_transformer_seed1"
+    },
+    {
+      "task_id": "rcc_resa_v0_seed1",
+      "dataset": "RCC",
+      "model": "resa_v0",
+      "seed": "1",
+      "config": "configs/experiments/revisitable_sparse_attention/rcc_resa.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/rcc/resa_v0_seed1"
+    },
+    {
+      "task_id": "rcc_abmil_seed2",
+      "dataset": "RCC",
+      "model": "abmil",
+      "seed": "2",
+      "config": "configs/experiments/revisitable_sparse_attention/rcc_abmil.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/rcc/abmil_seed2"
+    },
+    {
+      "task_id": "rcc_clam_sb_seed2",
+      "dataset": "RCC",
+      "model": "clam_sb",
+      "seed": "2",
+      "config": "configs/experiments/revisitable_sparse_attention/rcc_clam_sb.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/rcc/clam_sb_seed2"
+    },
+    {
+      "task_id": "rcc_dense_transformer_seed2",
+      "dataset": "RCC",
+      "model": "dense_transformer",
+      "seed": "2",
+      "config": "configs/experiments/revisitable_sparse_attention/rcc_dense.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/rcc/dense_transformer_seed2"
+    },
+    {
+      "task_id": "rcc_resa_v0_seed2",
+      "dataset": "RCC",
+      "model": "resa_v0",
+      "seed": "2",
+      "config": "configs/experiments/revisitable_sparse_attention/rcc_resa.yaml",
+      "status": "pending",
+      "output": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/rcc/resa_v0_seed2"
+    }
+  ]
+}
