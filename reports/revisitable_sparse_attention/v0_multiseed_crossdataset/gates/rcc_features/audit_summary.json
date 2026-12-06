@@ -1,0 +1,9 @@
+{
+  "manifest_rows": 800,
+  "size_matches": 800,
+  "h5_open": 800,
+  "sample_finite": 800,
+  "errors": [],
+  "sample_rows_per_file": 32,
+  "passed": true
+}

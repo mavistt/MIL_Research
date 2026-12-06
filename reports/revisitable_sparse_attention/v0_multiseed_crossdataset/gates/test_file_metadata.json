@@ -1,0 +1,18 @@
+{
+  "test_hdf5_opened": false,
+  "tasks": {
+    "NSCLC": {
+      "test_rows": 112,
+      "missing_files": [],
+      "size_mismatches": [],
+      "hdf5_content_opened": false
+    },
+    "RCC": {
+      "test_rows": 94,
+      "missing_files": [],
+      "size_mismatches": [],
+      "hdf5_content_opened": false
+    }
+  },
+  "status": "PASS"
+}

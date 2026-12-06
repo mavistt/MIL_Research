@@ -5,6 +5,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import time
 from pathlib import Path
@@ -166,6 +167,12 @@ def main() -> None:
     output.mkdir(parents=True, exist_ok=True)
     if any(output.iterdir()) and args.resume is None:
         raise FileExistsError(f"Refusing to overwrite non-empty output: {output}")
+    code_commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=False).stdout.strip()
+    manifest = _resolve(root, cfg["data"]["manifest"])
+    config_sha256 = hashlib.sha256(config_path.read_bytes()).hexdigest()
+    manifest_sha256 = hashlib.sha256(manifest.read_bytes()).hexdigest()
+    assigned_gpu = os.environ.get("CUDA_VISIBLE_DEVICES", "")
+    (output / "resolved_config.json").write_text(json.dumps({"config": cfg, "config_path": str(config_path), "code_commit": code_commit, "config_sha256": config_sha256, "manifest": str(manifest), "manifest_sha256": manifest_sha256, "training_seed": int(args.seed), "assigned_gpu": assigned_gpu}, indent=2, allow_nan=True), encoding="utf-8")
     _seed(args.seed)
     device = _device(str(cfg["training"].get("device", "auto")))
     model = _make_model(cfg).to(device)
@@ -177,6 +184,7 @@ def main() -> None:
     best_epoch = 0
     stale_epochs = 0
     start_epoch = 1
+    resume_record = []
     if args.resume is not None:
         resume_path = _resolve(root, str(args.resume))
         checkpoint = torch.load(resume_path, map_location=device, weights_only=False)
@@ -187,6 +195,7 @@ def main() -> None:
         best_epoch = int(checkpoint.get("best_epoch", best_epoch))
         stale_epochs = int(checkpoint.get("stale_epochs", stale_epochs))
         start_epoch = int(checkpoint["epoch"]) + 1
+        resume_record.append({"checkpoint": str(resume_path), "checkpoint_epoch": int(checkpoint["epoch"]), "checkpoint_code_commit": checkpoint.get("code_commit"), "resume_target_epoch": start_epoch})
     started = time.perf_counter()
     if device.type == "cuda":
         torch.cuda.reset_peak_memory_stats(device)
@@ -216,20 +225,26 @@ def main() -> None:
         history.append(record)
         val["predictions"].to_csv(output / f"predictions_val_epoch_{epoch}.csv", index=False)
         val["patient_predictions"].to_csv(output / f"predictions_val_patient_epoch_{epoch}.csv", index=False)
-        torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(), "config": cfg, "seed": args.seed, "epoch": epoch, "val_metrics": val["metrics"], "history": history, "best_score": best_score, "best_epoch": best_epoch, "stale_epochs": stale_epochs}, output / f"checkpoint_epoch_{epoch}.pt")
         score = float(val["metrics"]["auroc_macro_ovr"])
         improved = (np.isfinite(score) and score > best_score) or (best_epoch == 0 and np.isfinite(val["loss"]))
+        should_stop = False
         if improved:
             best_score = score if np.isfinite(score) else best_score
             best_epoch = epoch
             stale_epochs = 0
-            torch.save({"model": model.state_dict(), "optimizer": optimizer.state_dict(), "config": cfg, "seed": args.seed, "epoch": epoch, "val_metrics": val["metrics"], "val_patient_metrics": val["patient_metrics"], "history": history, "best_score": best_score, "best_epoch": best_epoch, "stale_epochs": stale_epochs}, output / "checkpoint_best.pt")
-            val["predictions"].to_csv(output / "predictions_val_wsi_best.csv", index=False)
-            val["patient_predictions"].to_csv(output / "predictions_val_patient_best.csv", index=False)
         elif bool(cfg["training"].get("early_stopping", True)):
             stale_epochs += 1
             if stale_epochs >= int(cfg["training"].get("early_stopping_patience", 10)):
-                break
+                should_stop = True
+        checkpoint_payload = {"model": model.state_dict(), "optimizer": optimizer.state_dict(), "config": cfg, "seed": args.seed, "epoch": epoch, "val_metrics": val["metrics"], "val_patient_metrics": val["patient_metrics"], "history": history, "best_score": best_score, "best_epoch": best_epoch, "stale_epochs": stale_epochs, "code_commit": code_commit, "config_sha256": config_sha256, "manifest_sha256": manifest_sha256, "assigned_gpu": assigned_gpu}
+        torch.save(checkpoint_payload, output / f"checkpoint_epoch_{epoch}.pt")
+        torch.save(checkpoint_payload, output / "checkpoint_latest.pt")
+        if improved:
+            torch.save(checkpoint_payload, output / "checkpoint_best.pt")
+            val["predictions"].to_csv(output / "predictions_val_wsi_best.csv", index=False)
+            val["patient_predictions"].to_csv(output / "predictions_val_patient_best.csv", index=False)
+        if should_stop:
+            break
         print({"epoch": epoch, "train_loss": record["train_loss"], "val_loss": record["val_loss"], "val_auroc": record["val_metrics"]["auroc_macro_ovr"]}, flush=True)
     metadata = {
         "model": cfg["model"]["name"], "task": cfg["data"]["task"], "seed": args.seed, "device": str(device),
@@ -237,13 +252,13 @@ def main() -> None:
         "gpu_total_memory_mb": round(torch.cuda.get_device_properties(device).total_memory / (1024 * 1024), 2) if device.type == "cuda" else None,
         "epochs": len(history), "best_epoch": best_epoch, "total_seconds": time.perf_counter() - started,
         "peak_gpu_memory_mb": round(torch.cuda.max_memory_allocated(device) / (1024 * 1024), 2) if device.type == "cuda" else None,
-        "code_commit": subprocess.run(["git", "rev-parse", "HEAD"], cwd=root, capture_output=True, text=True, check=False).stdout.strip(),
-        "config_sha256": hashlib.sha256(config_path.read_bytes()).hexdigest(),
-        "manifest_sha256": hashlib.sha256(_resolve(root, cfg["data"]["manifest"]).read_bytes()).hexdigest(),
+        "code_commit": code_commit,
+        "config_path": str(config_path), "config_sha256": config_sha256,
+        "manifest": str(manifest), "manifest_sha256": manifest_sha256,
         "max_train_wsis": args.max_train_wsis,
         "max_val_wsis": args.max_val_wsis,
-        "test_hdf5_access": "forbidden_and_not_performed",
-        "resumed_from": None if args.resume is None else str(_resolve(root, str(args.resume))),
+        "test_hdf5_access": "forbidden_and_not_performed", "assigned_gpu": assigned_gpu,
+        "resumed_from": None if args.resume is None else str(_resolve(root, str(args.resume))), "resume_record": resume_record, "latest_checkpoint": str(output / "checkpoint_latest.pt"),
     }
     (output / "history.json").write_text(json.dumps(history, indent=2, allow_nan=True), encoding="utf-8")
     (output / "run_metadata.json").write_text(json.dumps(metadata, indent=2, allow_nan=True), encoding="utf-8")

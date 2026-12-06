@@ -1,0 +1,214 @@
+{
+  "project_root": ".",
+  "test_records_used": 0,
+  "selection_rule": "smallest and largest Train/Val bag per cohort; Test excluded",
+  "tasks": {
+    "NSCLC": {
+      "records_available": 941,
+      "representatives": {
+        "num_workers": 0,
+        "num_batches": 4,
+        "rows": [
+          {
+            "slide_id": "TCGA-05-4425-01Z-00-DX1.82B093EE-49BC-4FD9-91AC-4CC89944309D",
+            "cohort": "TCGA-LUAD",
+            "split": "train",
+            "patch_count": 88
+          },
+          {
+            "slide_id": "TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0",
+            "cohort": "TCGA-LUAD",
+            "split": "train",
+            "patch_count": 47520
+          },
+          {
+            "slide_id": "TCGA-56-8082-01Z-00-DX1.f0056ce7-58cf-4fc7-b249-ddeadeafafb3",
+            "cohort": "TCGA-LUSC",
+            "split": "train",
+            "patch_count": 583
+          },
+          {
+            "slide_id": "TCGA-NK-A5CR-01Z-00-DX1.A7C57B30-E2C6-4A23-AE71-7E4D7714F8EA",
+            "cohort": "TCGA-LUSC",
+            "split": "train",
+            "patch_count": 41530
+          }
+        ]
+      },
+      "representatives_multiworker": {
+        "num_workers": 2,
+        "num_batches": 4,
+        "rows": [
+          {
+            "slide_id": "TCGA-05-4425-01Z-00-DX1.82B093EE-49BC-4FD9-91AC-4CC89944309D",
+            "cohort": "TCGA-LUAD",
+            "split": "train",
+            "patch_count": 88
+          },
+          {
+            "slide_id": "TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0",
+            "cohort": "TCGA-LUAD",
+            "split": "train",
+            "patch_count": 47520
+          },
+          {
+            "slide_id": "TCGA-56-8082-01Z-00-DX1.f0056ce7-58cf-4fc7-b249-ddeadeafafb3",
+            "cohort": "TCGA-LUSC",
+            "split": "train",
+            "patch_count": 583
+          },
+          {
+            "slide_id": "TCGA-NK-A5CR-01Z-00-DX1.A7C57B30-E2C6-4A23-AE71-7E4D7714F8EA",
+            "cohort": "TCGA-LUSC",
+            "split": "train",
+            "patch_count": 41530
+          }
+        ]
+      },
+      "forward": {
+        "task": "NSCLC",
+        "n_classes": 2,
+        "outputs": [
+          {
+            "slide_id": "TCGA-05-4425-01Z-00-DX1.82B093EE-49BC-4FD9-91AC-4CC89944309D",
+            "mean_pooling_shape": [
+              1,
+              2
+            ],
+            "abmil_shape": [
+              1,
+              2
+            ]
+          },
+          {
+            "slide_id": "TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0",
+            "mean_pooling_shape": [
+              1,
+              2
+            ],
+            "abmil_shape": [
+              1,
+              2
+            ]
+          }
+        ]
+      }
+    },
+    "RCC": {
+      "records_available": 800,
+      "representatives": {
+        "num_workers": 0,
+        "num_batches": 6,
+        "rows": [
+          {
+            "slide_id": "TCGA-KN-8432-01Z-00-DX1.D4136A31-C2DC-432C-96FB-FD5EE47ECC0D",
+            "cohort": "TCGA-KICH",
+            "split": "val",
+            "patch_count": 2893
+          },
+          {
+            "slide_id": "TCGA-KL-8339-01Z-00-DX1.5826ea77-f0a1-4b47-acd7-62a6ba878dec",
+            "cohort": "TCGA-KICH",
+            "split": "val",
+            "patch_count": 26420
+          },
+          {
+            "slide_id": "TCGA-A3-A8CQ-01Z-00-DX1.78DA0827-5FB8-4B9F-A845-22F85830B5FB",
+            "cohort": "TCGA-KIRC",
+            "split": "train",
+            "patch_count": 1211
+          },
+          {
+            "slide_id": "TCGA-B0-5117-01Z-00-DX1.d847a765-e0f0-4dfe-89e6-d85a1145e3ad",
+            "cohort": "TCGA-KIRC",
+            "split": "val",
+            "patch_count": 33469
+          },
+          {
+            "slide_id": "TCGA-A4-7288-01Z-00-DX1.48597193-160b-486a-9711-f26d24dabeb5",
+            "cohort": "TCGA-KIRP",
+            "split": "train",
+            "patch_count": 514
+          },
+          {
+            "slide_id": "TCGA-IZ-8196-01Z-00-DX1.A9F5A541-FDDC-4533-B756-218550744EB0",
+            "cohort": "TCGA-KIRP",
+            "split": "val",
+            "patch_count": 43703
+          }
+        ]
+      },
+      "representatives_multiworker": {
+        "num_workers": 2,
+        "num_batches": 6,
+        "rows": [
+          {
+            "slide_id": "TCGA-KN-8432-01Z-00-DX1.D4136A31-C2DC-432C-96FB-FD5EE47ECC0D",
+            "cohort": "TCGA-KICH",
+            "split": "val",
+            "patch_count": 2893
+          },
+          {
+            "slide_id": "TCGA-KL-8339-01Z-00-DX1.5826ea77-f0a1-4b47-acd7-62a6ba878dec",
+            "cohort": "TCGA-KICH",
+            "split": "val",
+            "patch_count": 26420
+          },
+          {
+            "slide_id": "TCGA-A3-A8CQ-01Z-00-DX1.78DA0827-5FB8-4B9F-A845-22F85830B5FB",
+            "cohort": "TCGA-KIRC",
+            "split": "train",
+            "patch_count": 1211
+          },
+          {
+            "slide_id": "TCGA-B0-5117-01Z-00-DX1.d847a765-e0f0-4dfe-89e6-d85a1145e3ad",
+            "cohort": "TCGA-KIRC",
+            "split": "val",
+            "patch_count": 33469
+          },
+          {
+            "slide_id": "TCGA-A4-7288-01Z-00-DX1.48597193-160b-486a-9711-f26d24dabeb5",
+            "cohort": "TCGA-KIRP",
+            "split": "train",
+            "patch_count": 514
+          },
+          {
+            "slide_id": "TCGA-IZ-8196-01Z-00-DX1.A9F5A541-FDDC-4533-B756-218550744EB0",
+            "cohort": "TCGA-KIRP",
+            "split": "val",
+            "patch_count": 43703
+          }
+        ]
+      },
+      "forward": {
+        "task": "RCC",
+        "n_classes": 3,
+        "outputs": [
+          {
+            "slide_id": "TCGA-KN-8432-01Z-00-DX1.D4136A31-C2DC-432C-96FB-FD5EE47ECC0D",
+            "mean_pooling_shape": [
+              1,
+              3
+            ],
+            "abmil_shape": [
+              1,
+              3
+            ]
+          },
+          {
+            "slide_id": "TCGA-KL-8339-01Z-00-DX1.5826ea77-f0a1-4b47-acd7-62a6ba878dec",
+            "mean_pooling_shape": [
+              1,
+              3
+            ],
+            "abmil_shape": [
+              1,
+              3
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "elapsed_seconds": 130.489
+}
