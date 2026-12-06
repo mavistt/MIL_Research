@@ -1,0 +1,66 @@
+[
+  {
+    "policy": "I0_original",
+    "n_wsi": 207,
+    "layerwise_jaccard_mean": 0.08973997726176183,
+    "headwise_new_selection_rate_mean": 0.8465340511744792,
+    "layer2_global_new_count_mean": 1253.9661835748793,
+    "cross_layer_union_coverage_mean": 0.9985056121953682
+  },
+  {
+    "policy": "I1_static",
+    "n_wsi": 207,
+    "layerwise_jaccard_mean": 1.0,
+    "headwise_new_selection_rate_mean": 0.0,
+    "layer2_global_new_count_mean": 0.0,
+    "cross_layer_union_coverage_mean": 0.9021673819663321
+  },
+  {
+    "policy": "I2_shared",
+    "n_wsi": 207,
+    "layerwise_jaccard_mean": 0.024112337938361518,
+    "headwise_new_selection_rate_mean": 0.9677077303155126,
+    "layer2_global_new_count_mean": 3078.8357487922704,
+    "cross_layer_union_coverage_mean": 0.4921386849042931
+  },
+  {
+    "policy": "I3_uniform_random_seed0",
+    "n_wsi": 207,
+    "layerwise_jaccard_mean": 0.14322359139825544,
+    "headwise_new_selection_rate_mean": 0.7495392952033225,
+    "layer2_global_new_count_mean": 1136.4347826086957,
+    "cross_layer_union_coverage_mean": 0.9899931675506841
+  },
+  {
+    "policy": "I3_uniform_random_seed1",
+    "n_wsi": 207,
+    "layerwise_jaccard_mean": 0.14269654459606448,
+    "headwise_new_selection_rate_mean": 0.750337019401088,
+    "layer2_global_new_count_mean": 1135.9033816425122,
+    "cross_layer_union_coverage_mean": 0.990068671506333
+  },
+  {
+    "policy": "I3_uniform_random_seed2",
+    "n_wsi": 207,
+    "layerwise_jaccard_mean": 0.14283241460131524,
+    "headwise_new_selection_rate_mean": 0.750138741128109,
+    "layer2_global_new_count_mean": 1138.497584541063,
+    "cross_layer_union_coverage_mean": 0.9899707336208575
+  },
+  {
+    "policy": "I3_uniform_random_seed3",
+    "n_wsi": 207,
+    "layerwise_jaccard_mean": 0.1429994989341135,
+    "headwise_new_selection_rate_mean": 0.7498941468706128,
+    "layer2_global_new_count_mean": 1132.8212560386473,
+    "cross_layer_union_coverage_mean": 0.989991745370589
+  },
+  {
+    "policy": "I3_uniform_random_seed4",
+    "n_wsi": 207,
+    "layerwise_jaccard_mean": 0.14318424607989905,
+    "headwise_new_selection_rate_mean": 0.7495971192004917,
+    "layer2_global_new_count_mean": 1134.3140096618358,
+    "cross_layer_union_coverage_mean": 0.9899331169847136
+  }
+]

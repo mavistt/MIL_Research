@@ -1,0 +1,4 @@
+variant,n_wsi,n_patients,wsi_benefit_fraction_margin,wsi_harm_fraction_margin,wsi_neutral_fraction_margin,wsi_prediction_flip_rate,mean_margin_delta,mean_loss_delta,mean_probability_difference
+dynamic_original,207,192,0.0,0.0,1.0,0.0,0.0,0.0,0.0
+no_revisit,207,192,0.821256038647343,0.178743961352657,0.0,0.0,0.02741341890456776,0.0012882143908730843,0.0009281661362921214
+matched_random_new,207,192,0.4106280193236715,0.5893719806763285,0.0,0.0,-0.0347301691201412,-0.00944230819403755,0.005757694751132982

@@ -1,0 +1,4 @@
+selection_basis,n_wsi,topk_jaccard_mean,scorer_rank_spearman_mean,absolute_probability_difference_mean,correct_class_margin_delta_mean,loss_delta_mean,prediction_flip_rate
+normal_updated_features,207,1.0,1.0,0.0,0.0,0.0,0.0
+pre_mlp_features,207,0.6260767843013904,0.879948173725475,0.0019400842300957015,0.060276540797113795,-0.0011626143768544484,0.0
+pre_block1_features,207,0.4052017474702691,0.6307415530255426,0.0018684574152463328,0.045007616209523114,-0.0012199529180930847,0.0
