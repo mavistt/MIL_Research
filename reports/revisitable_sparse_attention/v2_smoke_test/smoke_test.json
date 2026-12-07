@@ -1,0 +1,155 @@
+{
+  "status": "ok",
+  "device": "cpu",
+  "seed": 20261207,
+  "max_patches": 512,
+  "synthetic": {
+    "status": "ok",
+    "logits": [
+      [
+        -0.5170813798904419,
+        -0.2971104383468628
+      ]
+    ],
+    "loss": 0.5891979336738586,
+    "forward_seconds": 0.005892626009881496,
+    "forward_backward_seconds": 0.1678190054371953,
+    "backward_seconds": 0.1619263794273138,
+    "peak_gpu_memory_bytes": null,
+    "gradients_finite": true,
+    "gradient_audit": {
+      "alpha": [
+        0.0013184808194637299,
+        -2.31950543820858e-05,
+        -0.0006558796740137041,
+        0.0007427531527355313
+      ],
+      "beta": [
+        0.00035818241303786635,
+        9.233444143319502e-05,
+        -0.0002588457427918911,
+        0.00021089002257212996
+      ],
+      "layer1_scorer_finite": true,
+      "layer2_scorer_finite": true
+    },
+    "alpha_before": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "beta_before": [
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "alpha_after": [
+      -0.0009999923640862107,
+      0.0009995689615607262,
+      0.0009999846806749701,
+      -0.0009999864269047976
+    ],
+    "beta_after": [
+      -0.0009999718749895692,
+      -0.0009998916648328304,
+      0.0009999611647799611,
+      -0.000999952550046146
+    ],
+    "alpha_updated": true,
+    "beta_updated": true,
+    "trace": [
+      {
+        "layer": 0,
+        "qkv_projection_seconds": 0.00017677247524261475,
+        "selection_seconds": 0.0006174445152282715,
+        "attention_seconds": 0.0002467473968863487,
+        "scatter_output_projection_seconds": 0.00014532823115587234,
+        "selected_tokens_per_head_including_cls": 33,
+        "selected_patches_per_head": 32,
+        "scores_shape": [
+          1,
+          4,
+          128
+        ],
+        "history_consumed": false
+      },
+      {
+        "layer": 1,
+        "qkv_projection_seconds": 0.00020498409867286682,
+        "selection_seconds": 0.0013787448406219482,
+        "attention_seconds": 0.00034124869853258133,
+        "scatter_output_projection_seconds": 0.0002008974552154541,
+        "selected_tokens_per_head_including_cls": 33,
+        "selected_patches_per_head": 32,
+        "scores_shape": [
+          1,
+          4,
+          128
+        ],
+        "history_consumed": true
+      }
+    ],
+    "layer_selection_jaccard": [
+      [
+        0.23076923191547394,
+        0.16363635659217834,
+        0.2800000011920929,
+        0.2549019753932953
+      ]
+    ],
+    "layer2_new_patch_count": [
+      [
+        20,
+        23,
+        18,
+        19
+      ]
+    ],
+    "v0": {
+      "parameter_count": 26818,
+      "forward_seconds": 0.014308878220617771,
+      "logits": [
+        [
+          -0.5170813798904419,
+          -0.2971104383468628
+        ]
+      ],
+      "trace": [
+        {
+          "layer": 0,
+          "qkv_projection_seconds": 0.0004495503380894661,
+          "selection_seconds": 0.0014908472076058388,
+          "attention_seconds": 0.0004751207306981087,
+          "scatter_output_projection_seconds": 0.00022778194397687912,
+          "selected_tokens_per_head_including_cls": 33,
+          "selected_patches_per_head": 32,
+          "scores_shape": null,
+          "history_consumed": false
+        },
+        {
+          "layer": 1,
+          "qkv_projection_seconds": 0.00014696456491947174,
+          "selection_seconds": 0.00039487145841121674,
+          "attention_seconds": 0.00028315652161836624,
+          "scatter_output_projection_seconds": 0.00012689083814620972,
+          "selected_tokens_per_head_including_cls": 33,
+          "selected_patches_per_head": 32,
+          "scores_shape": null,
+          "history_consumed": false
+        }
+      ]
+    },
+    "v2_parameter_count": 26826,
+    "input_dim": 32,
+    "patch_count": 128
+  },
+  "real_nsclc": {
+    "status": "skipped",
+    "reason": "feature_root_missing:/data2/lyt/WSI-MIL-ReSA-MIL-v2-history/data/external/uni2h_features"
+  },
+  "formal_training": "not_run",
+  "test_split_read": false,
+  "bcnb_downloaded": false
+}

@@ -1,0 +1,29 @@
+experiment:
+  name: resa_v2_history_smoke
+  architecture: resa_v2
+  base_commit: babaaf77c9d90af5096e66039d3129eeff1b2f11
+  branch: research/resa-v2-history-development
+  worktree: /data2/lyt/WSI-MIL-ReSA-MIL-v2-history
+model:
+  input_dim: 1536
+  hidden_dim: 256
+  heads: 8
+  layers: 2
+  budget: 0.25
+  selection_temperature: 1.0
+history:
+  score_normalization: per_wsi_per_head
+  alpha_init: 0.0
+  beta_init: 0.0
+  candidate_policy: all_patches_remain_eligible
+data:
+  manifest: reports/revisitable_sparse_attention/tcga_nsclc_patient_manifest.csv
+  feature_root: data/external/uni2h_features
+  feature_dim: 1536
+  train_wsi: 1
+  validation_wsi: 1
+  test_read: false
+  max_patches: 512
+runtime:
+  device: cpu
+  optimizer_steps: 1
