@@ -125,9 +125,9 @@ def _run_synthetic(device: torch.device, patches: int) -> dict[str, Any]:
     return result
 
 
-def _run_real(project_root: Path, device: torch.device, max_patches: int) -> dict[str, Any]:
+def _run_real(project_root: Path, feature_root: Path, device: torch.device, max_patches: int) -> dict[str, Any]:
     manifest = project_root / "reports/revisitable_sparse_attention/tcga_nsclc_patient_manifest.csv"
-    data_root = project_root / "data/external/uni2h_features"
+    data_root = feature_root
     if not manifest.is_file():
         return {"status": "skipped", "reason": f"manifest_missing:{manifest}"}
     if not data_root.is_dir():
@@ -144,12 +144,27 @@ def _run_real(project_root: Path, device: torch.device, max_patches: int) -> dic
         model = ReSAMilV2().to(device)
         model.train()
         optimizer = torch.optim.AdamW(model.parameters(), lr=1e-4)
+        before_alpha = model.blocks[1].attn.alpha.detach().cpu().clone()
+        before_beta = model.blocks[1].attn.beta.detach().cpu().clone()
         started = time.perf_counter()
         logits, traces = model(train_features.unsqueeze(0).to(device), return_trace=True)
         loss = torch.nn.functional.cross_entropy(logits, train_item["label"].reshape(-1).to(device))
         loss.backward()
+        gradients_finite = all(parameter.grad is None or bool(torch.isfinite(parameter.grad).all()) for parameter in model.parameters())
+        alpha_gradient = model.blocks[1].attn.alpha.grad.detach().cpu().tolist()
+        beta_gradient = model.blocks[1].attn.beta.grad.detach().cpu().tolist()
         optimizer.step()
+        alpha_after = model.blocks[1].attn.alpha.detach().cpu().clone()
+        beta_after = model.blocks[1].attn.beta.detach().cpu().clone()
         elapsed = time.perf_counter() - started
+        checkpoint_path = project_root / "reports/revisitable_sparse_attention/v2_smoke_test/real_smoke_checkpoint.pt"
+        torch.save({"model": model.state_dict(), "config": model.parameter_config()}, checkpoint_path)
+        restored = ReSAMilV2().to(device).eval()
+        checkpoint = torch.load(checkpoint_path, map_location=device, weights_only=False)
+        restored.load_state_dict(checkpoint["model"], strict=True)
+        restored_output = restored(train_features.unsqueeze(0).to(device))
+        checkpoint_output_match = bool(torch.allclose(model.eval()(train_features.unsqueeze(0).to(device)), restored_output, atol=1e-7, rtol=1e-6))
+        checkpoint_path.unlink(missing_ok=True)
         model.eval()
         with torch.no_grad():
             val_logits, val_traces = model(val_features.unsqueeze(0).to(device), return_trace=True)
@@ -162,6 +177,17 @@ def _run_real(project_root: Path, device: torch.device, max_patches: int) -> dic
             "test_read": False,
             "loss": float(loss.detach().cpu()),
             "forward_backward_optimizer_step_seconds": elapsed,
+            "gradients_finite": gradients_finite,
+            "alpha_gradient": alpha_gradient,
+            "beta_gradient": beta_gradient,
+            "alpha_before": before_alpha.tolist(),
+            "beta_before": before_beta.tolist(),
+            "alpha_after": alpha_after.tolist(),
+            "beta_after": beta_after.tolist(),
+            "alpha_updated": not torch.equal(before_alpha, alpha_after),
+            "beta_updated": not torch.equal(before_beta, beta_after),
+            "checkpoint_strict_reload": True,
+            "checkpoint_output_match": checkpoint_output_match,
             "train_trace": _trace_rows(traces),
             "validation_trace": _trace_rows(val_traces),
         }
@@ -174,6 +200,7 @@ def main() -> None:
     parser.add_argument("--project-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--device", default="cpu")
+    parser.add_argument("--feature-root", type=Path, default=Path("/data2/lyt/WSI-MIL-ReSA-MIL/data/external/uni2h_features"))
     parser.add_argument("--max-patches", type=int, default=512)
     parser.add_argument("--synthetic-patches", type=int, default=128)
     args = parser.parse_args()
@@ -182,12 +209,13 @@ def main() -> None:
         torch.cuda.empty_cache()
         torch.cuda.reset_peak_memory_stats(device)
     synthetic = _run_synthetic(device, min(args.synthetic_patches, args.max_patches))
-    real = _run_real(args.project_root, device, args.max_patches)
+    real = _run_real(args.project_root, args.feature_root, device, args.max_patches)
     payload = {
         "status": "ok" if synthetic.get("status") == "ok" else "error",
         "device": str(device),
         "seed": 20261207,
         "max_patches": args.max_patches,
+        "feature_root": str(args.feature_root),
         "synthetic": synthetic,
         "real_nsclc": real,
         "formal_training": "not_run",

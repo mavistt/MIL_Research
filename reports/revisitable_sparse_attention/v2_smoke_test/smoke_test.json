@@ -3,6 +3,7 @@
   "device": "cpu",
   "seed": 20261207,
   "max_patches": 512,
+  "feature_root": "/data2/lyt/WSI-MIL-ReSA-MIL/data/external/uni2h_features",
   "synthetic": {
     "status": "ok",
     "logits": [
@@ -12,9 +13,9 @@
       ]
     ],
     "loss": 0.5891979336738586,
-    "forward_seconds": 0.005892626009881496,
-    "forward_backward_seconds": 0.1678190054371953,
-    "backward_seconds": 0.1619263794273138,
+    "forward_seconds": 0.004963783547282219,
+    "forward_backward_seconds": 0.16141980048269033,
+    "backward_seconds": 0.15645601693540812,
     "peak_gpu_memory_bytes": null,
     "gradients_finite": true,
     "gradient_audit": {
@@ -62,10 +63,10 @@
     "trace": [
       {
         "layer": 0,
-        "qkv_projection_seconds": 0.00017677247524261475,
-        "selection_seconds": 0.0006174445152282715,
-        "attention_seconds": 0.0002467473968863487,
-        "scatter_output_projection_seconds": 0.00014532823115587234,
+        "qkv_projection_seconds": 0.00016826391220092773,
+        "selection_seconds": 0.0004891222342848778,
+        "attention_seconds": 0.00021541491150856018,
+        "scatter_output_projection_seconds": 0.00012454763054847717,
         "selected_tokens_per_head_including_cls": 33,
         "selected_patches_per_head": 32,
         "scores_shape": [
@@ -77,10 +78,10 @@
       },
       {
         "layer": 1,
-        "qkv_projection_seconds": 0.00020498409867286682,
-        "selection_seconds": 0.0013787448406219482,
-        "attention_seconds": 0.00034124869853258133,
-        "scatter_output_projection_seconds": 0.0002008974552154541,
+        "qkv_projection_seconds": 0.00016041845083236694,
+        "selection_seconds": 0.0010661482810974121,
+        "attention_seconds": 0.00027654413133859634,
+        "scatter_output_projection_seconds": 0.00015226192772388458,
         "selected_tokens_per_head_including_cls": 33,
         "selected_patches_per_head": 32,
         "scores_shape": [
@@ -109,7 +110,7 @@
     ],
     "v0": {
       "parameter_count": 26818,
-      "forward_seconds": 0.014308878220617771,
+      "forward_seconds": 0.011398404836654663,
       "logits": [
         [
           -0.5170813798904419,
@@ -119,10 +120,10 @@
       "trace": [
         {
           "layer": 0,
-          "qkv_projection_seconds": 0.0004495503380894661,
-          "selection_seconds": 0.0014908472076058388,
-          "attention_seconds": 0.0004751207306981087,
-          "scatter_output_projection_seconds": 0.00022778194397687912,
+          "qkv_projection_seconds": 0.00034320075064897537,
+          "selection_seconds": 0.0011799633502960205,
+          "attention_seconds": 0.00042104627937078476,
+          "scatter_output_projection_seconds": 0.00017597805708646774,
           "selected_tokens_per_head_including_cls": 33,
           "selected_patches_per_head": 32,
           "scores_shape": null,
@@ -130,10 +131,10 @@
         },
         {
           "layer": 1,
-          "qkv_projection_seconds": 0.00014696456491947174,
-          "selection_seconds": 0.00039487145841121674,
-          "attention_seconds": 0.00028315652161836624,
-          "scatter_output_projection_seconds": 0.00012689083814620972,
+          "qkv_projection_seconds": 0.0001372862607240677,
+          "selection_seconds": 0.000323660671710968,
+          "attention_seconds": 0.000287703238427639,
+          "scatter_output_projection_seconds": 9.316112846136093e-05,
           "selected_tokens_per_head_including_cls": 33,
           "selected_patches_per_head": 32,
           "scores_shape": null,
@@ -146,8 +147,143 @@
     "patch_count": 128
   },
   "real_nsclc": {
-    "status": "skipped",
-    "reason": "feature_root_missing:/data2/lyt/WSI-MIL-ReSA-MIL-v2-history/data/external/uni2h_features"
+    "status": "ok",
+    "train_wsi": "TCGA-05-4244-01Z-00-DX1.d4ff32cd-38cf-40ea-8213-45c2b100ac01",
+    "validation_wsi": "TCGA-05-4390-01Z-00-DX1.858E64DF-DD3E-4F43-B7C1-CE35B33F1C90",
+    "train_patch_count_used": 512,
+    "validation_patch_count_used": 199,
+    "test_read": false,
+    "loss": 0.48158204555511475,
+    "forward_backward_optimizer_step_seconds": 0.05403793044388294,
+    "gradients_finite": true,
+    "alpha_gradient": [
+      6.925945490365848e-05,
+      1.2472492926463019e-05,
+      4.6599379857070744e-05,
+      -0.00014367919357027858,
+      9.588161447027232e-06,
+      -4.5415425120154396e-05,
+      -5.680701360688545e-05,
+      8.90316950972192e-05
+    ],
+    "beta_gradient": [
+      2.2575986804440618e-05,
+      -5.837814569531474e-06,
+      -3.8575362850679085e-06,
+      -7.251519127748907e-05,
+      9.52235404838575e-06,
+      -2.36654668697156e-05,
+      -5.047898230259307e-05,
+      4.5718705223407596e-05
+    ],
+    "alpha_before": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "beta_before": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "alpha_after": [
+      -9.998556924983859e-05,
+      -9.991988190449774e-05,
+      -9.997854067478329e-05,
+      9.999304165830836e-05,
+      -9.989580576075241e-05,
+      9.9977980426047e-05,
+      9.998238965636119e-05,
+      -9.998877794714645e-05
+    ],
+    "beta_after": [
+      -9.99557159957476e-05,
+      9.982899064198136e-05,
+      9.974144631996751e-05,
+      9.998620953410864e-05,
+      -9.989510726882145e-05,
+      9.995776053983718e-05,
+      9.998019231716171e-05,
+      -9.99781332211569e-05
+    ],
+    "alpha_updated": true,
+    "beta_updated": true,
+    "checkpoint_strict_reload": true,
+    "checkpoint_output_match": true,
+    "train_trace": [
+      {
+        "layer": 0,
+        "qkv_projection_seconds": 0.0010557426139712334,
+        "selection_seconds": 0.0008954191580414772,
+        "attention_seconds": 0.0008080694824457169,
+        "scatter_output_projection_seconds": 0.0019357986748218536,
+        "selected_tokens_per_head_including_cls": 129,
+        "selected_patches_per_head": 128,
+        "scores_shape": [
+          1,
+          8,
+          512
+        ],
+        "history_consumed": false
+      },
+      {
+        "layer": 1,
+        "qkv_projection_seconds": 0.0009701019152998924,
+        "selection_seconds": 0.0012951530516147614,
+        "attention_seconds": 0.000738668255507946,
+        "scatter_output_projection_seconds": 0.0005341134965419769,
+        "selected_tokens_per_head_including_cls": 129,
+        "selected_patches_per_head": 128,
+        "scores_shape": [
+          1,
+          8,
+          512
+        ],
+        "history_consumed": true
+      }
+    ],
+    "validation_trace": [
+      {
+        "layer": 0,
+        "qkv_projection_seconds": 0.0007109073922038078,
+        "selection_seconds": 0.0005526253953576088,
+        "attention_seconds": 0.0002636946737766266,
+        "scatter_output_projection_seconds": 0.0008927593007683754,
+        "selected_tokens_per_head_including_cls": 51,
+        "selected_patches_per_head": 50,
+        "scores_shape": [
+          1,
+          8,
+          199
+        ],
+        "history_consumed": false
+      },
+      {
+        "layer": 1,
+        "qkv_projection_seconds": 0.00031397491693496704,
+        "selection_seconds": 0.0008597373962402344,
+        "attention_seconds": 0.00025242753326892853,
+        "scatter_output_projection_seconds": 0.0002976851537823677,
+        "selected_tokens_per_head_including_cls": 51,
+        "selected_patches_per_head": 50,
+        "scores_shape": [
+          1,
+          8,
+          199
+        ],
+        "history_consumed": true
+      }
+    ]
   },
   "formal_training": "not_run",
   "test_split_read": false,

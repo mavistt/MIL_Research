@@ -1,0 +1,39 @@
+experiment:
+  name: resa_v2_history_full_nsclc
+  architecture: resa_v2
+  branch: research/resa-v2-history-development
+  base_commit: c1c59ca98a1e5c0c5ecae31ceb97f047b07ce0c8
+data:
+  task: NSCLC
+  manifest: reports/revisitable_sparse_attention/tcga_nsclc_patient_manifest.csv
+  feature_root: /data2/lyt/WSI-MIL-ReSA-MIL/data/external/uni2h_features
+  input_dim: 1536
+  test_hdf5_access: forbidden
+model:
+  name: resa_v2_explicit_cross_layer_selection_history
+  input_dim: 1536
+  n_classes: 2
+  hidden_dim: 256
+  heads: 8
+  layers: 2
+  mlp_ratio: 4.0
+  dropout: 0.0
+  budget: 0.25
+  selection_temperature: 1.0
+  alpha_init: 0.0
+  beta_init: 0.0
+training:
+  epochs: 30
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  optimizer: adam
+  batch_size: 1
+  num_workers: 0
+  early_stopping: true
+  early_stopping_patience: 8
+  device: auto
+  seeds: [0, 1, 2]
+  formal_run_requires_max_bag_gate: true
+output:
+  root: outputs/revisitable_sparse_attention/nsclc_v2_formal
+  report_root: reports/revisitable_sparse_attention/v2_formal_training

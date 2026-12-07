@@ -18,7 +18,7 @@ history:
   candidate_policy: all_patches_remain_eligible
 data:
   manifest: reports/revisitable_sparse_attention/tcga_nsclc_patient_manifest.csv
-  feature_root: data/external/uni2h_features
+  feature_root: /data2/lyt/WSI-MIL-ReSA-MIL/data/external/uni2h_features
   feature_dim: 1536
   train_wsi: 1
   validation_wsi: 1
