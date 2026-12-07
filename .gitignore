@@ -22,3 +22,11 @@ logs/
 *.part
 *.log
 
+data/bcnb_her2_conch_v1/loc_path_data/
+data/bcnb_her2_conch_v1/labels_source/
+data/bcnb_her2_conch_v1/splits_source/
+outputs/bcnb_her2_conch_v1/
+logs/bcnb_her2/
+*.pt
+*.pth
+*.ckpt

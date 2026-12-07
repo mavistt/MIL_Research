@@ -1,0 +1,5 @@
+status: deferred_not_run
+dataset: BCNB-HER2
+feature_extractor: CONCH v1
+model: ReSA v1
+reason: user_requested_wait_until_v0_and_baselines_are_complete

@@ -1,0 +1,19 @@
+{
+  "csv_files": 1058,
+  "expected_csv_files": 1058,
+  "total_patches": 170268,
+  "min_patch_count": 16,
+  "max_patch_count": 5176,
+  "mean_patch_count": 160.93383742911152,
+  "feature_dims": {
+    "512": 1058
+  },
+  "nonfinite_rows": 0,
+  "duplicate_patch_names": 0,
+  "unparseable_patch_coordinates": 0,
+  "sha256_mismatches": 0,
+  "errors": [],
+  "error_count": 0,
+  "elapsed_seconds": 57.40250921994448,
+  "test_features_read": false
+}

@@ -1,0 +1,23 @@
+{
+  "dataset": "BCNB-HER2",
+  "label_source": "/data2/lyt/WSI-MIL-ReSA-MIL-bcnb-her2-conch-v1/data/bcnb_her2_conch_v1/labels_source/official/preprocessed-type-0.xlsx",
+  "label_source_sha256": "31f3f9c2ce078104c4e92c7fe5e494b2c9acbdab0f61905874e972b9b34229d6",
+  "official_split_sources": {
+    "train": "/data2/lyt/WSI-MIL-ReSA-MIL-bcnb-her2-conch-v1/data/bcnb_her2_conch_v1/splits_source/official/train-type-0.json",
+    "val": "/data2/lyt/WSI-MIL-ReSA-MIL-bcnb-her2-conch-v1/data/bcnb_her2_conch_v1/splits_source/official/val-type-0.json",
+    "test": "/data2/lyt/WSI-MIL-ReSA-MIL-bcnb-her2-conch-v1/data/bcnb_her2_conch_v1/splits_source/official/test-type-0.json"
+  },
+  "official_split_counts": {
+    "train": 630,
+    "val": 210,
+    "test": 218
+  },
+  "total_patients": 1058,
+  "label_counts": {
+    "HER2_negative": 781,
+    "HER2_positive": 277
+  },
+  "feature_manifest_sha256": "7d7b38ea26b2e58283a03f4f4a9af5efe8a45e83673953bedfc58048b1b2b96e",
+  "test_labels_used_for_training": false,
+  "notes": "Official JSON labels were not used; only their WSI split membership was used. HER2 labels come from is_her2_negative in the official clinical table."
+}

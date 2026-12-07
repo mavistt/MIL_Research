@@ -1,0 +1,20 @@
+dataset: BCNB-HER2
+task: HER2_binary
+feature_source: WinstonHu/LoC-Path-Data
+feature_extractor: CONCH v1
+feature_root: data/bcnb_her2_conch_v1/loc_path_data
+feature_glob: features/conch_v1/bcnb_csv/*.csv
+manifest: reports/datasets/bcnb_her2/bcnb_her2_conch_v1_manifest.csv
+input_dim: 512
+hidden_dim: 256
+n_classes: 2
+label_source: data/bcnb_her2_conch_v1/labels_source/official/preprocessed-type-0.xlsx
+split_source: data/bcnb_her2_conch_v1/splits_source/official/{train,val,test}-type-0.json
+split_policy: official WSI-level membership from BALNMP type-0 JSON; labels independently read from official clinical table
+label_mapping:
+  0: HER2_negative
+  1: HER2_positive
+test_policy: test labels/features are not loaded by training or validation scripts
+
+# The source package and CONCH terms are recorded in DATA_TERMS.md. The
+# original source data/features are ignored and are not committed.

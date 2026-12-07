@@ -1,0 +1,24 @@
+data:
+  task: HER2_binary
+  manifest: reports/datasets/bcnb_her2/bcnb_her2_conch_v1_manifest.csv
+  data_root: data/bcnb_her2_conch_v1/loc_path_data
+model:
+  name: resa_v0
+  input_dim: 512
+  n_classes: 2
+  hidden_dim: 256
+  heads: 8
+  layers: 2
+  mlp_ratio: 4.0
+  dropout: 0.0
+  budget: 0.25
+  selection_temperature: 1.0
+training:
+  epochs: 30
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  early_stopping: true
+  early_stopping_patience: 8
+  device: auto
+protocol_inherited_from: configs/experiments/revisitable_sparse_attention/rcc_resa.yaml
+

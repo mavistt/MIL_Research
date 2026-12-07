@@ -1,0 +1,23 @@
+{
+  "device": "cuda:0",
+  "slide_id": "BCNB-729",
+  "patch_count": 5176,
+  "models": {
+    "resa_v0": {
+      "loss": 1.0319775342941284,
+      "finite_gradient": true,
+      "optimizer_step": true
+    },
+    "abmil": {
+      "loss": 0.911801815032959,
+      "finite_gradient": true,
+      "optimizer_step": true
+    },
+    "clam_sb": {
+      "loss": 0.7521182894706726,
+      "finite_gradient": true,
+      "optimizer_step": true
+    }
+  },
+  "peak_gpu_memory_mb": 253.58
+}
