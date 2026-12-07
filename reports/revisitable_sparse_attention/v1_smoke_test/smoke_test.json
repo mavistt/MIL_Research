@@ -1,0 +1,187 @@
+{
+  "mode": "real_nsclc",
+  "manifest": "/data2/lyt/WSI-MIL-ReSA-MIL/v1-smoke-validation/reports/revisitable_sparse_attention/tcga_nsclc_patient_manifest.csv",
+  "data_root": "/data2/lyt/WSI-MIL-ReSA-MIL/v1-smoke-validation/../data/external/uni2h_features",
+  "train_manifest_records": 734,
+  "val_manifest_records": 207,
+  "train": {
+    "slide_id": "TCGA-05-4244-01Z-00-DX1.d4ff32cd-38cf-40ea-8213-45c2b100ac01",
+    "patient_id": "TCGA-05-4244",
+    "label": 0,
+    "patches_used": 512,
+    "feature_dim": 1536,
+    "coords_shape": [
+      1,
+      512,
+      2
+    ],
+    "logits": [
+      2.3758270740509033,
+      -3.3368992805480957
+    ],
+    "loss_before_step": 0.443621963262558,
+    "selector_gradients": {
+      "blocks.0.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_is_finite": true,
+        "grad_norm": 3.191678842995316e-05,
+        "grad_nonzero": true
+      },
+      "blocks.0.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_is_finite": true,
+        "grad_norm": 0.00010399490565760061,
+        "grad_nonzero": true
+      },
+      "blocks.0.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_is_finite": true,
+        "grad_norm": 0.00011891153553733602,
+        "grad_nonzero": true
+      },
+      "blocks.1.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_is_finite": true,
+        "grad_norm": 4.3312247726134956e-05,
+        "grad_nonzero": true
+      },
+      "blocks.1.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_is_finite": true,
+        "grad_norm": 0.00011697998706949875,
+        "grad_nonzero": true
+      },
+      "blocks.1.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_is_finite": true,
+        "grad_norm": 0.00012871068611275405,
+        "grad_nonzero": true
+      }
+    },
+    "selector_parameter_change_norms": {
+      "blocks.0.attn.interaction_scale": 0.0002668288070708513,
+      "blocks.0.attn.patch_interaction.weight": 0.0043206289410591125,
+      "blocks.0.attn.global_interaction.weight": 0.004154347348958254,
+      "blocks.1.attn.interaction_scale": 0.0002806888078339398,
+      "blocks.1.attn.patch_interaction.weight": 0.004313292447477579,
+      "blocks.1.attn.global_interaction.weight": 0.004367938730865717
+    },
+    "selector_parameters_changed": true,
+    "layer_contract": [
+      {
+        "indices_shape": [
+          1,
+          8,
+          129
+        ],
+        "selected_per_head_including_cls": 129,
+        "cls_always_index_zero": true,
+        "indices_in_range": true
+      },
+      {
+        "indices_shape": [
+          1,
+          8,
+          129
+        ],
+        "selected_per_head_including_cls": 129,
+        "cls_always_index_zero": true,
+        "indices_in_range": true
+      }
+    ],
+    "elapsed_seconds": 0.23356074187904596
+  },
+  "val": {
+    "slide_id": "TCGA-05-4390-01Z-00-DX1.858E64DF-DD3E-4F43-B7C1-CE35B33F1C90",
+    "patient_id": "TCGA-05-4390",
+    "label": 0,
+    "patches_used": 199,
+    "feature_dim": 1536,
+    "coords_shape": [
+      1,
+      199,
+      2
+    ],
+    "logits": [
+      -0.30478745698928833,
+      -0.33694878220558167
+    ],
+    "loss_before_step": 0.6771958470344543,
+    "selector_gradients": {
+      "blocks.0.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_is_finite": true,
+        "grad_norm": 0.000190512539120391,
+        "grad_nonzero": true
+      },
+      "blocks.0.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_is_finite": true,
+        "grad_norm": 0.0006654616445302963,
+        "grad_nonzero": true
+      },
+      "blocks.0.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_is_finite": true,
+        "grad_norm": 0.001183423213660717,
+        "grad_nonzero": true
+      },
+      "blocks.1.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_is_finite": true,
+        "grad_norm": 0.00015015425742603838,
+        "grad_nonzero": true
+      },
+      "blocks.1.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_is_finite": true,
+        "grad_norm": 0.0004243796574883163,
+        "grad_nonzero": true
+      },
+      "blocks.1.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_is_finite": true,
+        "grad_norm": 0.0004179874376859516,
+        "grad_nonzero": true
+      }
+    },
+    "selector_parameter_change_norms": {
+      "blocks.0.attn.interaction_scale": 0.0,
+      "blocks.0.attn.patch_interaction.weight": 0.0,
+      "blocks.0.attn.global_interaction.weight": 0.0,
+      "blocks.1.attn.interaction_scale": 0.0,
+      "blocks.1.attn.patch_interaction.weight": 0.0,
+      "blocks.1.attn.global_interaction.weight": 0.0
+    },
+    "selector_parameters_changed": false,
+    "layer_contract": [
+      {
+        "indices_shape": [
+          1,
+          8,
+          51
+        ],
+        "selected_per_head_including_cls": 51,
+        "cls_always_index_zero": true,
+        "indices_in_range": true
+      },
+      {
+        "indices_shape": [
+          1,
+          8,
+          51
+        ],
+        "selected_per_head_including_cls": 51,
+        "cls_always_index_zero": true,
+        "indices_in_range": true
+      }
+    ],
+    "elapsed_seconds": 0.034056936390697956
+  },
+  "checkpoint": {
+    "strict_load": true,
+    "max_logit_error": 0.0,
+    "logits_match": true
+  },
+  "test_hdf5_access": "forbidden_and_not_performed"
+}

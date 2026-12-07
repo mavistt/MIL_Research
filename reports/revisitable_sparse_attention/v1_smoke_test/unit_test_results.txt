@@ -1,0 +1,16 @@
+ReSA v1 Smoke Validation Unit Test Results
+Date: 2026-12-07
+Branch: research/resa-v1-smoke-validation
+Commit before this validation: dd36576d4b9734da27ba58a2b5d2d77d099afca7
+
+Syntax check:
+PASS
+Command: /data2/lyt/WSI-MIL-ReSA-MIL/.venv/bin/python -m py_compile scripts/revisitable_sparse_attention/v1/smoke_test.py tests/revisitable_sparse_attention/v1/test_global_conditioned.py
+
+Regression and V1 tests:
+PASS — 51 passed in 12.26s
+Command: /data2/lyt/WSI-MIL-ReSA-MIL/.venv/bin/python -m pytest -q tests/revisitable_sparse_attention
+
+Coverage includes the historical V0 tests, V1 gamma-zero equivalence,
+Patch–CLS Top-K change, independent Head selection, scorer gradients and
+updates, Attention Contract, and strict checkpoint round-trip.
