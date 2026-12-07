@@ -1,7 +1,7 @@
 data:
   task: NSCLC
   manifest: reports/revisitable_sparse_attention/tcga_nsclc_patient_manifest.csv
-  data_root: data/external/uni2h_features
+  data_root: ../data/external/uni2h_features
 model:
   name: resa_v01_global_conditioned
   input_dim: 1536
