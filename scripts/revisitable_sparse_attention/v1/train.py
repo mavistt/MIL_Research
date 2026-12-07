@@ -193,6 +193,7 @@ def main() -> None:
     output.mkdir(parents=True, exist_ok=True)
     if any(output.iterdir()) and args.resume is None:
         raise FileExistsError(f"Refusing to overwrite non-empty output: {output}")
+    (output / "config_snapshot.yaml").write_text(config_path.read_text(encoding="utf-8"), encoding="utf-8")
 
     _seed(args.seed)
     device = _device(str(cfg["training"].get("device", "auto")))
