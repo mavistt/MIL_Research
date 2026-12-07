@@ -1,0 +1,34 @@
+{
+  "n": 207,
+  "n_classes": 2,
+  "auroc_macro_ovr": 0.9861111111111112,
+  "auprc_macro_ovr": 0.9865890439807772,
+  "auprc_positive_class_ap": 0.9852158709907377,
+  "accuracy": 0.9420289855072463,
+  "balanced_accuracy": 0.941722972972973,
+  "macro_f1": 0.941722972972973,
+  "per_class": {
+    "0": {
+      "precision": 0.9459459459459459,
+      "recall": 0.9459459459459459,
+      "f1": 0.9459459459459459,
+      "support": 111
+    },
+    "1": {
+      "precision": 0.9375,
+      "recall": 0.9375,
+      "f1": 0.9375,
+      "support": 96
+    }
+  },
+  "confusion_matrix": [
+    [
+      105,
+      6
+    ],
+    [
+      6,
+      90
+    ]
+  ]
+}
