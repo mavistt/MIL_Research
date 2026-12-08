@@ -1,0 +1,35 @@
+{
+  "slide_id": "TCGA-J2-8192-01Z-00-DX1.A784F381-7906-480F-99A1-0B88005953A0",
+  "patches": 47520,
+  "logits_shape": [
+    1,
+    2
+  ],
+  "loss": 0.5233144164085388,
+  "all_finite": true,
+  "selector_gradient_norms": {
+    "blocks.0.attn.interaction_scale": 3.8674889424328285e-07,
+    "blocks.0.attn.scorer.weight": 5.962441355222836e-05,
+    "blocks.0.attn.patch_interaction.weight": 1.346618091702112e-06,
+    "blocks.0.attn.global_interaction.weight": 3.428717263886938e-06,
+    "blocks.1.attn.interaction_scale": 6.346762120301719e-07,
+    "blocks.1.attn.scorer.weight": 3.323609780636616e-05,
+    "blocks.1.attn.patch_interaction.weight": 2.0610677893273532e-06,
+    "blocks.1.attn.global_interaction.weight": 1.1238488468734431e-06
+  },
+  "selector_parameter_change_norms": {
+    "blocks.0.attn.interaction_scale": 0.00028008976369164884,
+    "blocks.0.attn.scorer.weight": 0.004374770447611809,
+    "blocks.0.attn.patch_interaction.weight": 0.004243773408234119,
+    "blocks.0.attn.global_interaction.weight": 0.004251623526215553,
+    "blocks.1.attn.interaction_scale": 0.00028020047466270626,
+    "blocks.1.attn.scorer.weight": 0.00434673810377717,
+    "blocks.1.attn.patch_interaction.weight": 0.004249796271324158,
+    "blocks.1.attn.global_interaction.weight": 0.004245501942932606
+  },
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "peak_gpu_memory_mb": 2267.59,
+  "split": "train",
+  "test_hdf5_access": "forbidden_and_not_performed"
+}

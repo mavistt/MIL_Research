@@ -1,0 +1,1332 @@
+[
+  {
+    "epoch": 1,
+    "train_loss": 0.31187047608781904,
+    "val_loss": 0.25256992767762915,
+    "val_metrics": {
+      "n": 207,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.981325075075075,
+      "auprc_macro_ovr": 0.9814911678955716,
+      "auprc_positive_class_ap": 0.9785306466788061,
+      "accuracy": 0.9082125603864735,
+      "balanced_accuracy": 0.9024493243243243,
+      "macro_f1": 0.9062432954301651,
+      "per_class": {
+        "0": {
+          "precision": 0.8650793650793651,
+          "recall": 0.9819819819819819,
+          "f1": 0.919831223628692,
+          "support": 111
+        },
+        "1": {
+          "precision": 0.9753086419753086,
+          "recall": 0.8229166666666666,
+          "f1": 0.8926553672316384,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          109,
+          2
+        ],
+        [
+          17,
+          79
+        ]
+      ]
+    },
+    "val_patient_metrics": {
+      "n": 192,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9791666666666666,
+      "auprc_macro_ovr": 0.979546063735874,
+      "auprc_positive_class_ap": 0.9791221835946393,
+      "accuracy": 0.9010416666666666,
+      "balanced_accuracy": 0.9010416666666666,
+      "macro_f1": 0.9004339638090559,
+      "per_class": {
+        "0": {
+          "precision": 0.8468468468468469,
+          "recall": 0.9791666666666666,
+          "f1": 0.9082125603864735,
+          "support": 96
+        },
+        "1": {
+          "precision": 0.9753086419753086,
+          "recall": 0.8229166666666666,
+          "f1": 0.8926553672316384,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          94,
+          2
+        ],
+        [
+          17,
+          79
+        ]
+      ]
+    },
+    "train_seconds": 1230.780478188768,
+    "selector_diagnostics_last_batch": {
+      "blocks.0.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 2.0721805071843846e-07,
+        "grad_abs_sum": 3.8505496036123077e-07,
+        "parameter_change_norm": 0.00010946019028779119,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 0.0002373870520386845,
+        "grad_abs_sum": 0.0069127315655350685,
+        "parameter_change_norm": 0.0004619352985173464,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 2.804439191095298e-06,
+        "grad_abs_sum": 7.185667345765978e-05,
+        "parameter_change_norm": 0.0009407472098246217,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 1.4551779941029963e-06,
+        "grad_abs_sum": 4.0362312574870884e-05,
+        "parameter_change_norm": 0.0008807822014205158,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 2.9120153044459585e-07,
+        "grad_abs_sum": 5.023392759540002e-07,
+        "parameter_change_norm": 0.00014012245810590684,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 0.0002182759635616094,
+        "grad_abs_sum": 0.006874951533973217,
+        "parameter_change_norm": 0.00045088818296790123,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 2.6906443508778466e-06,
+        "grad_abs_sum": 7.457043102476746e-05,
+        "parameter_change_norm": 0.0009170691482722759,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 2.0611093987099594e-06,
+        "grad_abs_sum": 4.765339326695539e-05,
+        "parameter_change_norm": 0.0008756552706472576,
+        "parameter_changed": true
+      }
+    },
+    "selector_diagnostics_batches": 734
+  },
+  {
+    "epoch": 2,
+    "train_loss": 0.15910541956304708,
+    "val_loss": 0.22464391269163198,
+    "val_metrics": {
+      "n": 207,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9828265765765767,
+      "auprc_macro_ovr": 0.9836182551738677,
+      "auprc_positive_class_ap": 0.9833259072049494,
+      "accuracy": 0.9178743961352657,
+      "balanced_accuracy": 0.912865990990991,
+      "macro_f1": 0.9163437537144895,
+      "per_class": {
+        "0": {
+          "precision": 0.8790322580645161,
+          "recall": 0.9819819819819819,
+          "f1": 0.9276595744680851,
+          "support": 111
+        },
+        "1": {
+          "precision": 0.9759036144578314,
+          "recall": 0.84375,
+          "f1": 0.9050279329608939,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          109,
+          2
+        ],
+        [
+          15,
+          81
+        ]
+      ]
+    },
+    "val_patient_metrics": {
+      "n": 192,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9823133680555556,
+      "auprc_macro_ovr": 0.982970170518625,
+      "auprc_positive_class_ap": 0.9845331983256989,
+      "accuracy": 0.9114583333333334,
+      "balanced_accuracy": 0.9114583333333333,
+      "macro_f1": 0.9110505518463006,
+      "per_class": {
+        "0": {
+          "precision": 0.8623853211009175,
+          "recall": 0.9791666666666666,
+          "f1": 0.9170731707317074,
+          "support": 96
+        },
+        "1": {
+          "precision": 0.9759036144578314,
+          "recall": 0.84375,
+          "f1": 0.9050279329608939,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          94,
+          2
+        ],
+        [
+          15,
+          81
+        ]
+      ]
+    },
+    "train_seconds": 1171.177814450115,
+    "selector_diagnostics_last_batch": {
+      "blocks.0.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 9.249748744721842e-10,
+        "grad_abs_sum": 1.3181177260790378e-09,
+        "parameter_change_norm": 8.202985918615013e-05,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 3.092834958806634e-06,
+        "grad_abs_sum": 8.915612124837935e-05,
+        "parameter_change_norm": 0.0005353919696062803,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 1.4918311919132066e-08,
+        "grad_abs_sum": 3.7407053810056823e-07,
+        "parameter_change_norm": 0.0003239513607695699,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 6.760864312838066e-09,
+        "grad_abs_sum": 1.5225995753098687e-07,
+        "parameter_change_norm": 0.0002493577776476741,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 1.1581307961250342e-11,
+        "grad_abs_sum": 2.2102118746314403e-11,
+        "parameter_change_norm": 9.82276105787605e-05,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 1.137691015173914e-06,
+        "grad_abs_sum": 3.498092701192945e-05,
+        "parameter_change_norm": 0.0003542690828908235,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 3.424474870339367e-10,
+        "grad_abs_sum": 1.0218172974418849e-08,
+        "parameter_change_norm": 0.00020066351862624288,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 1.0404481720627246e-09,
+        "grad_abs_sum": 2.126846254668635e-08,
+        "parameter_change_norm": 0.00012650786084122956,
+        "parameter_changed": true
+      }
+    },
+    "selector_diagnostics_batches": 734
+  },
+  {
+    "epoch": 3,
+    "train_loss": 0.11168519962234127,
+    "val_loss": 0.17829485921046342,
+    "val_metrics": {
+      "n": 207,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9823573573573574,
+      "auprc_macro_ovr": 0.9824365772085228,
+      "auprc_positive_class_ap": 0.9804206519665298,
+      "accuracy": 0.9468599033816425,
+      "balanced_accuracy": 0.9462274774774775,
+      "macro_f1": 0.9465405113516305,
+      "per_class": {
+        "0": {
+          "precision": 0.9464285714285714,
+          "recall": 0.954954954954955,
+          "f1": 0.9506726457399103,
+          "support": 111
+        },
+        "1": {
+          "precision": 0.9473684210526315,
+          "recall": 0.9375,
+          "f1": 0.9424083769633508,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          106,
+          5
+        ],
+        [
+          6,
+          90
+        ]
+      ]
+    },
+    "val_patient_metrics": {
+      "n": 192,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9809027777777778,
+      "auprc_macro_ovr": 0.9811406608536435,
+      "auprc_positive_class_ap": 0.9810562708534171,
+      "accuracy": 0.9427083333333334,
+      "balanced_accuracy": 0.9427083333333333,
+      "macro_f1": 0.9427067791552506,
+      "per_class": {
+        "0": {
+          "precision": 0.9381443298969072,
+          "recall": 0.9479166666666666,
+          "f1": 0.9430051813471503,
+          "support": 96
+        },
+        "1": {
+          "precision": 0.9473684210526315,
+          "recall": 0.9375,
+          "f1": 0.9424083769633508,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          91,
+          5
+        ],
+        [
+          6,
+          90
+        ]
+      ]
+    },
+    "train_seconds": 836.729679768905,
+    "selector_diagnostics_last_batch": {
+      "blocks.0.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 8.24617429895369e-10,
+        "grad_abs_sum": 9.711804693779413e-10,
+        "parameter_change_norm": 6.543739436892793e-05,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 3.431158620514907e-05,
+        "grad_abs_sum": 0.0008849345031194389,
+        "parameter_change_norm": 0.0003874337417073548,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 7.784075251038303e-08,
+        "grad_abs_sum": 1.342394625680754e-06,
+        "parameter_change_norm": 8.361247455468401e-05,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 1.511623537453488e-08,
+        "grad_abs_sum": 2.3446466457244242e-07,
+        "parameter_change_norm": 8.472501212963834e-05,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 2.8601578570819353e-13,
+        "grad_abs_sum": 4.78112449804613e-13,
+        "parameter_change_norm": 5.601907105301507e-05,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 2.431871735097957e-06,
+        "grad_abs_sum": 7.313807145692408e-05,
+        "parameter_change_norm": 0.00033925430034287274,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 4.3210681560656994e-11,
+        "grad_abs_sum": 1.004761052136871e-09,
+        "parameter_change_norm": 4.0985560190165415e-05,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 3.48664777605201e-11,
+        "grad_abs_sum": 9.297836944810456e-10,
+        "parameter_change_norm": 1.1367882507329341e-05,
+        "parameter_changed": true
+      }
+    },
+    "selector_diagnostics_batches": 734
+  },
+  {
+    "epoch": 4,
+    "train_loss": 0.060854737531161295,
+    "val_loss": 0.3955853730191984,
+    "val_metrics": {
+      "n": 207,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9822635135135136,
+      "auprc_macro_ovr": 0.9828286475864021,
+      "auprc_positive_class_ap": 0.9811375727007341,
+      "accuracy": 0.8792270531400966,
+      "balanced_accuracy": 0.8859797297297297,
+      "macro_f1": 0.8791254992642421,
+      "per_class": {
+        "0": {
+          "precision": 0.9777777777777777,
+          "recall": 0.7927927927927928,
+          "f1": 0.8756218905472637,
+          "support": 111
+        },
+        "1": {
+          "precision": 0.8034188034188035,
+          "recall": 0.9791666666666666,
+          "f1": 0.8826291079812206,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          88,
+          23
+        ],
+        [
+          2,
+          94
+        ]
+      ]
+    },
+    "val_patient_metrics": {
+      "n": 192,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9806857638888888,
+      "auprc_macro_ovr": 0.9813683813656984,
+      "auprc_positive_class_ap": 0.9818279279419789,
+      "accuracy": 0.8697916666666666,
+      "balanced_accuracy": 0.8697916666666666,
+      "macro_f1": 0.8682151387859319,
+      "per_class": {
+        "0": {
+          "precision": 0.9733333333333334,
+          "recall": 0.7604166666666666,
+          "f1": 0.8538011695906432,
+          "support": 96
+        },
+        "1": {
+          "precision": 0.8034188034188035,
+          "recall": 0.9791666666666666,
+          "f1": 0.8826291079812206,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          73,
+          23
+        ],
+        [
+          2,
+          94
+        ]
+      ]
+    },
+    "train_seconds": 854.3300207555294,
+    "selector_diagnostics_last_batch": {
+      "blocks.0.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 3.748073496012694e-08,
+        "grad_abs_sum": 4.0319989125237043e-08,
+        "parameter_change_norm": 5.5628042900934815e-05,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 1.471122868679231e-05,
+        "grad_abs_sum": 0.00042309059062972665,
+        "parameter_change_norm": 0.0006394500960595906,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 4.2952638779070185e-08,
+        "grad_abs_sum": 6.923548312443017e-07,
+        "parameter_change_norm": 0.0004945744876749814,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 4.5161456796449784e-08,
+        "grad_abs_sum": 8.243021625276015e-07,
+        "parameter_change_norm": 0.0003734726342372596,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 1.6488912557392765e-14,
+        "grad_abs_sum": 2.1271850112521834e-14,
+        "parameter_change_norm": 2.7951789888902567e-05,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 3.5907034998672316e-06,
+        "grad_abs_sum": 9.217753540724516e-05,
+        "parameter_change_norm": 0.000208467390621081,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 3.3437109418082978e-12,
+        "grad_abs_sum": 5.543063230639689e-11,
+        "parameter_change_norm": 6.68963230054942e-06,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 2.0156496263745716e-11,
+        "grad_abs_sum": 3.877627108295201e-10,
+        "parameter_change_norm": 6.2575753645433e-07,
+        "parameter_changed": true
+      }
+    },
+    "selector_diagnostics_batches": 734
+  },
+  {
+    "epoch": 5,
+    "train_loss": 0.10658255387834512,
+    "val_loss": 0.20481123605415175,
+    "val_metrics": {
+      "n": 207,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9798235735735735,
+      "auprc_macro_ovr": 0.9789401918044673,
+      "auprc_positive_class_ap": 0.9762554555512302,
+      "accuracy": 0.9516908212560387,
+      "balanced_accuracy": 0.9507319819819819,
+      "macro_f1": 0.9513627819548872,
+      "per_class": {
+        "0": {
+          "precision": 0.9469026548672567,
+          "recall": 0.963963963963964,
+          "f1": 0.9553571428571429,
+          "support": 111
+        },
+        "1": {
+          "precision": 0.9574468085106383,
+          "recall": 0.9375,
+          "f1": 0.9473684210526315,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          107,
+          4
+        ],
+        [
+          6,
+          90
+        ]
+      ]
+    },
+    "val_patient_metrics": {
+      "n": 192,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9775390625,
+      "auprc_macro_ovr": 0.9766079531662841,
+      "auprc_positive_class_ap": 0.9766489723734155,
+      "accuracy": 0.9479166666666666,
+      "balanced_accuracy": 0.9479166666666667,
+      "macro_f1": 0.9479110146500271,
+      "per_class": {
+        "0": {
+          "precision": 0.9387755102040817,
+          "recall": 0.9583333333333334,
+          "f1": 0.9484536082474226,
+          "support": 96
+        },
+        "1": {
+          "precision": 0.9574468085106383,
+          "recall": 0.9375,
+          "f1": 0.9473684210526315,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          92,
+          4
+        ],
+        [
+          6,
+          90
+        ]
+      ]
+    },
+    "train_seconds": 1275.83757471852,
+    "selector_diagnostics_last_batch": {
+      "blocks.0.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 5.0582431576629006e-09,
+        "grad_abs_sum": 5.065837971329756e-09,
+        "parameter_change_norm": 2.2922104108147323e-05,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 7.053862987049797e-07,
+        "grad_abs_sum": 2.0873780158581212e-05,
+        "parameter_change_norm": 0.0002683915663510561,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 4.377210593986547e-09,
+        "grad_abs_sum": 5.8328566865384346e-08,
+        "parameter_change_norm": 6.281469541136175e-05,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 4.2103334152443495e-09,
+        "grad_abs_sum": 5.5301164536558645e-08,
+        "parameter_change_norm": 7.500378706026822e-05,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 5.3814890774885335e-20,
+        "grad_abs_sum": 5.719630818377408e-20,
+        "parameter_change_norm": 1.1042286132578738e-05,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 1.1256553023031302e-07,
+        "grad_abs_sum": 3.5783418752544094e-06,
+        "parameter_change_norm": 0.000287319824565202,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 7.93101300711435e-17,
+        "grad_abs_sum": 1.1956457679601607e-15,
+        "parameter_change_norm": 6.355048753903247e-07,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 4.21417060115733e-15,
+        "grad_abs_sum": 6.849777906339782e-14,
+        "parameter_change_norm": 6.133073604530637e-09,
+        "parameter_changed": true
+      }
+    },
+    "selector_diagnostics_batches": 734
+  },
+  {
+    "epoch": 6,
+    "train_loss": 0.05385446676163396,
+    "val_loss": 0.21979189818881897,
+    "val_metrics": {
+      "n": 207,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9815127627627628,
+      "auprc_macro_ovr": 0.980825110729772,
+      "auprc_positive_class_ap": 0.9777489540320927,
+      "accuracy": 0.9420289855072463,
+      "balanced_accuracy": 0.9431306306306306,
+      "macro_f1": 0.9418648193222243,
+      "per_class": {
+        "0": {
+          "precision": 0.9626168224299065,
+          "recall": 0.9279279279279279,
+          "f1": 0.944954128440367,
+          "support": 111
+        },
+        "1": {
+          "precision": 0.92,
+          "recall": 0.9583333333333334,
+          "f1": 0.9387755102040817,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          103,
+          8
+        ],
+        [
+          4,
+          92
+        ]
+      ]
+    },
+    "val_patient_metrics": {
+      "n": 192,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.979709201388889,
+      "auprc_macro_ovr": 0.9791069115270333,
+      "auprc_positive_class_ap": 0.9783180310860501,
+      "accuracy": 0.9375,
+      "balanced_accuracy": 0.9375,
+      "macro_f1": 0.9374728614850196,
+      "per_class": {
+        "0": {
+          "precision": 0.9565217391304348,
+          "recall": 0.9166666666666666,
+          "f1": 0.9361702127659575,
+          "support": 96
+        },
+        "1": {
+          "precision": 0.92,
+          "recall": 0.9583333333333334,
+          "f1": 0.9387755102040817,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          88,
+          8
+        ],
+        [
+          4,
+          92
+        ]
+      ]
+    },
+    "train_seconds": 1315.4598587630317,
+    "selector_diagnostics_last_batch": {
+      "blocks.0.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 6.77290756811999e-08,
+        "grad_abs_sum": 6.848864586572745e-08,
+        "parameter_change_norm": 1.0001639566326048e-05,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 3.3265612728428096e-05,
+        "grad_abs_sum": 0.0008696221048012376,
+        "parameter_change_norm": 0.00013554187898989767,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 7.440125671109854e-08,
+        "grad_abs_sum": 1.0457781627337681e-06,
+        "parameter_change_norm": 3.067869329242967e-05,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 8.108921178973105e-08,
+        "grad_abs_sum": 1.1093302418885287e-06,
+        "parameter_change_norm": 1.5702944438089617e-05,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 2.750820075636127e-22,
+        "grad_abs_sum": 3.593231383458438e-22,
+        "parameter_change_norm": 2.8557292353070807e-06,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 2.8589672638190677e-06,
+        "grad_abs_sum": 9.765853610588238e-05,
+        "parameter_change_norm": 0.00041116843931376934,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 4.306526124704334e-19,
+        "grad_abs_sum": 8.986063349580015e-18,
+        "parameter_change_norm": 2.2999930848754957e-08,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 6.323122656472625e-16,
+        "grad_abs_sum": 1.1790402164248322e-14,
+        "parameter_change_norm": 1.1539962561923911e-11,
+        "parameter_changed": true
+      }
+    },
+    "selector_diagnostics_batches": 734
+  },
+  {
+    "epoch": 7,
+    "train_loss": 0.06363788590374063,
+    "val_loss": 0.20013125698442924,
+    "val_metrics": {
+      "n": 207,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9751313813813813,
+      "auprc_macro_ovr": 0.9734357684579951,
+      "auprc_positive_class_ap": 0.9738782885382826,
+      "accuracy": 0.9420289855072463,
+      "balanced_accuracy": 0.9389076576576576,
+      "macro_f1": 0.941304347826087,
+      "per_class": {
+        "0": {
+          "precision": 0.9159663865546218,
+          "recall": 0.9819819819819819,
+          "f1": 0.9478260869565217,
+          "support": 111
+        },
+        "1": {
+          "precision": 0.9772727272727273,
+          "recall": 0.8958333333333334,
+          "f1": 0.9347826086956522,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          109,
+          2
+        ],
+        [
+          10,
+          86
+        ]
+      ]
+    },
+    "val_patient_metrics": {
+      "n": 192,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9746093749999999,
+      "auprc_macro_ovr": 0.9728955162188999,
+      "auprc_positive_class_ap": 0.9751930034259202,
+      "accuracy": 0.9375,
+      "balanced_accuracy": 0.9375,
+      "macro_f1": 0.9373913043478261,
+      "per_class": {
+        "0": {
+          "precision": 0.9038461538461539,
+          "recall": 0.9791666666666666,
+          "f1": 0.94,
+          "support": 96
+        },
+        "1": {
+          "precision": 0.9772727272727273,
+          "recall": 0.8958333333333334,
+          "f1": 0.9347826086956522,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          94,
+          2
+        ],
+        [
+          10,
+          86
+        ]
+      ]
+    },
+    "train_seconds": 798.3108689086512,
+    "selector_diagnostics_last_batch": {
+      "blocks.0.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 0.0037016714923083782,
+        "grad_abs_sum": 0.0037350088823586702,
+        "parameter_change_norm": 9.856582619249821e-05,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 0.030579913407564163,
+        "grad_abs_sum": 0.5406447649002075,
+        "parameter_change_norm": 0.0006701629608869553,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 0.0007171251927502453,
+        "grad_abs_sum": 0.010037127882242203,
+        "parameter_change_norm": 0.001807285938411951,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 0.000560588960070163,
+        "grad_abs_sum": 0.0074088359251618385,
+        "parameter_change_norm": 0.001415383187122643,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 0.0,
+        "grad_abs_sum": 1.2153002518774753e-25,
+        "parameter_change_norm": 3.7707306432821497e-07,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 0.0003271082241553813,
+        "grad_abs_sum": 0.009527983143925667,
+        "parameter_change_norm": 0.0007084510871209204,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 9.918223710647374e-22,
+        "grad_abs_sum": 1.8971539214094276e-20,
+        "parameter_change_norm": 1.8253752676056223e-10,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 2.2258791700369084e-17,
+        "grad_abs_sum": 3.8907854921151367e-16,
+        "parameter_change_norm": 1.1958733021856169e-14,
+        "parameter_changed": true
+      }
+    },
+    "selector_diagnostics_batches": 734
+  },
+  {
+    "epoch": 8,
+    "train_loss": 0.03994292866481094,
+    "val_loss": 0.21431575718410042,
+    "val_metrics": {
+      "n": 207,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.981418918918919,
+      "auprc_macro_ovr": 0.9821981622284979,
+      "auprc_positive_class_ap": 0.9809871373531306,
+      "accuracy": 0.9371980676328503,
+      "balanced_accuracy": 0.9365146396396397,
+      "macro_f1": 0.9368206043246543,
+      "per_class": {
+        "0": {
+          "precision": 0.9375,
+          "recall": 0.9459459459459459,
+          "f1": 0.9417040358744395,
+          "support": 111
+        },
+        "1": {
+          "precision": 0.9368421052631579,
+          "recall": 0.9270833333333334,
+          "f1": 0.9319371727748691,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          105,
+          6
+        ],
+        [
+          7,
+          89
+        ]
+      ]
+    },
+    "val_patient_metrics": {
+      "n": 192,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9790581597222222,
+      "auprc_macro_ovr": 0.9798680456794964,
+      "auprc_positive_class_ap": 0.981244625438733,
+      "accuracy": 0.9322916666666666,
+      "balanced_accuracy": 0.9322916666666667,
+      "macro_f1": 0.9322898299107506,
+      "per_class": {
+        "0": {
+          "precision": 0.9278350515463918,
+          "recall": 0.9375,
+          "f1": 0.9326424870466321,
+          "support": 96
+        },
+        "1": {
+          "precision": 0.9368421052631579,
+          "recall": 0.9270833333333334,
+          "f1": 0.9319371727748691,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          90,
+          6
+        ],
+        [
+          7,
+          89
+        ]
+      ]
+    },
+    "train_seconds": 1247.6279918057844,
+    "selector_diagnostics_last_batch": {
+      "blocks.0.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 1.7491001926828176e-05,
+        "grad_abs_sum": 1.7502337868791074e-05,
+        "parameter_change_norm": 8.918611456465442e-06,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 0.00019132847955916077,
+        "grad_abs_sum": 0.0035140179097652435,
+        "parameter_change_norm": 0.0004168049490544945,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 3.8064449654484633e-06,
+        "grad_abs_sum": 5.1469847676344216e-05,
+        "parameter_change_norm": 0.00014708223170600832,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 2.8345068585622357e-06,
+        "grad_abs_sum": 3.635942630353384e-05,
+        "parameter_change_norm": 0.00018666234973352402,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 0.0,
+        "grad_abs_sum": 4.180925756962747e-37,
+        "parameter_change_norm": 1.7828913456696682e-08,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 2.1944888430880383e-06,
+        "grad_abs_sum": 7.839489262551069e-05,
+        "parameter_change_norm": 0.00024575975839979947,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 0.0,
+        "grad_abs_sum": 1.2073612691646048e-29,
+        "parameter_change_norm": 1.5066013757739083e-13,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 0.0,
+        "grad_abs_sum": 8.804147213743783e-25,
+        "parameter_change_norm": 3.887991540186741e-20,
+        "parameter_changed": true
+      }
+    },
+    "selector_diagnostics_batches": 734
+  },
+  {
+    "epoch": 9,
+    "train_loss": 0.05016560851546256,
+    "val_loss": 0.4646307805183727,
+    "val_metrics": {
+      "n": 207,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9686561561561561,
+      "auprc_macro_ovr": 0.9671456286632865,
+      "auprc_positive_class_ap": 0.9722942650672379,
+      "accuracy": 0.9178743961352657,
+      "balanced_accuracy": 0.9121621621621622,
+      "macro_f1": 0.9161124222269899,
+      "per_class": {
+        "0": {
+          "precision": 0.873015873015873,
+          "recall": 0.990990990990991,
+          "f1": 0.9282700421940928,
+          "support": 111
+        },
+        "1": {
+          "precision": 0.9876543209876543,
+          "recall": 0.8333333333333334,
+          "f1": 0.903954802259887,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          110,
+          1
+        ],
+        [
+          16,
+          80
+        ]
+      ]
+    },
+    "val_patient_metrics": {
+      "n": 192,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9658203125,
+      "auprc_macro_ovr": 0.961998631025709,
+      "auprc_positive_class_ap": 0.9730051280169264,
+      "accuracy": 0.9114583333333334,
+      "balanced_accuracy": 0.9114583333333334,
+      "macro_f1": 0.9109145991975763,
+      "per_class": {
+        "0": {
+          "precision": 0.8558558558558559,
+          "recall": 0.9895833333333334,
+          "f1": 0.9178743961352657,
+          "support": 96
+        },
+        "1": {
+          "precision": 0.9876543209876543,
+          "recall": 0.8333333333333334,
+          "f1": 0.903954802259887,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          95,
+          1
+        ],
+        [
+          16,
+          80
+        ]
+      ]
+    },
+    "train_seconds": 2208.405964582227,
+    "selector_diagnostics_last_batch": {
+      "blocks.0.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 5.461597174871713e-05,
+        "grad_abs_sum": 5.8677127526607364e-05,
+        "parameter_change_norm": 1.5263028672052315e-06,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 0.002499035792425275,
+        "grad_abs_sum": 0.054183315485715866,
+        "parameter_change_norm": 0.00023121724370867014,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 2.0059000235050917e-05,
+        "grad_abs_sum": 0.00031744345324113965,
+        "parameter_change_norm": 3.39075195370242e-05,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 1.3378042240219656e-05,
+        "grad_abs_sum": 0.0001982531393878162,
+        "parameter_change_norm": 4.364746200735681e-05,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 0.0,
+        "grad_abs_sum": 0.0,
+        "parameter_change_norm": 1.848365904777438e-10,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 7.474239828297868e-05,
+        "grad_abs_sum": 0.001889568055048585,
+        "parameter_change_norm": 0.0003524142666719854,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 0.0,
+        "grad_abs_sum": 3.5469246339450472e-40,
+        "parameter_change_norm": 4.3225675349259985e-18,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 0.0,
+        "grad_abs_sum": 3.234746043293345e-30,
+        "parameter_change_norm": 0.0,
+        "parameter_changed": true
+      }
+    },
+    "selector_diagnostics_batches": 734
+  },
+  {
+    "epoch": 10,
+    "train_loss": 0.04790454620260863,
+    "val_loss": 0.27241680636018645,
+    "val_metrics": {
+      "n": 207,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9741929429429429,
+      "auprc_macro_ovr": 0.9728764067904352,
+      "auprc_positive_class_ap": 0.9735863904625673,
+      "accuracy": 0.9323671497584541,
+      "balanced_accuracy": 0.9277871621621622,
+      "macro_f1": 0.9311965811965812,
+      "per_class": {
+        "0": {
+          "precision": 0.8943089430894309,
+          "recall": 0.990990990990991,
+          "f1": 0.9401709401709402,
+          "support": 111
+        },
+        "1": {
+          "precision": 0.9880952380952381,
+          "recall": 0.8645833333333334,
+          "f1": 0.9222222222222223,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          110,
+          1
+        ],
+        [
+          13,
+          83
+        ]
+      ]
+    },
+    "val_patient_metrics": {
+      "n": 192,
+      "n_classes": 2,
+      "auroc_macro_ovr": 0.9738498263888888,
+      "auprc_macro_ovr": 0.9725412248407246,
+      "auprc_positive_class_ap": 0.9750401487270446,
+      "accuracy": 0.9270833333333334,
+      "balanced_accuracy": 0.9270833333333334,
+      "macro_f1": 0.9267973856209151,
+      "per_class": {
+        "0": {
+          "precision": 0.8796296296296297,
+          "recall": 0.9895833333333334,
+          "f1": 0.9313725490196079,
+          "support": 96
+        },
+        "1": {
+          "precision": 0.9880952380952381,
+          "recall": 0.8645833333333334,
+          "f1": 0.9222222222222223,
+          "support": 96
+        }
+      },
+      "confusion_matrix": [
+        [
+          95,
+          1
+        ],
+        [
+          13,
+          83
+        ]
+      ]
+    },
+    "train_seconds": 1302.9012377643958,
+    "selector_diagnostics_last_batch": {
+      "blocks.0.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 3.221762199245859e-06,
+        "grad_abs_sum": 3.3029600672307424e-06,
+        "parameter_change_norm": 1.185232690659177e-06,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 0.00019568837888073176,
+        "grad_abs_sum": 0.0037797449622303247,
+        "parameter_change_norm": 8.484889985993505e-05,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 1.5981403294063057e-06,
+        "grad_abs_sum": 2.1981208192300983e-05,
+        "parameter_change_norm": 2.049833710771054e-05,
+        "parameter_changed": true
+      },
+      "blocks.0.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 7.80080370077485e-07,
+        "grad_abs_sum": 1.0482556717761327e-05,
+        "parameter_change_norm": 1.976327803276945e-05,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.interaction_scale": {
+        "grad_is_none": false,
+        "grad_norm": 0.0,
+        "grad_abs_sum": 0.0,
+        "parameter_change_norm": 2.0902557300046115e-13,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.scorer.weight": {
+        "grad_is_none": false,
+        "grad_norm": 6.186729933688184e-06,
+        "grad_abs_sum": 0.0001991666213143617,
+        "parameter_change_norm": 0.00015214922314044088,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.patch_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 0.0,
+        "grad_abs_sum": 0.0,
+        "parameter_change_norm": 0.0,
+        "parameter_changed": true
+      },
+      "blocks.1.attn.global_interaction.weight": {
+        "grad_is_none": false,
+        "grad_norm": 0.0,
+        "grad_abs_sum": 2.8446358825793787e-43,
+        "parameter_change_norm": 0.0,
+        "parameter_changed": true
+      }
+    },
+    "selector_diagnostics_batches": 734
+  }
+]
