@@ -1,0 +1,13 @@
+{'epoch': 1, 'train_loss': 0.3215351859668477, 'val_loss': 0.19223832108242356, 'val_auroc': 0.9832957957957957, 'best_epoch': 1}
+{'epoch': 2, 'train_loss': 0.14537798042153136, 'val_loss': 0.16175059810396653, 'val_auroc': 0.9847972972972974, 'best_epoch': 2}
+{'epoch': 3, 'train_loss': 0.13091335138057805, 'val_loss': 0.16367207034063583, 'val_auroc': 0.9842342342342343, 'best_epoch': 2}
+{'epoch': 4, 'train_loss': 0.08044579883894076, 'val_loss': 0.16930516353124472, 'val_auroc': 0.9865803303303303, 'best_epoch': 4}
+{'epoch': 5, 'train_loss': 0.0802741833323901, 'val_loss': 0.1751707983471775, 'val_auroc': 0.9836711711711712, 'best_epoch': 4}
+{'epoch': 6, 'train_loss': 0.05661141912091695, 'val_loss': 0.17398876643313346, 'val_auroc': 0.9826388888888888, 'best_epoch': 4}
+{'epoch': 7, 'train_loss': 0.0328677967211361, 'val_loss': 0.2941775453373031, 'val_auroc': 0.9777590090090089, 'best_epoch': 4}
+{'epoch': 8, 'train_loss': 0.013285811809135845, 'val_loss': 0.38669004492509623, 'val_auroc': 0.9831081081081081, 'best_epoch': 4}
+{'epoch': 9, 'train_loss': 0.07430655567653269, 'val_loss': 0.2646343743536567, 'val_auroc': 0.9782282282282282, 'best_epoch': 4}
+{'epoch': 10, 'train_loss': 0.03336616845796358, 'val_loss': 0.30553923094921276, 'val_auroc': 0.9786974474474476, 'best_epoch': 4}
+{'epoch': 11, 'train_loss': 0.01611878268891314, 'val_loss': 0.38266673690984887, 'val_auroc': 0.9720345345345345, 'best_epoch': 4}
+{'epoch': 12, 'train_loss': 0.0005085518377093498, 'val_loss': 0.42168904530048396, 'val_auroc': 0.9719406906906907, 'best_epoch': 4}
+completed=/data2/lyt/WSI-MIL-ReSA-MIL-v2-history/outputs/revisitable_sparse_attention/nsclc_v2_formal/seed_1
