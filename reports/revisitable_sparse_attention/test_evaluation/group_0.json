@@ -1,0 +1,82 @@
+[
+  {
+    "model_name": "abmil",
+    "seed": 1,
+    "family": "baseline",
+    "model_root": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset",
+    "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/nsclc/abmil_seed1/checkpoint_best.pt",
+    "output": "/data2/lyt/WSI-MIL-ReSA-MIL-test-evaluation/reports/revisitable_sparse_attention/test_evaluation/nsclc/abmil_seed1",
+    "status": "formal_complete",
+    "dataset": "NSCLC"
+  },
+  {
+    "model_name": "abmil",
+    "seed": 2,
+    "family": "baseline",
+    "model_root": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset",
+    "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/nsclc/abmil_seed2/checkpoint_best.pt",
+    "output": "/data2/lyt/WSI-MIL-ReSA-MIL-test-evaluation/reports/revisitable_sparse_attention/test_evaluation/nsclc/abmil_seed2",
+    "status": "formal_complete",
+    "dataset": "NSCLC"
+  },
+  {
+    "model_name": "clam_sb",
+    "seed": 1,
+    "family": "baseline",
+    "model_root": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset",
+    "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/nsclc/clam_sb_seed1/checkpoint_best.pt",
+    "output": "/data2/lyt/WSI-MIL-ReSA-MIL-test-evaluation/reports/revisitable_sparse_attention/test_evaluation/nsclc/clam_sb_seed1",
+    "status": "formal_complete",
+    "dataset": "NSCLC"
+  },
+  {
+    "model_name": "clam_sb",
+    "seed": 2,
+    "family": "baseline",
+    "model_root": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset",
+    "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/nsclc/clam_sb_seed2/checkpoint_best.pt",
+    "output": "/data2/lyt/WSI-MIL-ReSA-MIL-test-evaluation/reports/revisitable_sparse_attention/test_evaluation/nsclc/clam_sb_seed2",
+    "status": "formal_complete",
+    "dataset": "NSCLC"
+  },
+  {
+    "model_name": "dense_transformer",
+    "seed": 1,
+    "family": "v0",
+    "model_root": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset",
+    "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/nsclc/dense_transformer_seed1/checkpoint_best.pt",
+    "output": "/data2/lyt/WSI-MIL-ReSA-MIL-test-evaluation/reports/revisitable_sparse_attention/test_evaluation/nsclc/dense_transformer_seed1",
+    "status": "formal_complete",
+    "dataset": "NSCLC"
+  },
+  {
+    "model_name": "dense_transformer",
+    "seed": 2,
+    "family": "v0",
+    "model_root": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset",
+    "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/nsclc/dense_transformer_seed2/checkpoint_best.pt",
+    "output": "/data2/lyt/WSI-MIL-ReSA-MIL-test-evaluation/reports/revisitable_sparse_attention/test_evaluation/nsclc/dense_transformer_seed2",
+    "status": "formal_complete",
+    "dataset": "NSCLC"
+  },
+  {
+    "model_name": "resa_v0",
+    "seed": 1,
+    "family": "v0",
+    "model_root": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset",
+    "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/nsclc/resa_v0_seed1/checkpoint_best.pt",
+    "output": "/data2/lyt/WSI-MIL-ReSA-MIL-test-evaluation/reports/revisitable_sparse_attention/test_evaluation/nsclc/resa_v0_seed1",
+    "status": "formal_complete",
+    "dataset": "NSCLC"
+  },
+  {
+    "model_name": "resa_v0",
+    "seed": 2,
+    "family": "v0",
+    "model_root": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset",
+    "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/nsclc/resa_v0_seed2/checkpoint_best.pt",
+    "output": "/data2/lyt/WSI-MIL-ReSA-MIL-test-evaluation/reports/revisitable_sparse_attention/test_evaluation/nsclc/resa_v0_seed2",
+    "status": "formal_complete",
+    "dataset": "NSCLC"
+  }
+]

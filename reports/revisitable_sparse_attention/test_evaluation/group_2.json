@@ -1,0 +1,32 @@
+[
+  {
+    "model_name": "resa_v2",
+    "seed": 0,
+    "family": "v2",
+    "model_root": "/data2/lyt/WSI-MIL-ReSA-MIL-v2-history",
+    "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL-v2-history/outputs/revisitable_sparse_attention/nsclc_v2_formal/seed_0/checkpoint_best.pt",
+    "output": "/data2/lyt/WSI-MIL-ReSA-MIL-test-evaluation/reports/revisitable_sparse_attention/test_evaluation/nsclc/resa_v2_seed0",
+    "status": "formal_complete",
+    "dataset": "NSCLC"
+  },
+  {
+    "model_name": "resa_v2",
+    "seed": 1,
+    "family": "v2",
+    "model_root": "/data2/lyt/WSI-MIL-ReSA-MIL-v2-history",
+    "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL-v2-history/outputs/revisitable_sparse_attention/nsclc_v2_formal/seed_1/checkpoint_best.pt",
+    "output": "/data2/lyt/WSI-MIL-ReSA-MIL-test-evaluation/reports/revisitable_sparse_attention/test_evaluation/nsclc/resa_v2_seed1",
+    "status": "formal_complete",
+    "dataset": "NSCLC"
+  },
+  {
+    "model_name": "resa_v2",
+    "seed": 2,
+    "family": "v2",
+    "model_root": "/data2/lyt/WSI-MIL-ReSA-MIL-v2-history",
+    "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL-v2-history/outputs/revisitable_sparse_attention/nsclc_v2_formal/seed_2/checkpoint_best.pt",
+    "output": "/data2/lyt/WSI-MIL-ReSA-MIL-test-evaluation/reports/revisitable_sparse_attention/test_evaluation/nsclc/resa_v2_seed2",
+    "status": "formal_complete",
+    "dataset": "NSCLC"
+  }
+]

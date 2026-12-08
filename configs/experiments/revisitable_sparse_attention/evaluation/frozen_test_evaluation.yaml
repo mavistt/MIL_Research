@@ -1,0 +1,29 @@
+evaluation:
+  name: frozen_checkpoint_independent_test_evaluation
+  branch: research/v0-v1-v2-test-evaluation
+  test_labels_for_threshold_selection: false
+  threshold_rule: validation_only_max_macro_f1
+  patient_aggregation: mean_probability_per_patient
+  device: gpu2_when_idle_else_cpu
+  no_training: true
+datasets:
+  nsclc_uni2h:
+    manifest: reports/revisitable_sparse_attention/tcga_nsclc_patient_manifest.csv
+    feature_root: /data2/lyt/WSI-MIL-ReSA-MIL/data/external/uni2h_features
+    requested_models: [abmil, clam_sb, dense_transformer, resa_v0, resa_v1, resa_v2]
+    requested_seeds: [0, 1, 2]
+  bcnb_her2_conch_v1:
+    manifest: reports/datasets/bcnb_her2/bcnb_her2_conch_v1_manifest.csv
+    requested_models: [abmil, clam_sb, resa_v0]
+    requested_seeds: [42, 123]
+  rcc_uni2h:
+    manifest: reports/revisitable_sparse_attention/tcga_rcc_patient_manifest.csv
+    requested_models: [abmil, clam_sb, dense_transformer, resa_v0]
+    requested_seeds: [0, 1, 2]
+metrics:
+  levels: [wsi, patient]
+  fields: [auroc, macro_auprc, positive_class_auprc, accuracy, macro_f1, balanced_accuracy, per_class_precision_recall_f1, confusion_matrix]
+  binary_calibration: [brier_score, positive_probability_mean, negative_probability_mean]
+status_policy:
+  formal_complete_only_for_mean_std: true
+  v1_seed2: partial_existing_checkpoint

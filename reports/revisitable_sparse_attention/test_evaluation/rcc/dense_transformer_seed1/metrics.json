@@ -1,0 +1,330 @@
+{
+  "dataset": "RCC",
+  "model": "dense_transformer",
+  "family": "v0",
+  "seed": 1,
+  "status": "formal_complete",
+  "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/rcc/dense_transformer_seed1/checkpoint_best.pt",
+  "checkpoint_sha256": "e2947fbac6612f4e15d7a6fbfe855d16e93a1e7323abc0ca1c741882b2a8bbb3",
+  "model_root": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset",
+  "config": {
+    "data": {
+      "task": "RCC",
+      "manifest": "reports/revisitable_sparse_attention/tcga_rcc_patient_manifest.csv",
+      "data_root": "data/external/uni2h_features"
+    },
+    "model": {
+      "name": "dense_transformer",
+      "input_dim": 1536,
+      "n_classes": 3,
+      "hidden_dim": 256,
+      "heads": 8,
+      "layers": 2,
+      "mlp_ratio": 4.0,
+      "dropout": 0.0
+    },
+    "training": {
+      "epochs": 30,
+      "learning_rate": 0.0001,
+      "weight_decay": 1e-05,
+      "optimizer": "adam",
+      "early_stopping": true,
+      "early_stopping_patience": 8,
+      "num_workers": 0,
+      "device": "auto"
+    }
+  },
+  "best_epoch": 9,
+  "val_loss": null,
+  "test_loss": 0.29735764618461424,
+  "threshold_from_validation": null,
+  "val_wsi": {
+    "n": 176,
+    "n_classes": 3,
+    "auroc": 0.9983664345274414,
+    "macro_auprc": 0.9936175814525611,
+    "positive_class_auprc": null,
+    "accuracy": 0.9829545454545454,
+    "macro_f1": 0.9685105554670773,
+    "balanced_accuracy": 0.952319309600863,
+    "per_class": {
+      "0": {
+        "precision": 1.0,
+        "recall": 0.8666666666666667,
+        "f1": 0.9285714285714286,
+        "support": 15
+      },
+      "1": {
+        "precision": 0.9807692307692307,
+        "recall": 0.9902912621359223,
+        "f1": 0.9855072463768116,
+        "support": 103
+      },
+      "2": {
+        "precision": 0.9830508474576272,
+        "recall": 1.0,
+        "f1": 0.9914529914529915,
+        "support": 58
+      }
+    },
+    "confusion_matrix": [
+      [
+        13,
+        2,
+        0
+      ],
+      [
+        0,
+        102,
+        1
+      ],
+      [
+        0,
+        0,
+        58
+      ]
+    ]
+  },
+  "val_patient": {
+    "n": 172,
+    "n_classes": 3,
+    "auroc": 0.9982929217099318,
+    "macro_auprc": 0.9935612378877332,
+    "positive_class_auprc": null,
+    "accuracy": 0.9825581395348837,
+    "macro_f1": 0.9683094244069853,
+    "balanced_accuracy": 0.9522875816993465,
+    "per_class": {
+      "0": {
+        "precision": 1.0,
+        "recall": 0.8666666666666667,
+        "f1": 0.9285714285714286,
+        "support": 15
+      },
+      "1": {
+        "precision": 0.9805825242718447,
+        "recall": 0.9901960784313726,
+        "f1": 0.9853658536585366,
+        "support": 102
+      },
+      "2": {
+        "precision": 0.9821428571428571,
+        "recall": 1.0,
+        "f1": 0.990990990990991,
+        "support": 55
+      }
+    },
+    "confusion_matrix": [
+      [
+        13,
+        2,
+        0
+      ],
+      [
+        0,
+        101,
+        1
+      ],
+      [
+        0,
+        0,
+        55
+      ]
+    ]
+  },
+  "test_wsi_default_0_5": {
+    "n": 94,
+    "n_classes": 3,
+    "auroc": 0.9901673087153063,
+    "macro_auprc": 0.9853661161739055,
+    "positive_class_auprc": null,
+    "accuracy": 0.9574468085106383,
+    "macro_f1": 0.9500474833808168,
+    "balanced_accuracy": 0.9318420049552124,
+    "per_class": {
+      "0": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333333333333333,
+        "support": 8
+      },
+      "1": {
+        "precision": 0.9454545454545454,
+        "recall": 0.9811320754716981,
+        "f1": 0.9629629629629629,
+        "support": 53
+      },
+      "2": {
+        "precision": 0.96875,
+        "recall": 0.9393939393939394,
+        "f1": 0.9538461538461539,
+        "support": 33
+      }
+    },
+    "confusion_matrix": [
+      [
+        7,
+        1,
+        0
+      ],
+      [
+        0,
+        52,
+        1
+      ],
+      [
+        0,
+        2,
+        31
+      ]
+    ]
+  },
+  "test_patient_default_0_5": {
+    "n": 87,
+    "n_classes": 3,
+    "auroc": 0.9889968355861464,
+    "macro_auprc": 0.9832932462788051,
+    "positive_class_auprc": null,
+    "accuracy": 0.9540229885057471,
+    "macro_f1": 0.9463312368972746,
+    "balanced_accuracy": 0.9272317188983856,
+    "per_class": {
+      "0": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333333333333333,
+        "support": 8
+      },
+      "1": {
+        "precision": 0.9444444444444444,
+        "recall": 0.9807692307692307,
+        "f1": 0.9622641509433962,
+        "support": 52
+      },
+      "2": {
+        "precision": 0.9615384615384616,
+        "recall": 0.9259259259259259,
+        "f1": 0.9433962264150944,
+        "support": 27
+      }
+    },
+    "confusion_matrix": [
+      [
+        7,
+        1,
+        0
+      ],
+      [
+        0,
+        51,
+        1
+      ],
+      [
+        0,
+        2,
+        25
+      ]
+    ]
+  },
+  "test_wsi_val_threshold": {
+    "n": 94,
+    "n_classes": 3,
+    "auroc": 0.9901673087153063,
+    "macro_auprc": 0.9853661161739055,
+    "positive_class_auprc": null,
+    "accuracy": 0.9574468085106383,
+    "macro_f1": 0.9500474833808168,
+    "balanced_accuracy": 0.9318420049552124,
+    "per_class": {
+      "0": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333333333333333,
+        "support": 8
+      },
+      "1": {
+        "precision": 0.9454545454545454,
+        "recall": 0.9811320754716981,
+        "f1": 0.9629629629629629,
+        "support": 53
+      },
+      "2": {
+        "precision": 0.96875,
+        "recall": 0.9393939393939394,
+        "f1": 0.9538461538461539,
+        "support": 33
+      }
+    },
+    "confusion_matrix": [
+      [
+        7,
+        1,
+        0
+      ],
+      [
+        0,
+        52,
+        1
+      ],
+      [
+        0,
+        2,
+        31
+      ]
+    ]
+  },
+  "test_patient_val_threshold": {
+    "n": 87,
+    "n_classes": 3,
+    "auroc": 0.9889968355861464,
+    "macro_auprc": 0.9832932462788051,
+    "positive_class_auprc": null,
+    "accuracy": 0.9540229885057471,
+    "macro_f1": 0.9463312368972746,
+    "balanced_accuracy": 0.9272317188983856,
+    "per_class": {
+      "0": {
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333333333333333,
+        "support": 8
+      },
+      "1": {
+        "precision": 0.9444444444444444,
+        "recall": 0.9807692307692307,
+        "f1": 0.9622641509433962,
+        "support": 52
+      },
+      "2": {
+        "precision": 0.9615384615384616,
+        "recall": 0.9259259259259259,
+        "f1": 0.9433962264150944,
+        "support": 27
+      }
+    },
+    "confusion_matrix": [
+      [
+        7,
+        1,
+        0
+      ],
+      [
+        0,
+        51,
+        1
+      ],
+      [
+        0,
+        2,
+        25
+      ]
+    ]
+  },
+  "learning_history_path": null,
+  "mechanism": {
+    "available": true,
+    "source": "saved_training_history",
+    "test_intervention_performed": false,
+    "note": "No Validation HDF5 reread during Test evaluation; existing Validation predictions and training diagnostics are preserved."
+  }
+}

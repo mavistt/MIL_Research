@@ -1,0 +1,270 @@
+{
+  "dataset": "NSCLC",
+  "model": "abmil",
+  "family": "baseline",
+  "seed": 2,
+  "status": "formal_complete",
+  "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset/outputs/revisitable_sparse_attention/v0_multiseed_crossdataset/nsclc/abmil_seed2/checkpoint_best.pt",
+  "checkpoint_sha256": "8c9de4a4e6e0ce353997d1f26223659c3bc19a31c283ecc4ea363f184c2e25a9",
+  "model_root": "/data2/lyt/WSI-MIL-ReSA-MIL-v0-multiseed-crossdataset",
+  "config": {
+    "data": {
+      "task": "NSCLC",
+      "manifest": "reports/revisitable_sparse_attention/tcga_nsclc_patient_manifest.csv",
+      "data_root": "data/external/uni2h_features"
+    },
+    "model": {
+      "name": "abmil",
+      "input_dim": 1536,
+      "n_classes": 2,
+      "att_dim": 128,
+      "dropout": 0.0
+    },
+    "training": {
+      "epochs": 30,
+      "learning_rate": 0.0001,
+      "weight_decay": 0.0,
+      "optimizer": "adam",
+      "early_stopping": true,
+      "early_stopping_patience": 8,
+      "num_workers": 0,
+      "device": "auto"
+    },
+    "reproducibility": {
+      "training_seed": 2
+    }
+  },
+  "best_epoch": 5,
+  "val_loss": null,
+  "test_loss": 0.15528349286510743,
+  "threshold_from_validation": 0.5,
+  "val_wsi": {
+    "n": 207,
+    "n_classes": 2,
+    "auroc": 0.9769144144144144,
+    "macro_auprc": 0.9710417838434582,
+    "positive_class_auprc": 0.9710417838434582,
+    "accuracy": 0.9420289855072463,
+    "macro_f1": 0.941722972972973,
+    "balanced_accuracy": 0.941722972972973,
+    "per_class": {
+      "0": {
+        "precision": 0.9459459459459459,
+        "recall": 0.9459459459459459,
+        "f1": 0.9459459459459459,
+        "support": 111
+      },
+      "1": {
+        "precision": 0.9375,
+        "recall": 0.9375,
+        "f1": 0.9375,
+        "support": 96
+      }
+    },
+    "confusion_matrix": [
+      [
+        105,
+        6
+      ],
+      [
+        6,
+        90
+      ]
+    ],
+    "brier_score": 0.05116089547408426,
+    "positive_probability_mean": 0.9099845512440273,
+    "negative_probability_mean": 0.07939826242173684
+  },
+  "val_patient": {
+    "n": 192,
+    "n_classes": 2,
+    "auroc": 0.9739583333333333,
+    "macro_auprc": 0.9713947032137065,
+    "positive_class_auprc": 0.9713947032137065,
+    "accuracy": 0.9375,
+    "macro_f1": 0.9375,
+    "balanced_accuracy": 0.9375,
+    "per_class": {
+      "0": {
+        "precision": 0.9375,
+        "recall": 0.9375,
+        "f1": 0.9375,
+        "support": 96
+      },
+      "1": {
+        "precision": 0.9375,
+        "recall": 0.9375,
+        "f1": 0.9375,
+        "support": 96
+      }
+    },
+    "confusion_matrix": [
+      [
+        90,
+        6
+      ],
+      [
+        6,
+        90
+      ]
+    ],
+    "brier_score": 0.05457182538325869,
+    "positive_probability_mean": 0.9099845512440273,
+    "negative_probability_mean": 0.08863791469831184
+  },
+  "test_wsi_default_0_5": {
+    "n": 112,
+    "n_classes": 2,
+    "auroc": 0.9763351455068756,
+    "macro_auprc": 0.984121812737763,
+    "positive_class_auprc": 0.984121812737763,
+    "accuracy": 0.9553571428571429,
+    "macro_f1": 0.9551820728291316,
+    "balanced_accuracy": 0.9547489606651742,
+    "per_class": {
+      "0": {
+        "precision": 0.95,
+        "recall": 0.9661016949152542,
+        "f1": 0.957983193277311,
+        "support": 59
+      },
+      "1": {
+        "precision": 0.9615384615384616,
+        "recall": 0.9433962264150944,
+        "f1": 0.9523809523809523,
+        "support": 53
+      }
+    },
+    "confusion_matrix": [
+      [
+        57,
+        2
+      ],
+      [
+        3,
+        50
+      ]
+    ],
+    "brier_score": 0.03508292411273098,
+    "positive_probability_mean": 0.9243379125903132,
+    "negative_probability_mean": 0.05535200126942689
+  },
+  "test_patient_default_0_5": {
+    "n": 94,
+    "n_classes": 2,
+    "auroc": 0.9741964689904934,
+    "macro_auprc": 0.9837368493151406,
+    "positive_class_auprc": 0.9837368493151406,
+    "accuracy": 0.9468085106382979,
+    "macro_f1": 0.9468024900962082,
+    "balanced_accuracy": 0.946808510638298,
+    "per_class": {
+      "0": {
+        "precision": 0.9375,
+        "recall": 0.9574468085106383,
+        "f1": 0.9473684210526315,
+        "support": 47
+      },
+      "1": {
+        "precision": 0.9565217391304348,
+        "recall": 0.9361702127659575,
+        "f1": 0.946236559139785,
+        "support": 47
+      }
+    },
+    "confusion_matrix": [
+      [
+        45,
+        2
+      ],
+      [
+        3,
+        44
+      ]
+    ],
+    "brier_score": 0.04037649280558559,
+    "positive_probability_mean": 0.9202451968980055,
+    "negative_probability_mean": 0.05589989178384425
+  },
+  "test_wsi_val_threshold": {
+    "n": 112,
+    "n_classes": 2,
+    "auroc": 0.9763351455068756,
+    "macro_auprc": 0.984121812737763,
+    "positive_class_auprc": 0.984121812737763,
+    "accuracy": 0.9553571428571429,
+    "macro_f1": 0.9551820728291316,
+    "balanced_accuracy": 0.9547489606651742,
+    "per_class": {
+      "0": {
+        "precision": 0.95,
+        "recall": 0.9661016949152542,
+        "f1": 0.957983193277311,
+        "support": 59
+      },
+      "1": {
+        "precision": 0.9615384615384616,
+        "recall": 0.9433962264150944,
+        "f1": 0.9523809523809523,
+        "support": 53
+      }
+    },
+    "confusion_matrix": [
+      [
+        57,
+        2
+      ],
+      [
+        3,
+        50
+      ]
+    ],
+    "brier_score": 0.03508292411273098,
+    "positive_probability_mean": 0.9243379125903132,
+    "negative_probability_mean": 0.05535200126942689
+  },
+  "test_patient_val_threshold": {
+    "n": 94,
+    "n_classes": 2,
+    "auroc": 0.9741964689904934,
+    "macro_auprc": 0.9837368493151406,
+    "positive_class_auprc": 0.9837368493151406,
+    "accuracy": 0.9468085106382979,
+    "macro_f1": 0.9468024900962082,
+    "balanced_accuracy": 0.946808510638298,
+    "per_class": {
+      "0": {
+        "precision": 0.9375,
+        "recall": 0.9574468085106383,
+        "f1": 0.9473684210526315,
+        "support": 47
+      },
+      "1": {
+        "precision": 0.9565217391304348,
+        "recall": 0.9361702127659575,
+        "f1": 0.946236559139785,
+        "support": 47
+      }
+    },
+    "confusion_matrix": [
+      [
+        45,
+        2
+      ],
+      [
+        3,
+        44
+      ]
+    ],
+    "brier_score": 0.04037649280558559,
+    "positive_probability_mean": 0.9202451968980055,
+    "negative_probability_mean": 0.05589989178384425
+  },
+  "learning_history_path": null,
+  "mechanism": {
+    "available": false,
+    "source": "saved_training_history",
+    "test_intervention_performed": false,
+    "note": "No Validation HDF5 reread during Test evaluation; existing Validation predictions and training diagnostics are preserved."
+  }
+}

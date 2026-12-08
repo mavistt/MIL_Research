@@ -1,0 +1,1483 @@
+{
+  "dataset": "HER2_binary",
+  "model": "resa_v0",
+  "family": "v0",
+  "seed": 42,
+  "status": "formal_complete",
+  "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL-bcnb-her2-conch-v1/outputs/bcnb_her2_conch_v1/resa_v0/seed42/checkpoint_best.pt",
+  "checkpoint_sha256": "983df5a75182b46406b8d64c67698473f3ec8b42e7f219a5ea54dd1009c86816",
+  "model_root": "/data2/lyt/WSI-MIL-ReSA-MIL-bcnb-her2-conch-v1",
+  "config": {
+    "data": {
+      "task": "HER2_binary",
+      "manifest": "reports/datasets/bcnb_her2/bcnb_her2_conch_v1_manifest.csv",
+      "data_root": "data/bcnb_her2_conch_v1/loc_path_data"
+    },
+    "model": {
+      "name": "resa_v0",
+      "input_dim": 512,
+      "n_classes": 2,
+      "hidden_dim": 256,
+      "heads": 8,
+      "layers": 2,
+      "mlp_ratio": 4.0,
+      "dropout": 0.0,
+      "budget": 0.25,
+      "selection_temperature": 1.0
+    },
+    "training": {
+      "epochs": 30,
+      "learning_rate": 0.0001,
+      "weight_decay": 1e-05,
+      "early_stopping": true,
+      "early_stopping_patience": 8,
+      "device": "auto"
+    },
+    "protocol_inherited_from": "configs/experiments/revisitable_sparse_attention/rcc_resa.yaml"
+  },
+  "best_epoch": 2,
+  "val_loss": null,
+  "test_loss": 0.6087248157368067,
+  "threshold_from_validation": 0.1162727326154708,
+  "val_wsi": {
+    "n": 210,
+    "n_classes": 2,
+    "auroc": 0.7490191804707933,
+    "macro_auprc": 0.6018793518777794,
+    "positive_class_auprc": 0.6018793518777794,
+    "accuracy": 0.7047619047619048,
+    "macro_f1": 0.4134078212290503,
+    "balanced_accuracy": 0.5,
+    "per_class": {
+      "0": {
+        "precision": 0.7047619047619048,
+        "recall": 1.0,
+        "f1": 0.8268156424581006,
+        "support": 148
+      },
+      "1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 62
+      }
+    },
+    "confusion_matrix": [
+      [
+        148,
+        0
+      ],
+      [
+        62,
+        0
+      ]
+    ],
+    "brier_score": 0.22363219320226904,
+    "positive_probability_mean": 0.14855783823276714,
+    "negative_probability_mean": 0.10455503916317542
+  },
+  "val_patient": {
+    "n": 210,
+    "n_classes": 2,
+    "auroc": 0.7490191804707933,
+    "macro_auprc": 0.6018793518777794,
+    "positive_class_auprc": 0.6018793518777794,
+    "accuracy": 0.7047619047619048,
+    "macro_f1": 0.4134078212290503,
+    "balanced_accuracy": 0.5,
+    "per_class": {
+      "0": {
+        "precision": 0.7047619047619048,
+        "recall": 1.0,
+        "f1": 0.8268156424581006,
+        "support": 148
+      },
+      "1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 62
+      }
+    },
+    "confusion_matrix": [
+      [
+        148,
+        0
+      ],
+      [
+        62,
+        0
+      ]
+    ],
+    "brier_score": 0.22363219320226907,
+    "positive_probability_mean": 0.14855783823276714,
+    "negative_probability_mean": 0.10455503916317542
+  },
+  "test_wsi_default_0_5": {
+    "n": 218,
+    "n_classes": 2,
+    "auroc": 0.8067510548523207,
+    "macro_auprc": 0.5921009289134884,
+    "positive_class_auprc": 0.5921009289134884,
+    "accuracy": 0.7247706422018348,
+    "macro_f1": 0.42021276595744683,
+    "balanced_accuracy": 0.5,
+    "per_class": {
+      "0": {
+        "precision": 0.7247706422018348,
+        "recall": 1.0,
+        "f1": 0.8404255319148937,
+        "support": 158
+      },
+      "1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 60
+      }
+    },
+    "confusion_matrix": [
+      [
+        158,
+        0
+      ],
+      [
+        60,
+        0
+      ]
+    ],
+    "brier_score": 0.20645157591120253,
+    "positive_probability_mean": 0.15478013766308626,
+    "negative_probability_mean": 0.10483320632690116
+  },
+  "test_patient_default_0_5": {
+    "n": 218,
+    "n_classes": 2,
+    "auroc": 0.8067510548523207,
+    "macro_auprc": 0.5921009289134884,
+    "positive_class_auprc": 0.5921009289134884,
+    "accuracy": 0.7247706422018348,
+    "macro_f1": 0.42021276595744683,
+    "balanced_accuracy": 0.5,
+    "per_class": {
+      "0": {
+        "precision": 0.7247706422018348,
+        "recall": 1.0,
+        "f1": 0.8404255319148937,
+        "support": 158
+      },
+      "1": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 60
+      }
+    },
+    "confusion_matrix": [
+      [
+        158,
+        0
+      ],
+      [
+        60,
+        0
+      ]
+    ],
+    "brier_score": 0.20645157591120253,
+    "positive_probability_mean": 0.15478013766308626,
+    "negative_probability_mean": 0.10483320632690116
+  },
+  "test_wsi_val_threshold": {
+    "n": 218,
+    "n_classes": 2,
+    "auroc": 0.8067510548523207,
+    "macro_auprc": 0.5921009289134884,
+    "positive_class_auprc": 0.5921009289134884,
+    "accuracy": 0.7247706422018348,
+    "macro_f1": 0.6931306306306306,
+    "balanced_accuracy": 0.7274261603375527,
+    "per_class": {
+      "0": {
+        "precision": 0.8769230769230769,
+        "recall": 0.7215189873417721,
+        "f1": 0.7916666666666666,
+        "support": 158
+      },
+      "1": {
+        "precision": 0.5,
+        "recall": 0.7333333333333333,
+        "f1": 0.5945945945945946,
+        "support": 60
+      }
+    },
+    "confusion_matrix": [
+      [
+        114,
+        44
+      ],
+      [
+        16,
+        44
+      ]
+    ],
+    "brier_score": 0.20645157591120253,
+    "positive_probability_mean": 0.15478013766308626,
+    "negative_probability_mean": 0.10483320632690116
+  },
+  "test_patient_val_threshold": {
+    "n": 218,
+    "n_classes": 2,
+    "auroc": 0.8067510548523207,
+    "macro_auprc": 0.5921009289134884,
+    "positive_class_auprc": 0.5921009289134884,
+    "accuracy": 0.7247706422018348,
+    "macro_f1": 0.6931306306306306,
+    "balanced_accuracy": 0.7274261603375527,
+    "per_class": {
+      "0": {
+        "precision": 0.8769230769230769,
+        "recall": 0.7215189873417721,
+        "f1": 0.7916666666666666,
+        "support": 158
+      },
+      "1": {
+        "precision": 0.5,
+        "recall": 0.7333333333333333,
+        "f1": 0.5945945945945946,
+        "support": 60
+      }
+    },
+    "confusion_matrix": [
+      [
+        114,
+        44
+      ],
+      [
+        16,
+        44
+      ]
+    ],
+    "brier_score": 0.20645157591120253,
+    "positive_probability_mean": 0.15478013766308626,
+    "negative_probability_mean": 0.10483320632690116
+  },
+  "learning_history_path": "/data2/lyt/WSI-MIL-ReSA-MIL-bcnb-her2-conch-v1/outputs/bcnb_her2_conch_v1/resa_v0/seed42/history.json",
+  "learning_history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.5933076542935201,
+      "val_loss": 0.7457036680763676,
+      "val_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.7335440278988665,
+        "auprc_macro_ovr": 0.697872167123121,
+        "auprc_positive_class_ap": 0.5723687052701588,
+        "accuracy": 0.7047619047619048,
+        "balanced_accuracy": 0.5,
+        "macro_f1": 0.4134078212290503,
+        "per_class": {
+          "0": {
+            "precision": 0.7047619047619048,
+            "recall": 1.0,
+            "f1": 0.8268156424581006,
+            "support": 148
+          },
+          "1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            148,
+            0
+          ],
+          [
+            62,
+            0
+          ]
+        ]
+      },
+      "val_patient_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.7335440278988665,
+        "auprc_macro_ovr": 0.697872167123121,
+        "auprc_positive_class_ap": 0.5723687052701588,
+        "accuracy": 0.7047619047619048,
+        "balanced_accuracy": 0.5,
+        "macro_f1": 0.4134078212290503,
+        "per_class": {
+          "0": {
+            "precision": 0.7047619047619048,
+            "recall": 1.0,
+            "f1": 0.8268156424581006,
+            "support": 148
+          },
+          "1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            148,
+            0
+          ],
+          [
+            62,
+            0
+          ]
+        ]
+      },
+      "train_seconds": 69.63828755263239,
+      "scorer_diagnostics": {
+        "batches": 630,
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.004512087907642126,
+            "head_weight_grad_norms": [
+              0.0014528508763760328,
+              0.0009193198056891561,
+              0.0008604013128206134,
+              0.0007121740491129458,
+              0.0020256286952644587,
+              0.0015041029546409845,
+              0.00169966125395149,
+              0.002627010690048337
+            ],
+            "weight_parameter_change_norm": 0.0004499654460232705,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.003569012740626931,
+            "head_weight_grad_norms": [
+              0.0008418533252552152,
+              0.0010103426175191998,
+              0.0005348897539079189,
+              0.0021984251216053963,
+              0.0007613762281835079,
+              0.0020680285524576902,
+              0.00045757368206977844,
+              0.0009073883993551135
+            ],
+            "weight_parameter_change_norm": 0.0004157845687586814,
+            "weight_parameter_changed": true
+          }
+        ],
+        "max_weight_grad_norm_by_layer": [
+          0.16671274602413177,
+          0.07890130579471588
+        ],
+        "changed_batches_by_layer": [
+          630,
+          630
+        ]
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.5472179952240179,
+      "val_loss": 0.6629536512529566,
+      "val_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.7490191804707933,
+        "auprc_macro_ovr": 0.7208207193938486,
+        "auprc_positive_class_ap": 0.6018793518777794,
+        "accuracy": 0.7047619047619048,
+        "balanced_accuracy": 0.5,
+        "macro_f1": 0.4134078212290503,
+        "per_class": {
+          "0": {
+            "precision": 0.7047619047619048,
+            "recall": 1.0,
+            "f1": 0.8268156424581006,
+            "support": 148
+          },
+          "1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            148,
+            0
+          ],
+          [
+            62,
+            0
+          ]
+        ]
+      },
+      "val_patient_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.7490191804707933,
+        "auprc_macro_ovr": 0.7208207193938486,
+        "auprc_positive_class_ap": 0.6018793518777794,
+        "accuracy": 0.7047619047619048,
+        "balanced_accuracy": 0.5,
+        "macro_f1": 0.4134078212290503,
+        "per_class": {
+          "0": {
+            "precision": 0.7047619047619048,
+            "recall": 1.0,
+            "f1": 0.8268156424581006,
+            "support": 148
+          },
+          "1": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            148,
+            0
+          ],
+          [
+            62,
+            0
+          ]
+        ]
+      },
+      "train_seconds": 59.70118864066899,
+      "scorer_diagnostics": {
+        "batches": 630,
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.0016533731250092387,
+            "head_weight_grad_norms": [
+              0.00029808751423843205,
+              0.0014218940632417798,
+              0.0001230394991580397,
+              0.00010082213702844456,
+              0.0003785417356994003,
+              0.0006347922026179731,
+              0.00018600969633553177,
+              0.0001297897397307679
+            ],
+            "weight_parameter_change_norm": 0.00043355204979889095,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.0014443816617131233,
+            "head_weight_grad_norms": [
+              0.00035915221087634563,
+              0.00018552856636233628,
+              0.0005766326212324202,
+              0.0011034273775294423,
+              0.0003901016607414931,
+              0.0004010842530988157,
+              0.00019051731214858592,
+              0.00015305318811442703
+            ],
+            "weight_parameter_change_norm": 0.0003333002096042037,
+            "weight_parameter_changed": true
+          }
+        ],
+        "max_weight_grad_norm_by_layer": [
+          0.048581790179014206,
+          0.03879054635763168
+        ],
+        "changed_batches_by_layer": [
+          630,
+          630
+        ]
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.5192782713484669,
+      "val_loss": 0.6239725191944412,
+      "val_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.737794245858762,
+        "auprc_macro_ovr": 0.7057556843274784,
+        "auprc_positive_class_ap": 0.563349778470555,
+        "accuracy": 0.7095238095238096,
+        "balanced_accuracy": 0.5080645161290323,
+        "macro_f1": 0.4304388422035481,
+        "per_class": {
+          "0": {
+            "precision": 0.7081339712918661,
+            "recall": 1.0,
+            "f1": 0.8291316526610645,
+            "support": 148
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 0.016129032258064516,
+            "f1": 0.031746031746031744,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            148,
+            0
+          ],
+          [
+            61,
+            1
+          ]
+        ]
+      },
+      "val_patient_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.737794245858762,
+        "auprc_macro_ovr": 0.7057556843274784,
+        "auprc_positive_class_ap": 0.563349778470555,
+        "accuracy": 0.7095238095238096,
+        "balanced_accuracy": 0.5080645161290323,
+        "macro_f1": 0.4304388422035481,
+        "per_class": {
+          "0": {
+            "precision": 0.7081339712918661,
+            "recall": 1.0,
+            "f1": 0.8291316526610645,
+            "support": 148
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 0.016129032258064516,
+            "f1": 0.031746031746031744,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            148,
+            0
+          ],
+          [
+            61,
+            1
+          ]
+        ]
+      },
+      "train_seconds": 56.53424835950136,
+      "scorer_diagnostics": {
+        "batches": 630,
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.001191854476928711,
+            "head_weight_grad_norms": [
+              5.410084122559056e-05,
+              0.0005565658793784678,
+              7.310429646167904e-05,
+              0.00010762880992842838,
+              0.0003218752972315997,
+              0.0006276441854424775,
+              0.00040020226151682436,
+              0.0006581744528375566
+            ],
+            "weight_parameter_change_norm": 0.0010718757985159755,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.0021260816138237715,
+            "head_weight_grad_norms": [
+              0.00016817029973026365,
+              7.874021684983745e-05,
+              0.00041415143641643226,
+              0.002031183335930109,
+              0.00018904257740359753,
+              0.0002559610002208501,
+              0.0002776184119284153,
+              0.00010094440949615091
+            ],
+            "weight_parameter_change_norm": 0.001084019080735743,
+            "weight_parameter_changed": true
+          }
+        ],
+        "max_weight_grad_norm_by_layer": [
+          0.3217187225818634,
+          0.1899501085281372
+        ],
+        "changed_batches_by_layer": [
+          630,
+          630
+        ]
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.5170005583167372,
+      "val_loss": 0.5389264614764778,
+      "val_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.7329991281604186,
+        "auprc_macro_ovr": 0.7071937362466203,
+        "auprc_positive_class_ap": 0.5630915035497003,
+        "accuracy": 0.7428571428571429,
+        "balanced_accuracy": 0.6582388840453357,
+        "macro_f1": 0.6674486803519062,
+        "per_class": {
+          "0": {
+            "precision": 0.7901234567901234,
+            "recall": 0.8648648648648649,
+            "f1": 0.8258064516129032,
+            "support": 148
+          },
+          "1": {
+            "precision": 0.5833333333333334,
+            "recall": 0.45161290322580644,
+            "f1": 0.509090909090909,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            128,
+            20
+          ],
+          [
+            34,
+            28
+          ]
+        ]
+      },
+      "val_patient_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.7329991281604186,
+        "auprc_macro_ovr": 0.7071937362466203,
+        "auprc_positive_class_ap": 0.5630915035497003,
+        "accuracy": 0.7428571428571429,
+        "balanced_accuracy": 0.6582388840453357,
+        "macro_f1": 0.6674486803519062,
+        "per_class": {
+          "0": {
+            "precision": 0.7901234567901234,
+            "recall": 0.8648648648648649,
+            "f1": 0.8258064516129032,
+            "support": 148
+          },
+          "1": {
+            "precision": 0.5833333333333334,
+            "recall": 0.45161290322580644,
+            "f1": 0.509090909090909,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            128,
+            20
+          ],
+          [
+            34,
+            28
+          ]
+        ]
+      },
+      "train_seconds": 56.24073873460293,
+      "scorer_diagnostics": {
+        "batches": 630,
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.024148834869265556,
+            "head_weight_grad_norms": [
+              0.0019458862952888012,
+              0.008809177204966545,
+              0.006009459029883146,
+              0.0016680320259183645,
+              0.006026159040629864,
+              0.002860650885850191,
+              0.016927329823374748,
+              0.011482587084174156
+            ],
+            "weight_parameter_change_norm": 0.0023752516135573387,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.012932946905493736,
+            "head_weight_grad_norms": [
+              0.002409057691693306,
+              0.0013330503134056926,
+              0.0017628995701670647,
+              0.00726799201220274,
+              0.0017002966487780213,
+              0.009912789799273014,
+              0.0015127897495403886,
+              0.0005532251670956612
+            ],
+            "weight_parameter_change_norm": 0.0017834907630458474,
+            "weight_parameter_changed": true
+          }
+        ],
+        "max_weight_grad_norm_by_layer": [
+          1.1293519735336304,
+          0.25051188468933105
+        ],
+        "changed_batches_by_layer": [
+          630,
+          630
+        ]
+      }
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.48289051312058867,
+      "val_loss": 0.5498561097575085,
+      "val_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.722101133391456,
+        "auprc_macro_ovr": 0.6803889000162795,
+        "auprc_positive_class_ap": 0.5088468006567004,
+        "accuracy": 0.7285714285714285,
+        "balanced_accuracy": 0.6059285091543156,
+        "macro_f1": 0.6123076923076923,
+        "per_class": {
+          "0": {
+            "precision": 0.7570621468926554,
+            "recall": 0.9054054054054054,
+            "f1": 0.8246153846153846,
+            "support": 148
+          },
+          "1": {
+            "precision": 0.5757575757575758,
+            "recall": 0.3064516129032258,
+            "f1": 0.4,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            134,
+            14
+          ],
+          [
+            43,
+            19
+          ]
+        ]
+      },
+      "val_patient_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.722101133391456,
+        "auprc_macro_ovr": 0.6803889000162795,
+        "auprc_positive_class_ap": 0.5088468006567004,
+        "accuracy": 0.7285714285714285,
+        "balanced_accuracy": 0.6059285091543156,
+        "macro_f1": 0.6123076923076923,
+        "per_class": {
+          "0": {
+            "precision": 0.7570621468926554,
+            "recall": 0.9054054054054054,
+            "f1": 0.8246153846153846,
+            "support": 148
+          },
+          "1": {
+            "precision": 0.5757575757575758,
+            "recall": 0.3064516129032258,
+            "f1": 0.4,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            134,
+            14
+          ],
+          [
+            43,
+            19
+          ]
+        ]
+      },
+      "train_seconds": 58.36411378439516,
+      "scorer_diagnostics": {
+        "batches": 630,
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.013747117482125759,
+            "head_weight_grad_norms": [
+              0.0001664576557232067,
+              0.00629582442343235,
+              0.0011191481025889516,
+              0.00031308174948208034,
+              0.0014449843438342214,
+              0.00179587013553828,
+              0.001328492071479559,
+              0.011869693174958229
+            ],
+            "weight_parameter_change_norm": 0.0011154254898428917,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.0014633529353886843,
+            "head_weight_grad_norms": [
+              0.00040371145587414503,
+              0.00028008464141748846,
+              0.00027479196432977915,
+              0.0011023945407941937,
+              0.00031276323716156185,
+              0.00038405839586630464,
+              0.00037934206193313,
+              0.00046900424058549106
+            ],
+            "weight_parameter_change_norm": 0.0017324765212833881,
+            "weight_parameter_changed": true
+          }
+        ],
+        "max_weight_grad_norm_by_layer": [
+          3.406386613845825,
+          0.3276561200618744
+        ],
+        "changed_batches_by_layer": [
+          630,
+          630
+        ]
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.45673800591085595,
+      "val_loss": 0.5474808743667035,
+      "val_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.7179598953792502,
+        "auprc_macro_ovr": 0.6742809992979236,
+        "auprc_positive_class_ap": 0.4987029681392621,
+        "accuracy": 0.7238095238095238,
+        "balanced_accuracy": 0.6166085440278989,
+        "macro_f1": 0.6244913059563448,
+        "per_class": {
+          "0": {
+            "precision": 0.7647058823529411,
+            "recall": 0.8783783783783784,
+            "f1": 0.8176100628930818,
+            "support": 148
+          },
+          "1": {
+            "precision": 0.55,
+            "recall": 0.3548387096774194,
+            "f1": 0.43137254901960786,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            130,
+            18
+          ],
+          [
+            40,
+            22
+          ]
+        ]
+      },
+      "val_patient_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.7179598953792502,
+        "auprc_macro_ovr": 0.6742809992979236,
+        "auprc_positive_class_ap": 0.4987029681392621,
+        "accuracy": 0.7238095238095238,
+        "balanced_accuracy": 0.6166085440278989,
+        "macro_f1": 0.6244913059563448,
+        "per_class": {
+          "0": {
+            "precision": 0.7647058823529411,
+            "recall": 0.8783783783783784,
+            "f1": 0.8176100628930818,
+            "support": 148
+          },
+          "1": {
+            "precision": 0.55,
+            "recall": 0.3548387096774194,
+            "f1": 0.43137254901960786,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            130,
+            18
+          ],
+          [
+            40,
+            22
+          ]
+        ]
+      },
+      "train_seconds": 59.38092512637377,
+      "scorer_diagnostics": {
+        "batches": 630,
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.23510421812534332,
+            "head_weight_grad_norms": [
+              0.002013872843235731,
+              0.01873767375946045,
+              0.0037173880264163017,
+              0.012318230234086514,
+              0.13037177920341492,
+              0.0359039343893528,
+              0.15811806917190552,
+              0.10707969218492508
+            ],
+            "weight_parameter_change_norm": 0.0011777435429394245,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.02035273239016533,
+            "head_weight_grad_norms": [
+              0.00546488119289279,
+              0.002642108593136072,
+              0.0022044850047677755,
+              0.015267744660377502,
+              0.009396355599164963,
+              0.006689621601253748,
+              0.00041872088331729174,
+              0.0024912639055401087
+            ],
+            "weight_parameter_change_norm": 0.0005647112848237157,
+            "weight_parameter_changed": true
+          }
+        ],
+        "max_weight_grad_norm_by_layer": [
+          3.9547994136810303,
+          0.6784148812294006
+        ],
+        "changed_batches_by_layer": [
+          630,
+          630
+        ]
+      }
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.4381616800638204,
+      "val_loss": 0.6880746118707716,
+      "val_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.7198125544899739,
+        "auprc_macro_ovr": 0.6944585351746797,
+        "auprc_positive_class_ap": 0.53130163418169,
+        "accuracy": 0.7095238095238096,
+        "balanced_accuracy": 0.5080645161290323,
+        "macro_f1": 0.4304388422035481,
+        "per_class": {
+          "0": {
+            "precision": 0.7081339712918661,
+            "recall": 1.0,
+            "f1": 0.8291316526610645,
+            "support": 148
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 0.016129032258064516,
+            "f1": 0.031746031746031744,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            148,
+            0
+          ],
+          [
+            61,
+            1
+          ]
+        ]
+      },
+      "val_patient_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.7198125544899739,
+        "auprc_macro_ovr": 0.6944585351746797,
+        "auprc_positive_class_ap": 0.53130163418169,
+        "accuracy": 0.7095238095238096,
+        "balanced_accuracy": 0.5080645161290323,
+        "macro_f1": 0.4304388422035481,
+        "per_class": {
+          "0": {
+            "precision": 0.7081339712918661,
+            "recall": 1.0,
+            "f1": 0.8291316526610645,
+            "support": 148
+          },
+          "1": {
+            "precision": 1.0,
+            "recall": 0.016129032258064516,
+            "f1": 0.031746031746031744,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            148,
+            0
+          ],
+          [
+            61,
+            1
+          ]
+        ]
+      },
+      "train_seconds": 57.95329359173775,
+      "scorer_diagnostics": {
+        "batches": 630,
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.00027231310377828777,
+            "head_weight_grad_norms": [
+              1.9565795810194686e-06,
+              3.573383582988754e-05,
+              6.830720849393401e-06,
+              1.1376328075130004e-05,
+              3.661844311864115e-05,
+              4.6215664042392746e-05,
+              0.00026115524815395474,
+              3.191797804902308e-05
+            ],
+            "weight_parameter_change_norm": 0.001322653261013329,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.0005495328805409372,
+            "head_weight_grad_norms": [
+              1.105320370697882e-05,
+              1.2076801795046777e-05,
+              5.195000267121941e-05,
+              0.0005331406719051301,
+              0.0001150574316852726,
+              1.4772788745176513e-05,
+              3.4481188777135685e-05,
+              1.1626217201410327e-05
+            ],
+            "weight_parameter_change_norm": 0.000808973447419703,
+            "weight_parameter_changed": true
+          }
+        ],
+        "max_weight_grad_norm_by_layer": [
+          5.9007415771484375,
+          1.361018419265747
+        ],
+        "changed_batches_by_layer": [
+          630,
+          630
+        ]
+      }
+    },
+    {
+      "epoch": 8,
+      "train_loss": 0.4299419425475958,
+      "val_loss": 0.5696165309797617,
+      "val_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.7032476024411508,
+        "auprc_macro_ovr": 0.6599253701316081,
+        "auprc_positive_class_ap": 0.4721153368856523,
+        "accuracy": 0.6904761904761905,
+        "balanced_accuracy": 0.597646033129904,
+        "macro_f1": 0.6020292136796991,
+        "per_class": {
+          "0": {
+            "precision": 0.7577639751552795,
+            "recall": 0.8243243243243243,
+            "f1": 0.7896440129449838,
+            "support": 148
+          },
+          "1": {
+            "precision": 0.46938775510204084,
+            "recall": 0.3709677419354839,
+            "f1": 0.4144144144144144,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            122,
+            26
+          ],
+          [
+            39,
+            23
+          ]
+        ]
+      },
+      "val_patient_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.7032476024411508,
+        "auprc_macro_ovr": 0.6599253701316081,
+        "auprc_positive_class_ap": 0.4721153368856523,
+        "accuracy": 0.6904761904761905,
+        "balanced_accuracy": 0.597646033129904,
+        "macro_f1": 0.6020292136796991,
+        "per_class": {
+          "0": {
+            "precision": 0.7577639751552795,
+            "recall": 0.8243243243243243,
+            "f1": 0.7896440129449838,
+            "support": 148
+          },
+          "1": {
+            "precision": 0.46938775510204084,
+            "recall": 0.3709677419354839,
+            "f1": 0.4144144144144144,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            122,
+            26
+          ],
+          [
+            39,
+            23
+          ]
+        ]
+      },
+      "train_seconds": 60.290318506769836,
+      "scorer_diagnostics": {
+        "batches": 630,
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.1001017838716507,
+            "head_weight_grad_norms": [
+              0.00045358898933045566,
+              0.08580131083726883,
+              0.002740125171840191,
+              0.003513465402647853,
+              0.03202524408698082,
+              0.020215395838022232,
+              0.03025868348777294,
+              0.01698758639395237
+            ],
+            "weight_parameter_change_norm": 0.0005787417758256197,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.016941744834184647,
+            "head_weight_grad_norms": [
+              0.0009026305051520467,
+              0.0027773045003414154,
+              0.005442419089376926,
+              0.014303980395197868,
+              0.0021362847182899714,
+              0.006281242240220308,
+              0.00026530466857366264,
+              0.0004274152161087841
+            ],
+            "weight_parameter_change_norm": 0.0005431133322417736,
+            "weight_parameter_changed": true
+          }
+        ],
+        "max_weight_grad_norm_by_layer": [
+          5.8320159912109375,
+          2.994004249572754
+        ],
+        "changed_batches_by_layer": [
+          630,
+          630
+        ]
+      }
+    },
+    {
+      "epoch": 9,
+      "train_loss": 0.37642129166499855,
+      "val_loss": 0.7738673569218788,
+      "val_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.6988884045335658,
+        "auprc_macro_ovr": 0.6466881424251385,
+        "auprc_positive_class_ap": 0.4544355843617526,
+        "accuracy": 0.6857142857142857,
+        "balanced_accuracy": 0.5567785527462947,
+        "macro_f1": 0.5543981481481481,
+        "per_class": {
+          "0": {
+            "precision": 0.7329545454545454,
+            "recall": 0.8716216216216216,
+            "f1": 0.7962962962962963,
+            "support": 148
+          },
+          "1": {
+            "precision": 0.4411764705882353,
+            "recall": 0.24193548387096775,
+            "f1": 0.3125,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            129,
+            19
+          ],
+          [
+            47,
+            15
+          ]
+        ]
+      },
+      "val_patient_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.6988884045335658,
+        "auprc_macro_ovr": 0.6466881424251385,
+        "auprc_positive_class_ap": 0.4544355843617526,
+        "accuracy": 0.6857142857142857,
+        "balanced_accuracy": 0.5567785527462947,
+        "macro_f1": 0.5543981481481481,
+        "per_class": {
+          "0": {
+            "precision": 0.7329545454545454,
+            "recall": 0.8716216216216216,
+            "f1": 0.7962962962962963,
+            "support": 148
+          },
+          "1": {
+            "precision": 0.4411764705882353,
+            "recall": 0.24193548387096775,
+            "f1": 0.3125,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            129,
+            19
+          ],
+          [
+            47,
+            15
+          ]
+        ]
+      },
+      "train_seconds": 67.67244759015739,
+      "scorer_diagnostics": {
+        "batches": 630,
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.5837910771369934,
+            "head_weight_grad_norms": [
+              0.0019492333522066474,
+              0.06228836998343468,
+              0.08629108220338821,
+              0.0025015943683683872,
+              0.059343237429857254,
+              0.019293060526251793,
+              0.010190797969698906,
+              0.5705069899559021
+            ],
+            "weight_parameter_change_norm": 0.001067609991878271,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.02764774113893509,
+            "head_weight_grad_norms": [
+              0.0029153653886169195,
+              0.006606267765164375,
+              0.005787022411823273,
+              0.02023540437221527,
+              0.001475005061365664,
+              0.007446025498211384,
+              0.01452439185231924,
+              0.0008469360182061791
+            ],
+            "weight_parameter_change_norm": 0.0005421277019195259,
+            "weight_parameter_changed": true
+          }
+        ],
+        "max_weight_grad_norm_by_layer": [
+          7.859218120574951,
+          1.899499773979187
+        ],
+        "changed_batches_by_layer": [
+          630,
+          630
+        ]
+      }
+    },
+    {
+      "epoch": 10,
+      "train_loss": 0.3705123616966404,
+      "val_loss": 0.717371310215787,
+      "val_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.6489755884917175,
+        "auprc_macro_ovr": 0.6249167103679709,
+        "auprc_positive_class_ap": 0.4390087107119325,
+        "accuracy": 0.6857142857142857,
+        "balanced_accuracy": 0.6176983435047951,
+        "macro_f1": 0.6187699416877545,
+        "per_class": {
+          "0": {
+            "precision": 0.7733333333333333,
+            "recall": 0.7837837837837838,
+            "f1": 0.7785234899328859,
+            "support": 148
+          },
+          "1": {
+            "precision": 0.4666666666666667,
+            "recall": 0.45161290322580644,
+            "f1": 0.45901639344262296,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            116,
+            32
+          ],
+          [
+            34,
+            28
+          ]
+        ]
+      },
+      "val_patient_metrics": {
+        "n": 210,
+        "n_classes": 2,
+        "auroc_macro_ovr": 0.6489755884917175,
+        "auprc_macro_ovr": 0.6249167103679709,
+        "auprc_positive_class_ap": 0.4390087107119325,
+        "accuracy": 0.6857142857142857,
+        "balanced_accuracy": 0.6176983435047951,
+        "macro_f1": 0.6187699416877545,
+        "per_class": {
+          "0": {
+            "precision": 0.7733333333333333,
+            "recall": 0.7837837837837838,
+            "f1": 0.7785234899328859,
+            "support": 148
+          },
+          "1": {
+            "precision": 0.4666666666666667,
+            "recall": 0.45161290322580644,
+            "f1": 0.45901639344262296,
+            "support": 62
+          }
+        },
+        "confusion_matrix": [
+          [
+            116,
+            32
+          ],
+          [
+            34,
+            28
+          ]
+        ]
+      },
+      "train_seconds": 80.53010905627161,
+      "scorer_diagnostics": {
+        "batches": 630,
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.8240364193916321,
+            "head_weight_grad_norms": [
+              0.006300521548837423,
+              0.5931515693664551,
+              0.03474636748433113,
+              0.010755568742752075,
+              0.0359388031065464,
+              0.014304820448160172,
+              0.23678062856197357,
+              0.5179606676101685
+            ],
+            "weight_parameter_change_norm": 0.0009760155808180571,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.06428825110197067,
+            "head_weight_grad_norms": [
+              0.010462064296007156,
+              0.010092196986079216,
+              0.035419292747974396,
+              0.041645463556051254,
+              0.005278806202113628,
+              0.027568211778998375,
+              0.010061727836728096,
+              0.006609935779124498
+            ],
+            "weight_parameter_change_norm": 0.0012914183316752315,
+            "weight_parameter_changed": true
+          }
+        ],
+        "max_weight_grad_norm_by_layer": [
+          9.934393882751465,
+          9.06696605682373
+        ],
+        "changed_batches_by_layer": [
+          630,
+          630
+        ]
+      }
+    }
+  ],
+  "mechanism": {
+    "available": true,
+    "source": "saved_training_history",
+    "test_intervention_performed": false,
+    "note": "No Validation HDF5 reread during Test evaluation; existing Validation predictions and training diagnostics are preserved."
+  }
+}
