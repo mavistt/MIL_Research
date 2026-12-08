@@ -1,0 +1,33 @@
+experiment:
+  name: resa_v0_mechanism_validation_existing_checkpoint
+  mode: inference_only
+  branch: research/resa-mechanism-validation
+  test_access: forbidden
+  training: forbidden
+data:
+  task: NSCLC
+  split: val
+  manifest: reports/revisitable_sparse_attention/tcga_nsclc_patient_manifest.csv
+  feature_root: /data2/lyt/WSI-MIL-ReSA-MIL/data/external/uni2h_features
+model:
+  checkpoint: /data2/lyt/WSI-MIL-ReSA-MIL/outputs/revisitable_sparse_attention/phase2c_formal/resa25_seed0/checkpoint_best.pt
+  input_dim: 1536
+  hidden_dim: 256
+  heads: 8
+  layers: 2
+  trained_budget: 0.25
+interventions:
+  budgets: [0.25]
+  policies:
+    - learned_dynamic
+    - uniform_random_seed0
+    - uniform_random_seed1
+    - uniform_random_seed2
+    - learned_static
+    - no_revisit
+  frozen_input_scoring:
+    source: reports/revisitable_sparse_attention/ablation/mechanism_verification_v2/context_dependent_selection_summary.json
+    bases: [pre_mlp_features, pre_block1_features]
+  equal_attention_tokens: true
+  equal_attention_tensor_shape: true
+  note: Existing Phase 3B 25-percent rows are reused; no duplicate inference is launched.

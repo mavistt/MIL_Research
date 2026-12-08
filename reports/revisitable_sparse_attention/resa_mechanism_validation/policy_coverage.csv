@@ -1,0 +1,7 @@
+budget,policy,n_summary_rows,n_wsi,n_patient,attention_score_elements_mean,selected_tokens_total_mean,control
+0.25,learned_dynamic,1,207,192,225133198.2222222,50444.985507246376,Dynamic learned
+0.25,learned_static,1,207,192,225133198.2222222,50444.985507246376,Static
+0.25,no_revisit,1,207,192,225133198.2222222,50444.985507246376,Non-revisitable
+0.25,uniform_random_seed0,1,207,192,225133198.2222222,50444.985507246376,Random (seed 0; 5 replicates available)
+0.25,uniform_random_seed1,1,207,192,225133198.2222222,50444.985507246376,Random seed 1
+0.25,uniform_random_seed2,1,207,192,225133198.2222222,50444.985507246376,Random seed 2
