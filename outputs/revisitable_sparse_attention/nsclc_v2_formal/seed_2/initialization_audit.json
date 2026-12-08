@@ -1,0 +1,11 @@
+{
+  "source": "ReSAMilV0 -> synchronize_v0_v2_initialization",
+  "shared_parameter_count": 31,
+  "alpha_initialized_zero": true,
+  "beta_initialized_zero": true,
+  "v0_parameter_count": 1977858,
+  "v2_parameter_count": 1977874,
+  "history_conditioned_layers": [
+    1
+  ]
+}

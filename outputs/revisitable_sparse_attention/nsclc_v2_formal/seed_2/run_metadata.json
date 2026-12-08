@@ -1,0 +1,33 @@
+{
+  "model": "resa_v2_explicit_cross_layer_selection_history",
+  "task": "NSCLC",
+  "seed": 2,
+  "device": "cuda:0",
+  "gpu_name": "NVIDIA GeForce RTX 3090",
+  "gpu_total_memory_mb": 24124.19,
+  "epochs_completed": 9,
+  "best_epoch": 1,
+  "total_seconds": 4930.023501822725,
+  "peak_gpu_memory_mb": 2289.09,
+  "parameter_count_total": 1977874,
+  "parameter_count_v0_reference": 1977858,
+  "initialization_audit": {
+    "source": "ReSAMilV0 -> synchronize_v0_v2_initialization",
+    "shared_parameter_count": 31,
+    "alpha_initialized_zero": true,
+    "beta_initialized_zero": true,
+    "v0_parameter_count": 1977858,
+    "v2_parameter_count": 1977874,
+    "history_conditioned_layers": [
+      1
+    ]
+  },
+  "code_commit": "4aa3ced958fa36ce3698ce7e66bbd462b423ca42",
+  "config_sha256": "c241dc2937e75078a56890d44cc2595d03b295128a3460d70d081bf24a824f73",
+  "manifest_sha256": "4407027a847007e843a4d5410edc3cd151952a04ede5a62f367fbc13b4512b23",
+  "feature_root": "/data2/lyt/WSI-MIL-ReSA-MIL/data/external/uni2h_features",
+  "train_wsi_limit": 0,
+  "val_wsi_limit": 0,
+  "test_hdf5_access": "forbidden_and_not_performed",
+  "resumed_from": null
+}

@@ -1,0 +1,10 @@
+{'epoch': 1, 'train_loss': 0.302278007184947, 'val_loss': 0.18945526298130458, 'val_auroc': 0.9850788288288288, 'best_epoch': 1}
+{'epoch': 2, 'train_loss': 0.14376482948630637, 'val_loss': 0.16992465062394507, 'val_auroc': 0.9838588588588588, 'best_epoch': 1}
+{'epoch': 3, 'train_loss': 0.10039484151526534, 'val_loss': 0.1999479640535136, 'val_auroc': 0.9809496996996997, 'best_epoch': 1}
+{'epoch': 4, 'train_loss': 0.06766868079144144, 'val_loss': 0.2631027481785576, 'val_auroc': 0.9755067567567568, 'best_epoch': 1}
+{'epoch': 5, 'train_loss': 0.055015362602910074, 'val_loss': 0.38697662518308684, 'val_auroc': 0.9722691441441442, 'best_epoch': 1}
+{'epoch': 6, 'train_loss': 0.09533819554078261, 'val_loss': 0.18378088179219892, 'val_auroc': 0.9736298798798798, 'best_epoch': 1}
+{'epoch': 7, 'train_loss': 0.0346463400202363, 'val_loss': 0.24955465569553711, 'val_auroc': 0.9782282282282282, 'best_epoch': 1}
+{'epoch': 8, 'train_loss': 0.04248203170366921, 'val_loss': 0.24480776738609944, 'val_auroc': 0.9762575075075075, 'best_epoch': 1}
+{'epoch': 9, 'train_loss': 0.04829811013077449, 'val_loss': 0.2327495413775565, 'val_auroc': 0.9760698198198198, 'best_epoch': 1}
+completed=/data2/lyt/WSI-MIL-ReSA-MIL-v2-history/outputs/revisitable_sparse_attention/nsclc_v2_formal/seed_2
