@@ -1,6 +1,6 @@
 # BRACS ReSA low-budget training — interim summary
 
-Status: WAITING_FOR_GPU
+Status: RUNNING — Seed 42 Learned Dynamic
 
 This report belongs to branch `research/resa-low-budget-training`, based on
 `research/bracs-resa-mechanism-audit`. The experiment is restricted to BRACS
@@ -31,9 +31,12 @@ logits and Top-K indices under shared weights. Three-class cross-entropy,
 Layer-1/Layer-2 scorer gradients, parameter update, and strict checkpoint
 reload all passed. Validation and Test HDF5 files were not opened.
 
-Formal runs are waiting for GPU availability. The machine was checked without
-terminating or interfering with other users' processes; all visible GPUs were
-occupied at the last check. The shared HDF5 data are not copied.
+The machine was checked without terminating or interfering with other users'
+processes. The shared HDF5 data are not copied.
+
+Seed 42 Learned Dynamic has now started on shared physical GPU 4, selected with
+approximately 14.4 GB free and low contemporaneous utilization. The first
+complete WSI epoch is in progress; no OOM or non-finite error has appeared.
 
 Per-epoch CSV, predictions, checkpoints, and status JSON are written during a
 run, so an interim report remains inspectable before training finishes.

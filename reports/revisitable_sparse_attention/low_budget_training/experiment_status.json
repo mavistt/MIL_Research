@@ -1,5 +1,5 @@
 {
-  "status": "WAITING_FOR_GPU",
+  "status": "RUNNING",
   "branch": "research/resa-low-budget-training",
   "base_branch": "research/bracs-resa-mechanism-audit",
   "data_root": "/data2/lyt/WSI-MIL-ReSA-MIL/bracs-conch-v15/data/bracs_conch_v15/conch_v1_5/loc_path_data",
@@ -24,6 +24,6 @@
     {"policy": "static", "budget": 0.05, "seed": 123, "priority": "P1", "status": "PENDING"}
   ],
   "completed": [],
-  "running": null,
+  "running": {"policy": "learned_dynamic_independent", "budget": 0.05, "seed": 42, "physical_gpu": 4, "pid": 3611083, "status": "RUNNING"},
   "failed": []
 }
