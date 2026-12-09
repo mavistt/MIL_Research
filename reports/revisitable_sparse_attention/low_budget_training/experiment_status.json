@@ -1,11 +1,20 @@
 {
-  "status": "PREPARING",
+  "status": "WAITING_FOR_GPU",
   "branch": "research/resa-low-budget-training",
   "base_branch": "research/bracs-resa-mechanism-audit",
   "data_root": "/data2/lyt/WSI-MIL-ReSA-MIL/bracs-conch-v15/data/bracs_conch_v15/conch_v1_5/loc_path_data",
   "manifest": "/data2/lyt/WSI-MIL-ReSA-MIL-low-budget-training/reports/datasets/bracs_conch_v15/bracs_manifest.csv",
   "manifest_sha256": "0291b5d59f92d2f41dab69580f7832445f36cad3d2525554173555ba0411ce61",
   "test_access": "forbidden_and_not_performed",
+  "preflight": {
+    "status": "PASS",
+    "device": "cpu",
+    "slide_id": "BRACS_280",
+    "patches": 15287,
+    "learned_v0_equivalence": true,
+    "gradient_finite": true,
+    "checkpoint_strict_reload": true
+  },
   "queue": [
     {"policy": "learned_dynamic_independent", "budget": 0.05, "seed": 42, "priority": "P0", "status": "PENDING"},
     {"policy": "uniform_random", "budget": 0.05, "seed": 42, "priority": "P0", "status": "PENDING"},

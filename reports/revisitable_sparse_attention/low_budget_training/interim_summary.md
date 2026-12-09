@@ -1,6 +1,6 @@
 # BRACS ReSA low-budget training — interim summary
 
-Status: PREPARING
+Status: WAITING_FOR_GPU
 
 This report belongs to branch `research/resa-low-budget-training`, based on
 `research/bracs-resa-mechanism-audit`. The experiment is restricted to BRACS
@@ -25,9 +25,15 @@ will be started only if resources remain available. No other runs are planned.
 
 ## Current evidence
 
-Preflight and formal runs are pending GPU availability. The machine was checked
-without terminating or interfering with other users' processes; all visible
-GPUs were occupied at the last check. The shared HDF5 data are not copied.
+Preflight PASS: CPU loaded the complete Train WSI `BRACS_280` (15,287 patches)
+without truncation. Learned Ablation and the original V0 produced identical
+logits and Top-K indices under shared weights. Three-class cross-entropy,
+Layer-1/Layer-2 scorer gradients, parameter update, and strict checkpoint
+reload all passed. Validation and Test HDF5 files were not opened.
+
+Formal runs are waiting for GPU availability. The machine was checked without
+terminating or interfering with other users' processes; all visible GPUs were
+occupied at the last check. The shared HDF5 data are not copied.
 
 Per-epoch CSV, predictions, checkpoints, and status JSON are written during a
 run, so an interim report remains inspectable before training finishes.
