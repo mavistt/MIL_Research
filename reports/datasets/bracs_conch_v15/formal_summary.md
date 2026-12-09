@@ -1,7 +1,7 @@
 # BRACS CONCH v1.5 Formal Experiment Summary
 
 - Branch: `experiments/bracs-conch-v15`
-- Code commit at summary time: `9b548375b70fdeb71617a42691ceee5271ba3d39`
+- Code commit at summary time: `c60b43c8d74623101f8ca46d717fd5b3ea0fc157`
 - Feature revision: `a511289348760870f0bb2ac397fb4134b0b04e52`
 - HDF5: 547; input dimension: 768; classes: 3
 - Effective split: train 397, val 63, test 87
