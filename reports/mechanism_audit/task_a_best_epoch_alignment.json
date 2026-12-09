@@ -1,0 +1,122 @@
+[
+  {
+    "model": "abmil",
+    "seed": 42,
+    "best_auroc_epoch": 5,
+    "best_auroc": 0.8911240686750891,
+    "best_macro_f1_epoch": null,
+    "best_macro_f1": null,
+    "same_best_epoch": null,
+    "evidence": "missing_per_epoch_macro_f1_for_baseline"
+  },
+  {
+    "model": "abmil",
+    "seed": 123,
+    "best_auroc_epoch": 9,
+    "best_auroc": 0.9003563330093942,
+    "best_macro_f1_epoch": null,
+    "best_macro_f1": null,
+    "same_best_epoch": null,
+    "evidence": "missing_per_epoch_macro_f1_for_baseline"
+  },
+  {
+    "model": "clam_sb",
+    "seed": 42,
+    "best_auroc_epoch": 5,
+    "best_auroc": 0.9190260231076558,
+    "best_macro_f1_epoch": null,
+    "best_macro_f1": null,
+    "same_best_epoch": null,
+    "evidence": "missing_per_epoch_macro_f1_for_baseline"
+  },
+  {
+    "model": "clam_sb",
+    "seed": 123,
+    "best_auroc_epoch": 13,
+    "best_auroc": 0.9279127524025484,
+    "best_macro_f1_epoch": null,
+    "best_macro_f1": null,
+    "same_best_epoch": null,
+    "evidence": "missing_per_epoch_macro_f1_for_baseline"
+  },
+  {
+    "model": "dense_transformer",
+    "seed": 42,
+    "best_auroc_epoch": 4,
+    "best_auroc": 0.8787603930461073,
+    "best_macro_f1_epoch": 12,
+    "best_macro_f1": 0.6875420875420876,
+    "same_best_epoch": false,
+    "evidence": "per_epoch_validation_predictions_or_history"
+  },
+  {
+    "model": "dense_transformer",
+    "seed": 123,
+    "best_auroc_epoch": 9,
+    "best_auroc": 0.91320591728755,
+    "best_macro_f1_epoch": 5,
+    "best_macro_f1": 0.6762807436002051,
+    "same_best_epoch": false,
+    "evidence": "per_epoch_validation_predictions_or_history"
+  },
+  {
+    "model": "resa_v0",
+    "seed": 42,
+    "best_auroc_epoch": 8,
+    "best_auroc": 0.9154141021487959,
+    "best_macro_f1_epoch": 16,
+    "best_macro_f1": 0.7332914835739693,
+    "same_best_epoch": false,
+    "evidence": "per_epoch_validation_predictions_or_history"
+  },
+  {
+    "model": "resa_v0",
+    "seed": 123,
+    "best_auroc_epoch": 2,
+    "best_auroc": 0.9252564517870642,
+    "best_macro_f1_epoch": 5,
+    "best_macro_f1": 0.6862573099415205,
+    "same_best_epoch": false,
+    "evidence": "per_epoch_validation_predictions_or_history"
+  },
+  {
+    "model": "resa_v1",
+    "seed": 42,
+    "best_auroc_epoch": 16,
+    "best_auroc": 0.9250836842673577,
+    "best_macro_f1_epoch": 16,
+    "best_macro_f1": 0.766898878221791,
+    "same_best_epoch": true,
+    "evidence": "per_epoch_validation_predictions_or_history"
+  },
+  {
+    "model": "resa_v1",
+    "seed": 123,
+    "best_auroc_epoch": 3,
+    "best_auroc": 0.9158352229780801,
+    "best_macro_f1_epoch": 8,
+    "best_macro_f1": 0.6770672200213795,
+    "same_best_epoch": false,
+    "evidence": "per_epoch_validation_predictions_or_history"
+  },
+  {
+    "model": "resa_v2",
+    "seed": 42,
+    "best_auroc_epoch": 1,
+    "best_auroc": 0.9015009178274486,
+    "best_macro_f1_epoch": 5,
+    "best_macro_f1": 0.6514997170345218,
+    "same_best_epoch": false,
+    "evidence": "per_epoch_validation_predictions_or_history"
+  },
+  {
+    "model": "resa_v2",
+    "seed": 123,
+    "best_auroc_epoch": 2,
+    "best_auroc": 0.9119695497246517,
+    "best_macro_f1_epoch": 5,
+    "best_macro_f1": 0.667094017094017,
+    "same_best_epoch": false,
+    "evidence": "per_epoch_validation_predictions_or_history"
+  }
+]

@@ -1,0 +1,4477 @@
+{
+  "resa_v0_seed42": {
+    "status": "ok",
+    "scorer": [
+      {
+        "epoch": 1,
+        "max_weight_grad_norm_by_layer": [
+          0.026947228237986565,
+          0.011588496156036854
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 2.5678940801299177e-05,
+            "head_weight_grad_norms": [
+              4.511678525886964e-06,
+              1.3125434179528384e-06,
+              1.5871577488724142e-05,
+              2.7404457796365023e-06,
+              3.6628025554819033e-06,
+              4.741007160191657e-06,
+              1.840627010096796e-05,
+              1.7969125565286959e-06
+            ],
+            "weight_parameter_change_norm": 0.0007225220906548202,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 1.0730595022323541e-05,
+            "head_weight_grad_norms": [
+              9.638628171160235e-07,
+              5.695185336662689e-07,
+              8.031231118366122e-06,
+              2.1684033981728135e-06,
+              4.730896762339398e-06,
+              3.5293671771796653e-06,
+              2.215884933320922e-06,
+              2.2229880869417684e-06
+            ],
+            "weight_parameter_change_norm": 0.0009647838887758553,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 2,
+        "max_weight_grad_norm_by_layer": [
+          0.04210776090621948,
+          0.020808108150959015
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 1.3314909665496089e-05,
+            "head_weight_grad_norms": [
+              5.0436269702913705e-06,
+              1.3366318398766452e-06,
+              7.328654646698851e-06,
+              1.5739134369141539e-06,
+              1.8845017848434509e-06,
+              1.3501770581569872e-06,
+              9.328757187176961e-06,
+              1.214762733070529e-06
+            ],
+            "weight_parameter_change_norm": 0.0004894479061476886,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 6.569702691194834e-06,
+            "head_weight_grad_norms": [
+              2.259588654851541e-06,
+              4.740132908409578e-07,
+              6.482825369857892e-07,
+              1.1585760830712388e-06,
+              5.397744189394871e-07,
+              4.8519723350182176e-06,
+              1.92797597264871e-06,
+              2.918545987995458e-06
+            ],
+            "weight_parameter_change_norm": 0.0007587737636640668,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 3,
+        "max_weight_grad_norm_by_layer": [
+          0.13982421159744263,
+          0.04001271724700928
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 2.4720316105231177e-06,
+            "head_weight_grad_norms": [
+              1.200205588247627e-06,
+              1.3363748507799755e-07,
+              1.5825891068743658e-06,
+              3.081380270941736e-07,
+              1.3928226394455123e-07,
+              6.98967852486021e-08,
+              1.4200395526131615e-06,
+              1.1069863603552221e-07
+            ],
+            "weight_parameter_change_norm": 0.00043503695633262396,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 3.4870856779889436e-07,
+            "head_weight_grad_norms": [
+              1.7751862912973593e-07,
+              1.527196680228826e-08,
+              1.620781233668822e-07,
+              7.768918663941804e-08,
+              5.229222210800799e-08,
+              1.8183649785896705e-07,
+              8.04793458542008e-08,
+              1.2357473622159887e-07
+            ],
+            "weight_parameter_change_norm": 0.0006230333237908781,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 4,
+        "max_weight_grad_norm_by_layer": [
+          0.0637960359454155,
+          0.012095022015273571
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 1.1150420959893381e-06,
+            "head_weight_grad_norms": [
+              5.068412178843573e-07,
+              3.9282465991163917e-07,
+              6.534694421134191e-07,
+              3.5195924397157796e-07,
+              5.710279471493607e-10,
+              5.3694105162094274e-08,
+              1.8916311717021017e-07,
+              4.924996233057755e-07
+            ],
+            "weight_parameter_change_norm": 0.0008677792502567172,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 1.599378833816445e-06,
+            "head_weight_grad_norms": [
+              4.5543717419604945e-07,
+              4.0471626050475606e-08,
+              6.29615499292413e-07,
+              5.313870587997371e-07,
+              6.073830149944115e-07,
+              3.2926084259088384e-07,
+              1.0870631967918598e-06,
+              1.0550134277309553e-07
+            ],
+            "weight_parameter_change_norm": 0.0010797894792631269,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 5,
+        "max_weight_grad_norm_by_layer": [
+          0.06811009347438812,
+          0.03370323404669762
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.0008424458792433143,
+            "head_weight_grad_norms": [
+              0.00031329275225289166,
+              7.385063508991152e-05,
+              0.0005383377429097891,
+              8.653003897052258e-05,
+              2.086445931581693e-07,
+              8.182817509805318e-06,
+              0.0005543714505620301,
+              3.767150701605715e-05
+            ],
+            "weight_parameter_change_norm": 0.001183327636681497,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 3.127338277408853e-05,
+            "head_weight_grad_norms": [
+              4.668124802265083e-06,
+              3.3636674743320327e-06,
+              2.5631850803620182e-05,
+              6.548109467985341e-06,
+              2.7323360427544685e-06,
+              1.1062333214795217e-05,
+              1.9883643744833535e-06,
+              1.0547747478995007e-05
+            ],
+            "weight_parameter_change_norm": 0.0008911933400668204,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 6,
+        "max_weight_grad_norm_by_layer": [
+          0.0755755603313446,
+          0.022045733407139778
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.007967240177094936,
+            "head_weight_grad_norms": [
+              0.000666503154207021,
+              0.002035008743405342,
+              0.00017405414837412536,
+              0.0025975157041102648,
+              6.02385844103992e-05,
+              3.524933845255873e-06,
+              0.007186513859778643,
+              0.0006814904045313597
+            ],
+            "weight_parameter_change_norm": 0.0006830597412772477,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.00022432753758039325,
+            "head_weight_grad_norms": [
+              1.4609284335165285e-05,
+              8.68514121066255e-07,
+              0.0002187320205848664,
+              6.049979674571659e-06,
+              8.875789717421867e-06,
+              3.361540075275116e-05,
+              2.278792453580536e-05,
+              2.2367335986928083e-05
+            ],
+            "weight_parameter_change_norm": 0.0003646438417490572,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 7,
+        "max_weight_grad_norm_by_layer": [
+          0.19797790050506592,
+          0.014292532578110695
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 4.000176704721525e-05,
+            "head_weight_grad_norms": [
+              3.7761026305815903e-06,
+              3.083848423557356e-05,
+              1.78143000084674e-05,
+              3.0986986985226395e-06,
+              3.424560546250177e-08,
+              1.83590316282789e-07,
+              1.75387740455335e-05,
+              5.25161738096358e-07
+            ],
+            "weight_parameter_change_norm": 0.0013781713787466288,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 3.884596935677109e-06,
+            "head_weight_grad_norms": [
+              1.1924205409741262e-06,
+              2.702231256535015e-07,
+              2.5306806037406204e-06,
+              6.119246904745523e-07,
+              5.094461812404916e-07,
+              1.8301101363249472e-06,
+              1.2154442856626702e-06,
+              1.315395707024436e-06
+            ],
+            "weight_parameter_change_norm": 0.001490119262598455,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 8,
+        "max_weight_grad_norm_by_layer": [
+          0.17949573695659637,
+          0.11438091844320297
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.0009701612289063632,
+            "head_weight_grad_norms": [
+              6.910000229254365e-05,
+              0.00034369490458630025,
+              4.397404336486943e-05,
+              0.00042803975520655513,
+              4.811686449102126e-05,
+              1.1344250196998473e-06,
+              0.000787147379014641,
+              0.00010603086411720142
+            ],
+            "weight_parameter_change_norm": 0.0023930685129016638,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.00015823183639440686,
+            "head_weight_grad_norms": [
+              2.864950374714681e-06,
+              1.0963132126562414e-06,
+              0.00011714886204572394,
+              3.360308619448915e-05,
+              3.988440221291967e-05,
+              8.514738146914169e-05,
+              3.6510162317426875e-05,
+              1.0246332067254116e-06
+            ],
+            "weight_parameter_change_norm": 0.0010341902961954474,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 9,
+        "max_weight_grad_norm_by_layer": [
+          0.8201085329055786,
+          0.028077784925699234
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.0005755675374530256,
+            "head_weight_grad_norms": [
+              0.0001147495349869132,
+              0.00015362806152552366,
+              0.0005408445140346885,
+              1.877855720522348e-05,
+              1.918883208418265e-05,
+              1.7185737988256733e-06,
+              3.5636345273815095e-05,
+              1.5542999562967452e-06
+            ],
+            "weight_parameter_change_norm": 0.0008721488411538303,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 1.6548607163713314e-05,
+            "head_weight_grad_norms": [
+              5.743311703554355e-06,
+              2.426811818168062e-07,
+              1.115514987759525e-05,
+              4.924626409774646e-06,
+              2.042507730948273e-06,
+              8.679431630298495e-06,
+              2.6090692699654028e-06,
+              2.4105906959448475e-06
+            ],
+            "weight_parameter_change_norm": 0.0007274969830177724,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 10,
+        "max_weight_grad_norm_by_layer": [
+          0.7132648229598999,
+          0.16040641069412231
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.06821400672197342,
+            "head_weight_grad_norms": [
+              0.0006698946235701442,
+              0.010935659520328045,
+              0.0030007115565240383,
+              0.06694790720939636,
+              0.0002783383533824235,
+              2.503490350136417e-06,
+              0.003157178871333599,
+              0.005660521797835827
+            ],
+            "weight_parameter_change_norm": 0.0011420684168115258,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.001419402309693396,
+            "head_weight_grad_norms": [
+              9.617286559659988e-05,
+              1.710354808892589e-05,
+              0.0014141594292595983,
+              7.857743185013533e-06,
+              1.1167098818987142e-05,
+              6.726539140800014e-05,
+              5.077637069916818e-06,
+              2.402509744570125e-05
+            ],
+            "weight_parameter_change_norm": 0.0007751361699774861,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 11,
+        "max_weight_grad_norm_by_layer": [
+          2.7687697410583496,
+          0.505797803401947
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.5815756916999817,
+            "head_weight_grad_norms": [
+              0.0007315693073906004,
+              0.07401321828365326,
+              0.006811491679400206,
+              0.5764883160591125,
+              0.0005723065696656704,
+              5.485555902851047e-06,
+              0.016374781727790833,
+              0.009905972518026829
+            ],
+            "weight_parameter_change_norm": 0.0009989923564717174,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.505797803401947,
+            "head_weight_grad_norms": [
+              0.41281476616859436,
+              2.4312030291184783e-05,
+              0.2798751890659332,
+              0.001732479315251112,
+              0.00045253982534632087,
+              0.08415467292070389,
+              8.050290489336476e-05,
+              0.00016479803889524192
+            ],
+            "weight_parameter_change_norm": 0.005771866533905268,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 12,
+        "max_weight_grad_norm_by_layer": [
+          3.202876567840576,
+          0.2299347072839737
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 2.532376856834162e-05,
+            "head_weight_grad_norms": [
+              6.251291779335588e-06,
+              5.984277322568232e-06,
+              1.901807809190359e-05,
+              4.832788363273721e-06,
+              1.650408080422494e-06,
+              2.324672898623703e-08,
+              1.3354559996514581e-05,
+              5.396671554080967e-07
+            ],
+            "weight_parameter_change_norm": 0.0006927702343091369,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 1.8026454426944838e-06,
+            "head_weight_grad_norms": [
+              3.886564741151233e-07,
+              4.882490145519114e-08,
+              1.2460320704121841e-06,
+              1.687110824377669e-07,
+              1.536188136697092e-07,
+              1.1849108432215871e-06,
+              9.603277817404887e-08,
+              2.7964054538642813e-07
+            ],
+            "weight_parameter_change_norm": 0.0007060270290821791,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 13,
+        "max_weight_grad_norm_by_layer": [
+          4.789499282836914,
+          0.7585632801055908
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 1.4854596853256226,
+            "head_weight_grad_norms": [
+              0.08037674427032471,
+              0.520058274269104,
+              0.04296988248825073,
+              1.2975162267684937,
+              0.004395300056785345,
+              0.0001731166848912835,
+              0.4936949610710144,
+              0.02281520701944828
+            ],
+            "weight_parameter_change_norm": 0.00418792013078928,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.18801942467689514,
+            "head_weight_grad_norms": [
+              0.1856735348701477,
+              0.00010372947144787759,
+              0.018581165000796318,
+              0.013233985751867294,
+              0.004823114722967148,
+              0.018099552020430565,
+              0.0003207546833436936,
+              0.0022972947917878628
+            ],
+            "weight_parameter_change_norm": 0.005949461366981268,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 14,
+        "max_weight_grad_norm_by_layer": [
+          1.5213825702667236,
+          0.47262445092201233
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.09376661479473114,
+            "head_weight_grad_norms": [
+              0.00965289119631052,
+              0.021189991384744644,
+              0.0027420842088758945,
+              0.004168346524238586,
+              0.00017849134746938944,
+              4.12561021221336e-05,
+              0.09067393094301224,
+              0.00181507074739784
+            ],
+            "weight_parameter_change_norm": 0.002542703179642558,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.0046534063294529915,
+            "head_weight_grad_norms": [
+              0.0006080737803131342,
+              1.1905045539606363e-05,
+              0.003936324268579483,
+              0.00034162806696258485,
+              5.372400119085796e-05,
+              0.0023791566491127014,
+              9.299431440012995e-06,
+              9.785718430066481e-05
+            ],
+            "weight_parameter_change_norm": 0.0009338128147646785,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 15,
+        "max_weight_grad_norm_by_layer": [
+          4.2416911125183105,
+          0.5144541263580322
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.19489921629428864,
+            "head_weight_grad_norms": [
+              0.009265421889722347,
+              0.012031305581331253,
+              0.0035441431682556868,
+              0.05492321401834488,
+              5.1492726925062016e-05,
+              1.1981644547631731e-06,
+              0.18634863197803497,
+              0.0004070154682267457
+            ],
+            "weight_parameter_change_norm": 0.0005869749002158642,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.0004021945351269096,
+            "head_weight_grad_norms": [
+              0.00015351941692642868,
+              2.310670242877677e-05,
+              5.425523340818472e-05,
+              7.326065679080784e-05,
+              1.9548831915017217e-05,
+              1.3486303942045197e-05,
+              2.4691428279766114e-06,
+              0.0003588557301554829
+            ],
+            "weight_parameter_change_norm": 0.000421703647589311,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 16,
+        "max_weight_grad_norm_by_layer": [
+          2.051358938217163,
+          0.5769487619400024
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.0006125922664068639,
+            "head_weight_grad_norms": [
+              9.08730216906406e-05,
+              5.011092434870079e-05,
+              0.0002286414528498426,
+              9.777637023944408e-05,
+              6.53251918265596e-05,
+              3.503893367451383e-06,
+              0.0005460474058054388,
+              1.4684971574752126e-05
+            ],
+            "weight_parameter_change_norm": 0.000863417168147862,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.00021459370327647775,
+            "head_weight_grad_norms": [
+              0.00021241322974674404,
+              2.522843089991511e-07,
+              1.5972267647157423e-05,
+              1.057046483765589e-05,
+              3.3331214126519626e-06,
+              1.9051780327572487e-05,
+              1.2627540399989812e-06,
+              1.3729410966334399e-05
+            ],
+            "weight_parameter_change_norm": 0.00035452074371278286,
+            "weight_parameter_changed": true
+          }
+        ]
+      }
+    ]
+  },
+  "resa_v0_seed123": {
+    "status": "ok",
+    "scorer": [
+      {
+        "epoch": 1,
+        "max_weight_grad_norm_by_layer": [
+          0.009857572615146637,
+          0.008582080714404583
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.0005088054458610713,
+            "head_weight_grad_norms": [
+              0.0004971034359186888,
+              7.702119546593167e-06,
+              1.4860654118820094e-05,
+              5.4604544857284054e-05,
+              6.919528095750138e-05,
+              1.3928545740782283e-05,
+              7.632521374034695e-06,
+              5.889938256586902e-05
+            ],
+            "weight_parameter_change_norm": 0.0008039866806939244,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.000379017845261842,
+            "head_weight_grad_norms": [
+              3.186013054801151e-05,
+              0.00027723642415367067,
+              6.312883215287002e-06,
+              0.00025261961854994297,
+              1.6913692888920195e-05,
+              1.6210644389502704e-05,
+              3.6860627005808055e-05,
+              3.916701643902343e-06
+            ],
+            "weight_parameter_change_norm": 0.0006805539596825838,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 2,
+        "max_weight_grad_norm_by_layer": [
+          0.04145437851548195,
+          0.030452752485871315
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 2.4292157831951044e-06,
+            "head_weight_grad_norms": [
+              2.1110490706632845e-06,
+              1.2199674870316812e-07,
+              2.1026013996561232e-07,
+              1.1494086038510432e-06,
+              2.047198393029248e-07,
+              6.986971357036964e-08,
+              2.400658694057256e-08,
+              1.3023236533626914e-07
+            ],
+            "weight_parameter_change_norm": 0.0010272624203935266,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 2.0806210159207694e-06,
+            "head_weight_grad_norms": [
+              4.810934228771657e-07,
+              6.362887461364153e-07,
+              1.1055029602857758e-07,
+              1.5575071756757097e-06,
+              9.945174497261178e-07,
+              3.3422548995076795e-07,
+              2.55728224374252e-07,
+              2.9740590434812475e-07
+            ],
+            "weight_parameter_change_norm": 0.0009752587648108602,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 3,
+        "max_weight_grad_norm_by_layer": [
+          0.09723856300115585,
+          0.024718821048736572
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 3.5839850170305e-05,
+            "head_weight_grad_norms": [
+              2.3531049009761773e-05,
+              7.928433660708833e-06,
+              6.292030320764752e-06,
+              2.112393849529326e-05,
+              1.13671949293348e-05,
+              4.984920451533981e-06,
+              2.1871198896405986e-06,
+              4.823700692213606e-06
+            ],
+            "weight_parameter_change_norm": 0.0019355345284566283,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 1.1264296517765615e-05,
+            "head_weight_grad_norms": [
+              3.0689097911817953e-06,
+              9.473772479395848e-06,
+              1.3444308706311858e-06,
+              1.944800487763132e-06,
+              3.062660425712238e-06,
+              1.621699311726843e-06,
+              2.065870830847416e-06,
+              2.417941004750901e-06
+            ],
+            "weight_parameter_change_norm": 0.0005470191827043891,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 4,
+        "max_weight_grad_norm_by_layer": [
+          0.8579757213592529,
+          0.05711471661925316
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 2.9252767035359284e-06,
+            "head_weight_grad_norms": [
+              2.313617869731388e-06,
+              3.8339211982929555e-07,
+              5.4790806558457916e-08,
+              1.0803785244206665e-06,
+              5.847368811373599e-07,
+              3.377679433924641e-07,
+              9.85264847486178e-08,
+              1.192264221572259e-06
+            ],
+            "weight_parameter_change_norm": 0.0004388019733596593,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 9.151922313321847e-07,
+            "head_weight_grad_norms": [
+              1.7489810488768853e-07,
+              1.2532028392797656e-07,
+              6.242957510949054e-07,
+              2.2576732305878977e-07,
+              3.5975838841295626e-07,
+              2.1602170363621553e-07,
+              4.106411495286011e-07,
+              7.647649624686892e-08
+            ],
+            "weight_parameter_change_norm": 0.0002950005582533777,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 5,
+        "max_weight_grad_norm_by_layer": [
+          0.31992509961128235,
+          0.013126472942531109
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.02207200974225998,
+            "head_weight_grad_norms": [
+              0.016497021540999413,
+              8.571904618293047e-05,
+              0.0004412044945638627,
+              0.013436363078653812,
+              0.0008680394967086613,
+              0.000416705064708367,
+              0.00023458560463041067,
+              0.005770777817815542
+            ],
+            "weight_parameter_change_norm": 0.0017395602772012353,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.00386862363666296,
+            "head_weight_grad_norms": [
+              0.0023883709218353033,
+              0.0016588990110903978,
+              0.0015844106674194336,
+              0.0010296222753822803,
+              0.0010237834649160504,
+              0.0002922382263932377,
+              0.001343158888630569,
+              4.354446355137043e-05
+            ],
+            "weight_parameter_change_norm": 0.0015989700332283974,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 6,
+        "max_weight_grad_norm_by_layer": [
+          0.33022767305374146,
+          0.0195798110216856
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 2.9163984436308965e-06,
+            "head_weight_grad_norms": [
+              2.8337060484773247e-06,
+              2.4326695324816683e-07,
+              4.100561454833951e-07,
+              3.1942943223839393e-07,
+              9.625031083260183e-08,
+              7.238622146132911e-08,
+              2.976725888004239e-08,
+              3.615809873735998e-07
+            ],
+            "weight_parameter_change_norm": 0.0002507452154532075,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 2.7994465767733345e-07,
+            "head_weight_grad_norms": [
+              7.14392029976807e-08,
+              1.211524960353927e-07,
+              5.084669396637764e-08,
+              9.125820099598059e-08,
+              6.5877800992097946e-09,
+              1.109982292746281e-07,
+              7.642414345809811e-08,
+              1.7166659915801574e-07
+            ],
+            "weight_parameter_change_norm": 0.00025505945086479187,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 7,
+        "max_weight_grad_norm_by_layer": [
+          0.47746795415878296,
+          0.006733339745551348
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.00030617613811045885,
+            "head_weight_grad_norms": [
+              0.0002921585110016167,
+              9.941907137545059e-07,
+              2.810971454891842e-05,
+              1.6870467334229033e-06,
+              1.9787669316428946e-06,
+              6.640032097493531e-06,
+              1.3607926803160808e-06,
+              8.68525676196441e-05
+            ],
+            "weight_parameter_change_norm": 0.0013364378828555346,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 1.0378889783169143e-05,
+            "head_weight_grad_norms": [
+              1.9872184111591196e-06,
+              4.5373385546554346e-06,
+              1.4259562703955453e-06,
+              6.463812496804167e-06,
+              6.573901032425056e-07,
+              4.487353180593345e-06,
+              3.7170093492022716e-06,
+              2.232931592516252e-06
+            ],
+            "weight_parameter_change_norm": 0.0003673543396871537,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 8,
+        "max_weight_grad_norm_by_layer": [
+          0.7282135486602783,
+          0.023491142317652702
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.012965847738087177,
+            "head_weight_grad_norms": [
+              0.010353547520935535,
+              3.053270484087989e-05,
+              0.0013046952662989497,
+              0.0038569015450775623,
+              0.0007407974335364997,
+              0.0012702420353889465,
+              1.9641016478999518e-05,
+              0.006494283210486174
+            ],
+            "weight_parameter_change_norm": 0.0005266462685540318,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.0009086690843105316,
+            "head_weight_grad_norms": [
+              0.00029905608971603215,
+              0.0005592902307398617,
+              0.00030111600062809885,
+              0.0005188724026083946,
+              8.853386680129915e-05,
+              8.573369996156543e-05,
+              0.00021973832917865366,
+              8.155931027431507e-06
+            ],
+            "weight_parameter_change_norm": 0.0002697418094612658,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 9,
+        "max_weight_grad_norm_by_layer": [
+          0.30613332986831665,
+          0.022887585684657097
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 7.539268153777812e-06,
+            "head_weight_grad_norms": [
+              5.071120085631264e-06,
+              7.182339913924807e-07,
+              1.2920075960209942e-06,
+              8.991314075501577e-07,
+              8.974533898253867e-07,
+              9.904742910293862e-07,
+              5.340268671716331e-07,
+              5.104809133626986e-06
+            ],
+            "weight_parameter_change_norm": 0.0001676275860518217,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 3.1176891752693336e-06,
+            "head_weight_grad_norms": [
+              9.320628464593028e-07,
+              1.8472280771675287e-06,
+              1.3885218095310847e-06,
+              1.921385148762056e-07,
+              3.948219671201514e-07,
+              9.61197542892478e-07,
+              1.5294480135708e-06,
+              2.3470235532840888e-07
+            ],
+            "weight_parameter_change_norm": 0.00017764460062608123,
+            "weight_parameter_changed": true
+          }
+        ]
+      },
+      {
+        "epoch": 10,
+        "max_weight_grad_norm_by_layer": [
+          1.1105316877365112,
+          0.022224608808755875
+        ],
+        "changed_batches_by_layer": [
+          397,
+          397
+        ],
+        "last_batch": [
+          {
+            "layer": 0,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.12489714473485947,
+            "head_weight_grad_norms": [
+              0.050082165747880936,
+              2.2099544366938062e-05,
+              0.002337668091058731,
+              0.11314047873020172,
+              0.011148452758789062,
+              0.00033368318690918386,
+              2.4377313820878044e-05,
+              0.01266658678650856
+            ],
+            "weight_parameter_change_norm": 0.002164729405194521,
+            "weight_parameter_changed": true
+          },
+          {
+            "layer": 1,
+            "weight_grad_is_none": false,
+            "weight_grad_norm": 0.00011377981718396768,
+            "head_weight_grad_norms": [
+              3.6737990740220994e-05,
+              2.6052310204249807e-05,
+              4.177717710263096e-05,
+              5.5242879170691594e-05,
+              9.78749812929891e-06,
+              5.235942080616951e-05,
+              4.6374567318707705e-05,
+              3.365163138369098e-05
+            ],
+            "weight_parameter_change_norm": 0.0004336938727647066,
+            "weight_parameter_changed": true
+          }
+        ]
+      }
+    ]
+  },
+  "resa_v1_seed42": {
+    "status": "ok",
+    "selector": [
+      {
+        "epoch": 1,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 1.200208885165921e-06,
+            "grad_abs_sum": 1.5432556210726034e-06,
+            "parameter_change_norm": 0.0001668949262239039,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.26622866850812e-05,
+            "grad_abs_sum": 0.000845542992465198,
+            "parameter_change_norm": 0.0007534343167208135,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.5050592284969753e-06,
+            "grad_abs_sum": 4.844572686124593e-05,
+            "parameter_change_norm": 0.0014593057567253709,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.6093632666525082e-06,
+            "grad_abs_sum": 2.9255999834276736e-05,
+            "parameter_change_norm": 0.0014786790125072002,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 2.195164228169233e-08,
+            "grad_abs_sum": 3.2485942824678204e-08,
+            "parameter_change_norm": 0.00017516035586595535,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.665057243371848e-05,
+            "grad_abs_sum": 0.0004109755391255021,
+            "parameter_change_norm": 0.0008445148123428226,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.3291597156239732e-07,
+            "grad_abs_sum": 3.5325483622727916e-06,
+            "parameter_change_norm": 0.0014781536301597953,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 6.887947989753229e-08,
+            "grad_abs_sum": 2.159195446438389e-06,
+            "parameter_change_norm": 0.0015596328303217888,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 2,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 1.103202649233026e-07,
+            "grad_abs_sum": 1.5993505542155617e-07,
+            "parameter_change_norm": 9.508217044640332e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 7.70474798628129e-06,
+            "grad_abs_sum": 0.00024549561203457415,
+            "parameter_change_norm": 0.0004819431051146239,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 4.804195441465708e-07,
+            "grad_abs_sum": 1.0579745321592782e-05,
+            "parameter_change_norm": 0.000544791400898248,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.5307155365462677e-07,
+            "grad_abs_sum": 3.5077109714620747e-06,
+            "parameter_change_norm": 0.0005440935492515564,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 3.696474593084531e-08,
+            "grad_abs_sum": 5.048817186548149e-08,
+            "parameter_change_norm": 0.0001281144068343565,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 8.931311640480999e-06,
+            "grad_abs_sum": 0.0002453219494782388,
+            "parameter_change_norm": 0.0006045869085937738,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.1024043544693995e-07,
+            "grad_abs_sum": 2.2199096747499425e-06,
+            "parameter_change_norm": 0.0005913718487136066,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.211081865903907e-07,
+            "grad_abs_sum": 2.5816420929913875e-06,
+            "parameter_change_norm": 0.0005809051799587905,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 3,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 9.494524277897654e-09,
+            "grad_abs_sum": 1.6868034080630423e-08,
+            "parameter_change_norm": 6.801663403166458e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 5.6268095249834005e-06,
+            "grad_abs_sum": 0.00015247869305312634,
+            "parameter_change_norm": 0.0005765690584667027,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 4.6702226086381415e-08,
+            "grad_abs_sum": 1.1759168501157546e-06,
+            "parameter_change_norm": 0.0003063060576096177,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 6.269007712944585e-08,
+            "grad_abs_sum": 1.3673910643774434e-06,
+            "parameter_change_norm": 0.00025018875021487474,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 6.736944890839425e-10,
+            "grad_abs_sum": 6.964347987192809e-10,
+            "parameter_change_norm": 8.845459524309263e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 9.659640909376321e-07,
+            "grad_abs_sum": 3.044802724616602e-05,
+            "parameter_change_norm": 0.0005038490635342896,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 5.365495159281863e-09,
+            "grad_abs_sum": 7.703906135247962e-08,
+            "parameter_change_norm": 0.00025514521985314786,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.433570234217086e-09,
+            "grad_abs_sum": 4.639936435069103e-08,
+            "parameter_change_norm": 0.00020997370302211493,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 4,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 2.331623818463413e-07,
+            "grad_abs_sum": 3.2507432479178533e-07,
+            "parameter_change_norm": 5.174180114408955e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 7.100343736965442e-06,
+            "grad_abs_sum": 0.00021598549210466444,
+            "parameter_change_norm": 0.0007029426633380353,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 4.023382587092783e-07,
+            "grad_abs_sum": 7.223713510029484e-06,
+            "parameter_change_norm": 0.00036585397901944816,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.8901904986232694e-07,
+            "grad_abs_sum": 7.204390385595616e-06,
+            "parameter_change_norm": 0.00042403192492201924,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 1.6617108800076608e-09,
+            "grad_abs_sum": 1.8542717361569316e-09,
+            "parameter_change_norm": 5.6655608204891905e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 5.8499740589468274e-06,
+            "grad_abs_sum": 0.00016223089187406003,
+            "parameter_change_norm": 0.0008767260587774217,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 7.612329433470677e-09,
+            "grad_abs_sum": 1.4567807227194862e-07,
+            "parameter_change_norm": 0.00015302130486816168,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 5.679950021431068e-08,
+            "grad_abs_sum": 7.714700132055441e-07,
+            "parameter_change_norm": 0.0001358176814392209,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 5,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 4.74281441711355e-05,
+            "grad_abs_sum": 5.7832919992506504e-05,
+            "parameter_change_norm": 4.6872461098246276e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0016409559175372124,
+            "grad_abs_sum": 0.04011894762516022,
+            "parameter_change_norm": 0.001038302551023662,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 7.564378756796941e-05,
+            "grad_abs_sum": 0.0012560223694890738,
+            "parameter_change_norm": 0.0006075345445424318,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 9.597525058779866e-05,
+            "grad_abs_sum": 0.0014509247848764062,
+            "parameter_change_norm": 0.000688852509483695,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 1.0404210826209237e-07,
+            "grad_abs_sum": 1.0710770936839253e-07,
+            "parameter_change_norm": 3.776338780880906e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 5.206025889492594e-05,
+            "grad_abs_sum": 0.0013525430113077164,
+            "parameter_change_norm": 0.0007639647228643298,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.821812413207226e-07,
+            "grad_abs_sum": 5.409982350101927e-06,
+            "parameter_change_norm": 0.0004045633540954441,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.9800418133163475e-07,
+            "grad_abs_sum": 4.747837010654621e-06,
+            "parameter_change_norm": 0.00027200067415833473,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 6,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 0.00020613581000361592,
+            "grad_abs_sum": 0.00028336612740531564,
+            "parameter_change_norm": 3.069519152631983e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.00691490713506937,
+            "grad_abs_sum": 0.18353626132011414,
+            "parameter_change_norm": 0.0008045930881053209,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0003494837728794664,
+            "grad_abs_sum": 0.006707238033413887,
+            "parameter_change_norm": 0.00048363831592723727,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0004441513156052679,
+            "grad_abs_sum": 0.007622506469488144,
+            "parameter_change_norm": 0.0003726900613401085,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 2.8424754418665543e-05,
+            "grad_abs_sum": 2.8426586140994914e-05,
+            "parameter_change_norm": 2.5453984562773257e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.002222816925495863,
+            "grad_abs_sum": 0.05074852705001831,
+            "parameter_change_norm": 0.000498125096783042,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 5.740316191804595e-05,
+            "grad_abs_sum": 0.0007393209962174296,
+            "parameter_change_norm": 0.00016294904344249517,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 6.753530033165589e-05,
+            "grad_abs_sum": 0.0008246510988101363,
+            "parameter_change_norm": 0.00014993421791587025,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 7,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 5.236554443399655e-07,
+            "grad_abs_sum": 7.41724363706453e-07,
+            "parameter_change_norm": 2.4279717763420194e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.430731885600835e-05,
+            "grad_abs_sum": 0.0010184537386521697,
+            "parameter_change_norm": 0.001009301864542067,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.2949408301210497e-06,
+            "grad_abs_sum": 2.5029708922374994e-05,
+            "parameter_change_norm": 0.0004283257876522839,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 8.845998991091619e-07,
+            "grad_abs_sum": 1.6718309780117124e-05,
+            "parameter_change_norm": 0.0003045251069124788,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 1.2934194160152401e-08,
+            "grad_abs_sum": 1.2939060489713938e-08,
+            "parameter_change_norm": 3.057565845665522e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.970292371173855e-06,
+            "grad_abs_sum": 8.385343971895054e-05,
+            "parameter_change_norm": 0.0009651624714024365,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.9908200360750925e-08,
+            "grad_abs_sum": 3.8458500739579904e-07,
+            "parameter_change_norm": 0.0003510003734845668,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 6.855068335198666e-08,
+            "grad_abs_sum": 9.063987249646743e-07,
+            "parameter_change_norm": 0.00032656360417604446,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 8,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 9.949775267159566e-05,
+            "grad_abs_sum": 0.00011150818318128586,
+            "parameter_change_norm": 3.462348468019627e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.002642011735588312,
+            "grad_abs_sum": 0.06484593451023102,
+            "parameter_change_norm": 0.0009717138600535691,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.000127060993690975,
+            "grad_abs_sum": 0.0021692265290766954,
+            "parameter_change_norm": 0.000633607036434114,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0002020584070123732,
+            "grad_abs_sum": 0.0030879364348948,
+            "parameter_change_norm": 0.0005972368526272476,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 0.00012891012011095881,
+            "grad_abs_sum": 0.0001289112406084314,
+            "parameter_change_norm": 1.6335059626726434e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0012276791967451572,
+            "grad_abs_sum": 0.028580687940120697,
+            "parameter_change_norm": 0.0012107942020520568,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 9.994514402933419e-05,
+            "grad_abs_sum": 0.0013165604323148727,
+            "parameter_change_norm": 8.729226101422682e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.00010935811587842181,
+            "grad_abs_sum": 0.0013182354159653187,
+            "parameter_change_norm": 6.765918078599498e-05,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 9,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 6.484433470177464e-07,
+            "grad_abs_sum": 8.830460274111829e-07,
+            "parameter_change_norm": 2.282706554979086e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0005958369001746178,
+            "grad_abs_sum": 0.013625742867588997,
+            "parameter_change_norm": 0.0012320929672569036,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 8.28437532618409e-06,
+            "grad_abs_sum": 0.00016732970834709704,
+            "parameter_change_norm": 0.00043396305409260094,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.222765144528239e-06,
+            "grad_abs_sum": 6.03117878199555e-05,
+            "parameter_change_norm": 0.00031322994618676603,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 3.9185852074297145e-07,
+            "grad_abs_sum": 3.9186693356896285e-07,
+            "parameter_change_norm": 1.384413644700544e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.8668117010965943e-05,
+            "grad_abs_sum": 0.0007809539674781263,
+            "parameter_change_norm": 0.000729931693058461,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 6.864901820335945e-07,
+            "grad_abs_sum": 8.78435093909502e-06,
+            "parameter_change_norm": 1.859395888459403e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.1202220093764481e-06,
+            "grad_abs_sum": 1.4696602192998398e-05,
+            "parameter_change_norm": 1.4668714356957935e-05,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 10,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 0.0008289986872114241,
+            "grad_abs_sum": 0.0008370767463929951,
+            "parameter_change_norm": 1.9370121663087048e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.014006550423800945,
+            "grad_abs_sum": 0.31182754039764404,
+            "parameter_change_norm": 0.0011574382660910487,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0014541795244440436,
+            "grad_abs_sum": 0.019672513008117676,
+            "parameter_change_norm": 0.00030225401860661805,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0008651554817333817,
+            "grad_abs_sum": 0.011226187460124493,
+            "parameter_change_norm": 0.00013743834279011935,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 1.5935896954033524e-05,
+            "grad_abs_sum": 1.5935993360471912e-05,
+            "parameter_change_norm": 1.434767273167381e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0003147530369460583,
+            "grad_abs_sum": 0.008517667651176453,
+            "parameter_change_norm": 0.001331919920630753,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.3823789231537376e-05,
+            "grad_abs_sum": 0.00017720329924486578,
+            "parameter_change_norm": 0.00011869399895658717,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.4425253539229743e-05,
+            "grad_abs_sum": 0.0001687096810201183,
+            "parameter_change_norm": 0.00014661127352155745,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 11,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 0.002634376985952258,
+            "grad_abs_sum": 0.002723658224567771,
+            "parameter_change_norm": 1.4267872757045552e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.02708250842988491,
+            "grad_abs_sum": 0.6304832696914673,
+            "parameter_change_norm": 0.0004197118105366826,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.002694932045415044,
+            "grad_abs_sum": 0.04167458415031433,
+            "parameter_change_norm": 0.00016330652579199523,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.002102361060678959,
+            "grad_abs_sum": 0.030437791720032692,
+            "parameter_change_norm": 0.00010845553333638236,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 4.39491996075958e-05,
+            "grad_abs_sum": 4.3949294195044786e-05,
+            "parameter_change_norm": 1.0829615348484367e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0035663743037730455,
+            "grad_abs_sum": 0.06164225935935974,
+            "parameter_change_norm": 0.00018661736976355314,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 4.421489575179294e-05,
+            "grad_abs_sum": 0.0005713000427931547,
+            "parameter_change_norm": 5.612216227746103e-06,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 4.133186666877009e-05,
+            "grad_abs_sum": 0.00047043670201674104,
+            "parameter_change_norm": 6.1346840993792284e-06,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 12,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 4.336520476044825e-07,
+            "grad_abs_sum": 4.3730136667363695e-07,
+            "parameter_change_norm": 5.092088395031169e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.7948610548046418e-05,
+            "grad_abs_sum": 0.0003833380760625005,
+            "parameter_change_norm": 0.0007153378101065755,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 5.530325779545819e-07,
+            "grad_abs_sum": 7.702950824750587e-06,
+            "parameter_change_norm": 0.00039915929664857686,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 4.3673097138707817e-07,
+            "grad_abs_sum": 5.6824155763024464e-06,
+            "parameter_change_norm": 0.00034773469087667763,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 1.4401686598830565e-07,
+            "grad_abs_sum": 1.4401688019916037e-07,
+            "parameter_change_norm": 1.082012113329256e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.9886243737564655e-06,
+            "grad_abs_sum": 8.145972969941795e-05,
+            "parameter_change_norm": 0.0005942091811448336,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.1090907037214492e-07,
+            "grad_abs_sum": 1.4840868516330374e-06,
+            "parameter_change_norm": 0.00011637346324278042,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.2550535188893264e-07,
+            "grad_abs_sum": 1.6206121244977112e-06,
+            "parameter_change_norm": 0.00011532269127201289,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 13,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 0.004866627044975758,
+            "grad_abs_sum": 0.004908583126962185,
+            "parameter_change_norm": 3.621365067374427e-06,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.052119024097919464,
+            "grad_abs_sum": 1.2839469909667969,
+            "parameter_change_norm": 0.002639347454532981,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.005299085285514593,
+            "grad_abs_sum": 0.08082842081785202,
+            "parameter_change_norm": 0.00024577058502472937,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.004379976075142622,
+            "grad_abs_sum": 0.057341307401657104,
+            "parameter_change_norm": 0.0004985635750927031,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 0.0013431648258119822,
+            "grad_abs_sum": 0.0013431648258119822,
+            "parameter_change_norm": 8.582129339629319e-06,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.025744231417775154,
+            "grad_abs_sum": 0.6839455366134644,
+            "parameter_change_norm": 0.0038406725507229567,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0011854558251798153,
+            "grad_abs_sum": 0.015559626743197441,
+            "parameter_change_norm": 0.00020956889784429222,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0015221756184473634,
+            "grad_abs_sum": 0.018236128613352776,
+            "parameter_change_norm": 0.00021757223294116557,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 14,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 0.00963680725544691,
+            "grad_abs_sum": 0.009645975194871426,
+            "parameter_change_norm": 0.00014127788017503917,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.179948091506958,
+            "grad_abs_sum": 4.158501625061035,
+            "parameter_change_norm": 0.002604767680168152,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.009681753814220428,
+            "grad_abs_sum": 0.13566456735134125,
+            "parameter_change_norm": 0.0020480204839259386,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.009106090292334557,
+            "grad_abs_sum": 0.11787473410367966,
+            "parameter_change_norm": 0.002466687001287937,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 0.0014433246105909348,
+            "grad_abs_sum": 0.0014433246105909348,
+            "parameter_change_norm": 6.848460543551482e-06,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.04730955511331558,
+            "grad_abs_sum": 1.222877860069275,
+            "parameter_change_norm": 0.0016603026306256652,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0013091093860566616,
+            "grad_abs_sum": 0.017047010362148285,
+            "parameter_change_norm": 0.00011998278205282986,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0014079073444008827,
+            "grad_abs_sum": 0.015964597463607788,
+            "parameter_change_norm": 0.00011855763295898214,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 15,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 0.03309240937232971,
+            "grad_abs_sum": 0.03309280797839165,
+            "parameter_change_norm": 1.5384741345769726e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.30100128054618835,
+            "grad_abs_sum": 4.3497185707092285,
+            "parameter_change_norm": 0.0005861110403202474,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.03771589323878288,
+            "grad_abs_sum": 0.5074002742767334,
+            "parameter_change_norm": 0.0003586456587072462,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.03074866719543934,
+            "grad_abs_sum": 0.3826228082180023,
+            "parameter_change_norm": 0.00026967492885887623,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 5.055789188190829e-06,
+            "grad_abs_sum": 5.055789188190829e-06,
+            "parameter_change_norm": 2.8334043236100115e-06,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0015426723985001445,
+            "grad_abs_sum": 0.03848382085561752,
+            "parameter_change_norm": 0.00047590205213055015,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.0175596798944753e-05,
+            "grad_abs_sum": 0.00012694427277892828,
+            "parameter_change_norm": 3.2291325169353513e-06,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 5.536458047572523e-06,
+            "grad_abs_sum": 7.062085205689073e-05,
+            "parameter_change_norm": 3.72818658433971e-06,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 16,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 9.345103899249807e-05,
+            "grad_abs_sum": 9.483303438173607e-05,
+            "parameter_change_norm": 6.406402098946273e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0017938128439709544,
+            "grad_abs_sum": 0.03385068476200104,
+            "parameter_change_norm": 0.00120280752889812,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 9.17618308449164e-05,
+            "grad_abs_sum": 0.0012424937449395657,
+            "parameter_change_norm": 0.0010875114239752293,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 7.335792179219425e-05,
+            "grad_abs_sum": 0.0009473415557295084,
+            "parameter_change_norm": 0.0009373194188810885,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 1.2186792730517482e-07,
+            "grad_abs_sum": 1.2186792730517482e-07,
+            "parameter_change_norm": 1.4722592140969937e-06,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.939168734883424e-05,
+            "grad_abs_sum": 0.0008701352635398507,
+            "parameter_change_norm": 0.0008628719369880855,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.5197678610311414e-07,
+            "grad_abs_sum": 3.2237553568847943e-06,
+            "parameter_change_norm": 6.324883088382194e-06,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 6.105296961322892e-07,
+            "grad_abs_sum": 7.98195196693996e-06,
+            "parameter_change_norm": 6.108879915700527e-06,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 17,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 0.001104138558730483,
+            "grad_abs_sum": 0.0011305051157251,
+            "parameter_change_norm": 1.0710651622503065e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.011487163603305817,
+            "grad_abs_sum": 0.24876397848129272,
+            "parameter_change_norm": 0.0010919396299868822,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.001115549122914672,
+            "grad_abs_sum": 0.015092412941157818,
+            "parameter_change_norm": 0.0003332363849040121,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0009570917463861406,
+            "grad_abs_sum": 0.012378666549921036,
+            "parameter_change_norm": 0.00016865707584656775,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 7.982926035765558e-06,
+            "grad_abs_sum": 7.982926035765558e-06,
+            "parameter_change_norm": 6.430199732676556e-07,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0016552489250898361,
+            "grad_abs_sum": 0.04091011360287666,
+            "parameter_change_norm": 0.0004128307627979666,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.1771758181566838e-05,
+            "grad_abs_sum": 0.0001533381873741746,
+            "parameter_change_norm": 5.717532985727303e-06,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.596479160070885e-05,
+            "grad_abs_sum": 0.00019018951570615172,
+            "parameter_change_norm": 9.113052328757476e-06,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 18,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 1.9494149455567822e-05,
+            "grad_abs_sum": 2.0181198124191724e-05,
+            "parameter_change_norm": 7.718141205259599e-06,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0013909010449424386,
+            "grad_abs_sum": 0.030657781288027763,
+            "parameter_change_norm": 0.0011443644762039185,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.003616257046815e-05,
+            "grad_abs_sum": 0.0005049936007708311,
+            "parameter_change_norm": 0.00041566850268281996,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.0691371901193634e-05,
+            "grad_abs_sum": 0.0002980282879434526,
+            "parameter_change_norm": 7.088409620337188e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 6.081564151827479e-06,
+            "grad_abs_sum": 6.081564151827479e-06,
+            "parameter_change_norm": 2.1604255096008274e-07,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0014514672802761197,
+            "grad_abs_sum": 0.026241835206747055,
+            "parameter_change_norm": 0.00044667633483186364,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 6.933220447535859e-06,
+            "grad_abs_sum": 8.923390123527497e-05,
+            "parameter_change_norm": 4.774179160449421e-06,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 5.236147899267962e-06,
+            "grad_abs_sum": 6.465988553827628e-05,
+            "parameter_change_norm": 4.748316314362455e-06,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 19,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 1.4629397810494993e-05,
+            "grad_abs_sum": 1.771990537235979e-05,
+            "parameter_change_norm": 7.325486421905225e-06,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.002206844976171851,
+            "grad_abs_sum": 0.03144123777747154,
+            "parameter_change_norm": 0.0003852645168080926,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.0832597985863686e-05,
+            "grad_abs_sum": 0.0005200481973588467,
+            "parameter_change_norm": 0.0001003280995064415,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.7047670300817117e-05,
+            "grad_abs_sum": 0.0004744397010654211,
+            "parameter_change_norm": 4.082891246071085e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 6.144944819652665e-08,
+            "grad_abs_sum": 6.144944819652665e-08,
+            "parameter_change_norm": 6.007920916317744e-08,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.7204731193487532e-05,
+            "grad_abs_sum": 0.000353346491465345,
+            "parameter_change_norm": 0.0005469039315357804,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.0303385522547615e-07,
+            "grad_abs_sum": 1.3385972579271765e-06,
+            "parameter_change_norm": 5.365431206882931e-06,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.3845844648585626e-07,
+            "grad_abs_sum": 1.8125956557923928e-06,
+            "parameter_change_norm": 6.092416697356384e-06,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 20,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 3.838385509880027e-06,
+            "grad_abs_sum": 4.094023552170256e-06,
+            "parameter_change_norm": 9.980082722904626e-06,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.000500319991260767,
+            "grad_abs_sum": 0.009567087516188622,
+            "parameter_change_norm": 0.0009768125601112843,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 9.507572030997835e-06,
+            "grad_abs_sum": 0.00014015128544997424,
+            "parameter_change_norm": 0.00035263699828647077,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 4.25384769187076e-06,
+            "grad_abs_sum": 6.330019095912576e-05,
+            "parameter_change_norm": 0.00020629710343200713,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 3.8856398987263674e-07,
+            "grad_abs_sum": 3.8856398987263674e-07,
+            "parameter_change_norm": 2.741832759056706e-06,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.139227192150429e-05,
+            "grad_abs_sum": 0.0008056539809331298,
+            "parameter_change_norm": 0.00093938346253708,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 4.751569520067278e-07,
+            "grad_abs_sum": 6.112208211561665e-06,
+            "parameter_change_norm": 0.0001265055179828778,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.299234947462537e-07,
+            "grad_abs_sum": 4.003628873761045e-06,
+            "parameter_change_norm": 0.00010081542131956667,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 21,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 2.787771109069581e-06,
+            "grad_abs_sum": 2.7906128252652707e-06,
+            "parameter_change_norm": 6.7760074671241455e-06,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 4.408123277244158e-05,
+            "grad_abs_sum": 0.0008197682909667492,
+            "parameter_change_norm": 0.0009913963731378317,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 4.45743808086263e-06,
+            "grad_abs_sum": 5.7765893870964646e-05,
+            "parameter_change_norm": 0.00014008814468979836,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.86065619548026e-06,
+            "grad_abs_sum": 3.647772973636165e-05,
+            "parameter_change_norm": 7.35989524400793e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 4.724588720250722e-09,
+            "grad_abs_sum": 4.724588720250722e-09,
+            "parameter_change_norm": 8.196573730856471e-08,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.5525001799687743e-06,
+            "grad_abs_sum": 3.7086931115482e-05,
+            "parameter_change_norm": 0.0002382948441663757,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.843633157250224e-08,
+            "grad_abs_sum": 2.3855443487263983e-07,
+            "parameter_change_norm": 7.231284598674392e-06,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.0095982716507024e-08,
+            "grad_abs_sum": 1.3261535514175193e-07,
+            "parameter_change_norm": 2.0394327293615788e-05,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 22,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 0.02422250434756279,
+            "grad_abs_sum": 0.025597939267754555,
+            "parameter_change_norm": 2.4609909814898856e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.5634741187095642,
+            "grad_abs_sum": 11.551669120788574,
+            "parameter_change_norm": 0.0008957083337008953,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.02099033072590828,
+            "grad_abs_sum": 0.3365637958049774,
+            "parameter_change_norm": 0.0004197114903945476,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.023825211450457573,
+            "grad_abs_sum": 0.3414182662963867,
+            "parameter_change_norm": 0.0004823826311621815,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 7.857431228330825e-06,
+            "grad_abs_sum": 7.857431228330825e-06,
+            "parameter_change_norm": 7.451122385759845e-09,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.12425912171602249,
+            "grad_abs_sum": 2.0151052474975586,
+            "parameter_change_norm": 0.0008757181349210441,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.6345413314411417e-05,
+            "grad_abs_sum": 0.00021362357074394822,
+            "parameter_change_norm": 8.746438652451616e-06,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 9.207299626723398e-06,
+            "grad_abs_sum": 0.00011622100282693282,
+            "parameter_change_norm": 6.794823093514424e-06,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 23,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 0.002302345586940646,
+            "grad_abs_sum": 0.0023705889470875263,
+            "parameter_change_norm": 5.110845449962653e-06,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.025503475219011307,
+            "grad_abs_sum": 0.5346447229385376,
+            "parameter_change_norm": 0.0003074725391343236,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.002275068312883377,
+            "grad_abs_sum": 0.03381459414958954,
+            "parameter_change_norm": 0.00012864370364695787,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0022716268431395292,
+            "grad_abs_sum": 0.03183736652135849,
+            "parameter_change_norm": 6.92690591677092e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 3.318584447242756e-07,
+            "grad_abs_sum": 3.318584447242756e-07,
+            "parameter_change_norm": 2.726912498474121e-06,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0004613699857145548,
+            "grad_abs_sum": 0.009909095242619514,
+            "parameter_change_norm": 0.00025254188221879303,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.0305868727300549e-06,
+            "grad_abs_sum": 1.3264123481349088e-05,
+            "parameter_change_norm": 6.530765676870942e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.3373081009813177e-07,
+            "grad_abs_sum": 4.274047114449786e-06,
+            "parameter_change_norm": 5.081482231616974e-05,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 24,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 0.00014372079749591649,
+            "grad_abs_sum": 0.00014396218466572464,
+            "parameter_change_norm": 3.5601656236394774e-06,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0015484491595998406,
+            "grad_abs_sum": 0.03520456701517105,
+            "parameter_change_norm": 0.00020630784274544567,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.00012853917723987252,
+            "grad_abs_sum": 0.0017223467584699392,
+            "parameter_change_norm": 4.0639348299009725e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.00015480341971851885,
+            "grad_abs_sum": 0.0019473222782835364,
+            "parameter_change_norm": 3.002259836648591e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 1.9086425595560286e-07,
+            "grad_abs_sum": 1.9086425595560286e-07,
+            "parameter_change_norm": 1.4603137969970703e-06,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 6.933059921720996e-05,
+            "grad_abs_sum": 0.0018359094392508268,
+            "parameter_change_norm": 0.00014486181316897273,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.2474997624376556e-07,
+            "grad_abs_sum": 4.2221522562613245e-06,
+            "parameter_change_norm": 3.531305628712289e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.1169759090989828e-06,
+            "grad_abs_sum": 1.4820607248111628e-05,
+            "parameter_change_norm": 3.548304084688425e-05,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      }
+    ]
+  },
+  "resa_v1_seed123": {
+    "status": "ok",
+    "selector": [
+      {
+        "epoch": 1,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 6.147218664409593e-05,
+            "grad_abs_sum": 6.704516272293404e-05,
+            "parameter_change_norm": 0.0001609527098480612,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0006948314257897437,
+            "grad_abs_sum": 0.014874421991407871,
+            "parameter_change_norm": 0.0007696679094806314,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 7.71816776250489e-05,
+            "grad_abs_sum": 0.0012619332410395145,
+            "parameter_change_norm": 0.0013401530450209975,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 7.412603008560836e-05,
+            "grad_abs_sum": 0.001166597823612392,
+            "parameter_change_norm": 0.001470194198191166,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 1.2376498261801316e-06,
+            "grad_abs_sum": 1.4766902722840314e-06,
+            "parameter_change_norm": 0.00019555646576918662,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 5.274203795124777e-05,
+            "grad_abs_sum": 0.00136654288507998,
+            "parameter_change_norm": 0.0012409613700583577,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.8820911666116444e-06,
+            "grad_abs_sum": 5.037052324041724e-05,
+            "parameter_change_norm": 0.0017913130577653646,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.162609007427818e-06,
+            "grad_abs_sum": 3.743113120435737e-05,
+            "parameter_change_norm": 0.0018232424044981599,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 2,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 7.341834020735405e-07,
+            "grad_abs_sum": 7.599266496072232e-07,
+            "parameter_change_norm": 0.00011763363727368414,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 7.134250608942239e-06,
+            "grad_abs_sum": 0.00018781822291202843,
+            "parameter_change_norm": 0.001317767077125609,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 9.700755754238344e-07,
+            "grad_abs_sum": 1.4012249266670551e-05,
+            "parameter_change_norm": 0.0006004568422213197,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 7.135743658182037e-07,
+            "grad_abs_sum": 1.0051593562820926e-05,
+            "parameter_change_norm": 0.0006077439757063985,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 3.688276706270699e-08,
+            "grad_abs_sum": 4.786750551488694e-08,
+            "parameter_change_norm": 0.00013927757390774786,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 7.278580596903339e-06,
+            "grad_abs_sum": 0.0002146972983609885,
+            "parameter_change_norm": 0.0016111894510686398,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 9.309571424864771e-08,
+            "grad_abs_sum": 1.980290790015715e-06,
+            "parameter_change_norm": 0.0010931791039183736,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.2022850626181025e-07,
+            "grad_abs_sum": 2.2545796127815265e-06,
+            "parameter_change_norm": 0.001106421579606831,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 3,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 5.11584539708565e-06,
+            "grad_abs_sum": 5.79813240619842e-06,
+            "parameter_change_norm": 7.893570000305772e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 5.927629172219895e-05,
+            "grad_abs_sum": 0.001734839053824544,
+            "parameter_change_norm": 0.000910682778339833,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 6.834980467829155e-06,
+            "grad_abs_sum": 0.00011930403707083315,
+            "parameter_change_norm": 0.0005492501077242196,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 4.193512722849846e-06,
+            "grad_abs_sum": 7.118217763490975e-05,
+            "parameter_change_norm": 0.00031984475208446383,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 2.0624545626901636e-08,
+            "grad_abs_sum": 2.2301065882857074e-08,
+            "parameter_change_norm": 9.105355275096372e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 6.761475560779218e-06,
+            "grad_abs_sum": 0.0002267611853312701,
+            "parameter_change_norm": 0.0007560130907222629,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 6.092125204304466e-08,
+            "grad_abs_sum": 1.048808030645887e-06,
+            "parameter_change_norm": 0.00025407419889234006,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 8.816489582841314e-08,
+            "grad_abs_sum": 1.4142148074824945e-06,
+            "parameter_change_norm": 0.00023059606610331684,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 4,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 6.069736855351948e-07,
+            "grad_abs_sum": 6.429225436477282e-07,
+            "parameter_change_norm": 4.165647624176927e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.382572231203085e-06,
+            "grad_abs_sum": 8.10813216958195e-05,
+            "parameter_change_norm": 0.0004239286354277283,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 7.087174935804796e-07,
+            "grad_abs_sum": 1.0237069545837585e-05,
+            "parameter_change_norm": 0.00018581474432721734,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 4.4581918245967245e-07,
+            "grad_abs_sum": 6.355538062052801e-06,
+            "parameter_change_norm": 0.00013522390509024262,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 4.296869249298396e-10,
+            "grad_abs_sum": 4.3431094831625217e-10,
+            "parameter_change_norm": 5.570326538872905e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 6.623363333346788e-07,
+            "grad_abs_sum": 2.0313131244620308e-05,
+            "parameter_change_norm": 0.0004873337165918201,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.5313238172230967e-09,
+            "grad_abs_sum": 5.3723539394923137e-08,
+            "parameter_change_norm": 9.978149319067597e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 4.8507078354020905e-09,
+            "grad_abs_sum": 6.613688441348131e-08,
+            "parameter_change_norm": 8.815131877781823e-05,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 5,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 0.006444500293582678,
+            "grad_abs_sum": 0.007484605070203543,
+            "parameter_change_norm": 2.3926178982947022e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.03629876300692558,
+            "grad_abs_sum": 0.9725039601325989,
+            "parameter_change_norm": 0.0029251743108034134,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.00481284037232399,
+            "grad_abs_sum": 0.09035416692495346,
+            "parameter_change_norm": 0.0005561669822782278,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.004683434497565031,
+            "grad_abs_sum": 0.07971679419279099,
+            "parameter_change_norm": 0.00035631234641186893,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 4.8913043428910896e-05,
+            "grad_abs_sum": 4.8929119657259434e-05,
+            "parameter_change_norm": 4.301676744944416e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.006096655502915382,
+            "grad_abs_sum": 0.12725302577018738,
+            "parameter_change_norm": 0.0026515661738812923,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.00013096256589051336,
+            "grad_abs_sum": 0.0018078410066664219,
+            "parameter_change_norm": 0.0006827326724305749,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.00017393965390510857,
+            "grad_abs_sum": 0.0022795265540480614,
+            "parameter_change_norm": 0.0010186086874455214,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 6,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 3.058519837395579e-07,
+            "grad_abs_sum": 3.514331012866023e-07,
+            "parameter_change_norm": 2.7644155125017278e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.9302899545436958e-06,
+            "grad_abs_sum": 4.552302561933175e-05,
+            "parameter_change_norm": 0.0016044831136241555,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 4.2599813809829357e-07,
+            "grad_abs_sum": 6.382574611052405e-06,
+            "parameter_change_norm": 0.0006228122510947287,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.1603159439109731e-07,
+            "grad_abs_sum": 3.366641976754181e-06,
+            "parameter_change_norm": 0.0005501151317730546,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 7.35914870708676e-11,
+            "grad_abs_sum": 7.739169027853876e-11,
+            "parameter_change_norm": 2.094799856422469e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.5153735805361066e-07,
+            "grad_abs_sum": 8.161957339325454e-06,
+            "parameter_change_norm": 0.0003988762036897242,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.3464478410571985e-10,
+            "grad_abs_sum": 6.534577323691337e-09,
+            "parameter_change_norm": 5.037254959461279e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 9.186409966055464e-10,
+            "grad_abs_sum": 1.4652512092538927e-08,
+            "parameter_change_norm": 4.393382914713584e-05,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 7,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 4.919053753837943e-05,
+            "grad_abs_sum": 5.327610779204406e-05,
+            "parameter_change_norm": 2.163413228117861e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0002894707431551069,
+            "grad_abs_sum": 0.006646343506872654,
+            "parameter_change_norm": 0.0004723471065517515,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 5.62137174711097e-05,
+            "grad_abs_sum": 0.0009135756990872324,
+            "parameter_change_norm": 0.00036560604348778725,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.3841504773590714e-05,
+            "grad_abs_sum": 0.0005012767505832016,
+            "parameter_change_norm": 0.00032238056883215904,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 1.224825241230576e-09,
+            "grad_abs_sum": 1.2795920989461251e-09,
+            "parameter_change_norm": 1.917838199005928e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.0882341484830249e-05,
+            "grad_abs_sum": 0.00029637463740073144,
+            "parameter_change_norm": 0.00041916887857951224,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.039113849467867e-08,
+            "grad_abs_sum": 4.519362164501217e-07,
+            "parameter_change_norm": 5.459350722958334e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.4598158237788539e-08,
+            "grad_abs_sum": 2.1930411264747818e-07,
+            "parameter_change_norm": 4.3224648834438995e-05,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 8,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 0.01397243607789278,
+            "grad_abs_sum": 0.01737910509109497,
+            "parameter_change_norm": 4.000971239292994e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.056589167565107346,
+            "grad_abs_sum": 1.3419280052185059,
+            "parameter_change_norm": 0.0015112771652638912,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.00980313029140234,
+            "grad_abs_sum": 0.18440508842468262,
+            "parameter_change_norm": 0.000631736998911947,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.009908920153975487,
+            "grad_abs_sum": 0.17015334963798523,
+            "parameter_change_norm": 0.0005695151630789042,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 4.648115918826079e-06,
+            "grad_abs_sum": 4.681190603150753e-06,
+            "parameter_change_norm": 1.9757191694225185e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0019344940083101392,
+            "grad_abs_sum": 0.03777376562356949,
+            "parameter_change_norm": 0.0005405268748290837,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.9457645976217464e-05,
+            "grad_abs_sum": 0.0002671908005140722,
+            "parameter_change_norm": 8.469098247587681e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.6373538528569043e-05,
+            "grad_abs_sum": 0.00020990567281842232,
+            "parameter_change_norm": 7.678854308323935e-05,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 9,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 5.001852514396887e-07,
+            "grad_abs_sum": 7.222893145808484e-07,
+            "parameter_change_norm": 5.203139608056517e-06,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 9.431152648176067e-06,
+            "grad_abs_sum": 0.0002594239776954055,
+            "parameter_change_norm": 0.0003907008795067668,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.0374609473728924e-06,
+            "grad_abs_sum": 2.135062459274195e-05,
+            "parameter_change_norm": 0.00021004915470257401,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.953553857627412e-07,
+            "grad_abs_sum": 7.889640983194113e-06,
+            "parameter_change_norm": 0.00010892202408285812,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 1.1046322745400516e-09,
+            "grad_abs_sum": 1.278648964486706e-09,
+            "parameter_change_norm": 1.963343493116554e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.818477125605568e-06,
+            "grad_abs_sum": 0.00011575994722079486,
+            "parameter_change_norm": 0.0003900125448126346,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.4028484152106557e-08,
+            "grad_abs_sum": 2.30776024068291e-07,
+            "parameter_change_norm": 3.395685416762717e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.353506640100477e-08,
+            "grad_abs_sum": 2.0600656114311278e-07,
+            "parameter_change_norm": 3.0962619348429143e-05,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 10,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 0.009286731481552124,
+            "grad_abs_sum": 0.013085867278277874,
+            "parameter_change_norm": 1.2712350326182786e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.04007368162274361,
+            "grad_abs_sum": 0.8783445358276367,
+            "parameter_change_norm": 0.0009018665296025574,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.006999938748776913,
+            "grad_abs_sum": 0.13907507061958313,
+            "parameter_change_norm": 0.0008737113676033914,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.007107974030077457,
+            "grad_abs_sum": 0.12308554351329803,
+            "parameter_change_norm": 0.00016338957357220352,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 1.4575971363228746e-05,
+            "grad_abs_sum": 1.4995790479588322e-05,
+            "parameter_change_norm": 1.731055454001762e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0006832836079411209,
+            "grad_abs_sum": 0.013002920895814896,
+            "parameter_change_norm": 0.0007425692165270448,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.9997556339367293e-05,
+            "grad_abs_sum": 0.00040413648821413517,
+            "parameter_change_norm": 0.0004776320420205593,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.3064161723596044e-05,
+            "grad_abs_sum": 0.00029853289015591145,
+            "parameter_change_norm": 0.0005171200027689338,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      },
+      {
+        "epoch": 11,
+        "selector": {
+          "blocks.0.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 1.285402959183557e-05,
+            "grad_abs_sum": 2.0361525457701646e-05,
+            "parameter_change_norm": 2.4641089112265036e-05,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 5.0155558710685e-05,
+            "grad_abs_sum": 0.0013630527537316084,
+            "parameter_change_norm": 0.0005067837773822248,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.0193474736297503e-05,
+            "grad_abs_sum": 0.0002192317188018933,
+            "parameter_change_norm": 0.0003094148123636842,
+            "parameter_changed": true
+          },
+          "blocks.0.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 7.74395539338002e-06,
+            "grad_abs_sum": 0.0001523651008028537,
+            "parameter_change_norm": 0.00032093754271045327,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.interaction_scale": {
+            "grad_is_none": false,
+            "grad_norm": 8.615973001724342e-07,
+            "grad_abs_sum": 1.108748620026745e-06,
+            "parameter_change_norm": 2.137250885425601e-05,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 5.709055585612077e-06,
+            "grad_abs_sum": 0.00016060448251664639,
+            "parameter_change_norm": 0.0005189686780795455,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.patch_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 4.94043888465967e-07,
+            "grad_abs_sum": 7.799448212608695e-06,
+            "parameter_change_norm": 0.0002734283625613898,
+            "parameter_changed": true
+          },
+          "blocks.1.attn.global_interaction.weight": {
+            "grad_is_none": false,
+            "grad_norm": 4.2918057374663476e-07,
+            "grad_abs_sum": 6.789136477891589e-06,
+            "parameter_change_norm": 0.00025913462741300464,
+            "parameter_changed": true
+          }
+        },
+        "batch_count": 397
+      }
+    ]
+  },
+  "resa_v2_seed42": {
+    "status": "ok",
+    "scorer_gradient": [
+      {
+        "epoch": 1,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.7476611901656725e-05,
+            "grad_abs_sum": 0.0005344261880964041
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.104795930790715e-05,
+            "grad_abs_sum": 0.0006722253165207803
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 3.897556780430023e-06,
+            "grad_abs_sum": 8.902434274205007e-06
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 1.4748090961802518e-06,
+            "grad_abs_sum": 3.48622711499047e-06
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 9.383412361785304e-06,
+            "grad_abs_sum": 0.00028499605832621455
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 8.850267477100715e-06,
+            "grad_abs_sum": 0.00029261905001476407
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 1.577028115207213e-06,
+            "grad_abs_sum": 3.603312052291585e-06
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 5.426003895081521e-07,
+            "grad_abs_sum": 1.1975248526141513e-06
+          }
+        }
+      },
+      {
+        "epoch": 3,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.2249524843355175e-06,
+            "grad_abs_sum": 3.801635102718137e-05
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.324428637872188e-07,
+            "grad_abs_sum": 4.606263246387243e-06
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 1.2422042061643879e-08,
+            "grad_abs_sum": 3.3180786118691685e-08
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 5.692921245525895e-09,
+            "grad_abs_sum": 1.4528074743225261e-08
+          }
+        }
+      },
+      {
+        "epoch": 4,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.92651372749242e-06,
+            "grad_abs_sum": 0.0001177662707050331
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 2.8470394681789912e-06,
+            "grad_abs_sum": 9.524862980470061e-05
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 3.1787430998519994e-07,
+            "grad_abs_sum": 8.327210139214003e-07
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 6.706876831685804e-08,
+            "grad_abs_sum": 1.769243453964009e-07
+          }
+        }
+      },
+      {
+        "epoch": 5,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0032664944883435965,
+            "grad_abs_sum": 0.08765385299921036
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0004375418066047132,
+            "grad_abs_sum": 0.007262600120157003
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 2.663420127646532e-05,
+            "grad_abs_sum": 5.207012145547196e-05
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 1.773007511474134e-06,
+            "grad_abs_sum": 4.445261765795294e-06
+          }
+        }
+      },
+      {
+        "epoch": 6,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.007272351998835802,
+            "grad_abs_sum": 0.23525667190551758
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.00021188314713072032,
+            "grad_abs_sum": 0.0054291472770273685
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 2.9922886824351735e-05,
+            "grad_abs_sum": 5.984433664707467e-05
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 3.6139715575700393e-06,
+            "grad_abs_sum": 8.32420846563764e-06
+          }
+        }
+      },
+      {
+        "epoch": 7,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 5.267730375635438e-05,
+            "grad_abs_sum": 0.0015924867475405335
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.781395889745909e-06,
+            "grad_abs_sum": 0.0001209492766065523
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 5.287733415570983e-07,
+            "grad_abs_sum": 1.065946548806096e-06
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 1.7748095615388593e-07,
+            "grad_abs_sum": 3.29524596054398e-07
+          }
+        }
+      },
+      {
+        "epoch": 8,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.003997966647148132,
+            "grad_abs_sum": 0.13342133164405823
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0005709656397812068,
+            "grad_abs_sum": 0.018170520663261414
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 0.00010994061449309811,
+            "grad_abs_sum": 0.0002447023580316454
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 1.408734533470124e-05,
+            "grad_abs_sum": 3.237525015720166e-05
+          }
+        }
+      },
+      {
+        "epoch": 9,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0007079095812514424,
+            "grad_abs_sum": 0.01422361470758915
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.1907598895486444e-05,
+            "grad_abs_sum": 0.0008587200427427888
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 3.828145963780116e-06,
+            "grad_abs_sum": 8.576393156545237e-06
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 1.2774911510859965e-06,
+            "grad_abs_sum": 2.5609538170101587e-06
+          }
+        }
+      }
+    ],
+    "alpha": [
+      {
+        "epoch": 1,
+        "value": {
+          "blocks.1.attn.alpha": [
+            0.009174282662570477,
+            0.005541546270251274,
+            -0.00554144661873579,
+            0.01000872440636158,
+            0.0011325954692438245,
+            0.001973045989871025,
+            0.0023025330156087875,
+            -0.0025410603266209364
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "value": {
+          "blocks.1.attn.alpha": [
+            0.011272048577666283,
+            0.006722574587911367,
+            -0.004204593598842621,
+            0.010600900277495384,
+            0.004139704164117575,
+            0.004898104816675186,
+            0.002205648459494114,
+            -0.0003604922676458955
+          ]
+        }
+      },
+      {
+        "epoch": 3,
+        "value": {
+          "blocks.1.attn.alpha": [
+            0.00993877649307251,
+            0.004956883378326893,
+            -0.0024974639527499676,
+            0.010553344152867794,
+            0.003974098712205887,
+            0.0028864750638604164,
+            0.0029369997791945934,
+            -0.003129382384940982
+          ]
+        }
+      },
+      {
+        "epoch": 4,
+        "value": {
+          "blocks.1.attn.alpha": [
+            0.009136074222624302,
+            0.00411572540178895,
+            -0.0025914970319718122,
+            0.011097108945250511,
+            0.004374368581920862,
+            0.0021270466968417168,
+            0.002153974026441574,
+            -0.0030386720318347216
+          ]
+        }
+      },
+      {
+        "epoch": 5,
+        "value": {
+          "blocks.1.attn.alpha": [
+            0.008593574166297913,
+            0.0025482107885181904,
+            -0.0019202111288905144,
+            0.010510999709367752,
+            0.004134524613618851,
+            0.0009007449843920767,
+            0.0015061316080391407,
+            -0.0029673282988369465
+          ]
+        }
+      },
+      {
+        "epoch": 6,
+        "value": {
+          "blocks.1.attn.alpha": [
+            0.008046451956033707,
+            0.0020515478681772947,
+            -0.00215910654515028,
+            0.010731670074164867,
+            0.004924973007291555,
+            -0.00017438481154385954,
+            0.0015208185650408268,
+            -0.0032766249496489763
+          ]
+        }
+      },
+      {
+        "epoch": 7,
+        "value": {
+          "blocks.1.attn.alpha": [
+            0.008433084934949875,
+            0.002226299373432994,
+            -0.0028151478618383408,
+            0.011721196584403515,
+            0.004709944594651461,
+            -0.0002154293324565515,
+            0.0020093508064746857,
+            -0.0020876144990324974
+          ]
+        }
+      },
+      {
+        "epoch": 8,
+        "value": {
+          "blocks.1.attn.alpha": [
+            0.006849105469882488,
+            0.001655721920542419,
+            -0.0025396414566785097,
+            0.014941808767616749,
+            0.006931520067155361,
+            -0.0010911277495324612,
+            0.002474073553457856,
+            -0.0017180040013045073
+          ]
+        }
+      },
+      {
+        "epoch": 9,
+        "value": {
+          "blocks.1.attn.alpha": [
+            0.006801777519285679,
+            0.001726510003209114,
+            -0.003718883264809847,
+            0.015330733731389046,
+            0.011631889268755913,
+            -0.0012424830347299576,
+            0.0039217411540448666,
+            -0.0003881892771460116
+          ]
+        }
+      }
+    ],
+    "beta": [
+      {
+        "epoch": 1,
+        "value": {
+          "blocks.1.attn.beta": [
+            0.009132448583841324,
+            0.005880431272089481,
+            -0.00577947311103344,
+            0.008728399872779846,
+            0.0009465881157666445,
+            0.0021285233087837696,
+            0.0017510297475382686,
+            -0.0021528603974729776
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "value": {
+          "blocks.1.attn.beta": [
+            0.011440069414675236,
+            0.007445497438311577,
+            -0.007079292554408312,
+            0.00893236231058836,
+            0.002575283171609044,
+            0.00542980432510376,
+            0.0020732637494802475,
+            -0.000829508644528687
+          ]
+        }
+      },
+      {
+        "epoch": 3,
+        "value": {
+          "blocks.1.attn.beta": [
+            0.011115153320133686,
+            0.006619696971029043,
+            -0.004775362554937601,
+            0.00854894146323204,
+            0.001571420463733375,
+            0.004081030376255512,
+            0.003039183095097542,
+            -0.002341103507205844
+          ]
+        }
+      },
+      {
+        "epoch": 4,
+        "value": {
+          "blocks.1.attn.beta": [
+            0.010653520934283733,
+            0.006079234182834625,
+            -0.005594091955572367,
+            0.008422856219112873,
+            0.0024628802202641964,
+            0.003273606998845935,
+            0.0021447581239044666,
+            -0.0011092114727944136
+          ]
+        }
+      },
+      {
+        "epoch": 5,
+        "value": {
+          "blocks.1.attn.beta": [
+            0.01007185410708189,
+            0.004726060200482607,
+            -0.004140071105211973,
+            0.007344159763306379,
+            0.0020640152506530285,
+            0.002169813262298703,
+            0.0014560942072421312,
+            -0.0009845615131780505
+          ]
+        }
+      },
+      {
+        "epoch": 6,
+        "value": {
+          "blocks.1.attn.beta": [
+            0.009661905467510223,
+            0.0040247151628136635,
+            -0.005024563986808062,
+            0.006829555612057447,
+            0.004082529339939356,
+            0.0012556887231767178,
+            0.0012153687421232462,
+            -0.001630942802876234
+          ]
+        }
+      },
+      {
+        "epoch": 7,
+        "value": {
+          "blocks.1.attn.beta": [
+            0.009951455518603325,
+            0.004135012626647949,
+            -0.00588575005531311,
+            0.007783403154462576,
+            0.0052021867595613,
+            0.0010517706396058202,
+            0.001802514772862196,
+            0.0005762068904004991
+          ]
+        }
+      },
+      {
+        "epoch": 8,
+        "value": {
+          "blocks.1.attn.beta": [
+            0.00928159337490797,
+            0.004494886379688978,
+            -0.00677590211853385,
+            0.011332648806273937,
+            0.007781142368912697,
+            0.0012695018667727709,
+            0.002565648639574647,
+            -5.7600500440457836e-05
+          ]
+        }
+      },
+      {
+        "epoch": 9,
+        "value": {
+          "blocks.1.attn.beta": [
+            0.009852743707597256,
+            0.004935850854963064,
+            -0.007149282842874527,
+            0.01198978815227747,
+            0.012560778297483921,
+            0.0013130694860592484,
+            0.0044083623215556145,
+            0.0011852512834593654
+          ]
+        }
+      }
+    ]
+  },
+  "resa_v2_seed123": {
+    "status": "ok",
+    "scorer_gradient": [
+      {
+        "epoch": 1,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0004991633468307555,
+            "grad_abs_sum": 0.012836592271924019
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0002069340116577223,
+            "grad_abs_sum": 0.005545694846659899
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 8.243439879151992e-06,
+            "grad_abs_sum": 1.3609001143777277e-05
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 2.089376039293711e-06,
+            "grad_abs_sum": 4.165445716353133e-06
+          }
+        }
+      },
+      {
+        "epoch": 2,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 7.5339416980568785e-06,
+            "grad_abs_sum": 0.00018586471560411155
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 3.4952481655636802e-06,
+            "grad_abs_sum": 9.818309627007693e-05
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 2.0407544809586398e-07,
+            "grad_abs_sum": 4.112332590011647e-07
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 6.063907420639225e-08,
+            "grad_abs_sum": 1.192469056832124e-07
+          }
+        }
+      },
+      {
+        "epoch": 3,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 4.921212530462071e-05,
+            "grad_abs_sum": 0.0014335587620735168
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.5743915355415083e-05,
+            "grad_abs_sum": 0.00046384186134673655
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 2.0319228042353643e-06,
+            "grad_abs_sum": 3.2825532798597123e-06
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 4.3542681282815465e-07,
+            "grad_abs_sum": 8.354702458746033e-07
+          }
+        }
+      },
+      {
+        "epoch": 4,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 4.007224106317153e-06,
+            "grad_abs_sum": 0.00010409639799036086
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 7.425706485264527e-07,
+            "grad_abs_sum": 2.2011885448591784e-05
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 7.766777798678959e-08,
+            "grad_abs_sum": 1.583165669671871e-07
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 2.852065605907228e-08,
+            "grad_abs_sum": 5.184717366546465e-08
+          }
+        }
+      },
+      {
+        "epoch": 5,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.005781015381217003,
+            "grad_abs_sum": 0.1066109836101532
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0005849702865816653,
+            "grad_abs_sum": 0.014948892407119274
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 8.365692337974906e-05,
+            "grad_abs_sum": 0.0001425266673322767
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 1.6907972167246044e-05,
+            "grad_abs_sum": 2.9160511985537596e-05
+          }
+        }
+      },
+      {
+        "epoch": 6,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 5.532332579605281e-06,
+            "grad_abs_sum": 0.00011139379057567567
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 5.495846835401608e-07,
+            "grad_abs_sum": 1.6700812921044417e-05
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 3.8104236210756426e-08,
+            "grad_abs_sum": 8.982630816944948e-08
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 1.7017800502117097e-08,
+            "grad_abs_sum": 3.667189218958811e-08
+          }
+        }
+      },
+      {
+        "epoch": 7,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0001688081247266382,
+            "grad_abs_sum": 0.004044040106236935
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 7.558831839560298e-06,
+            "grad_abs_sum": 0.00025117219774983823
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 9.729194516694406e-07,
+            "grad_abs_sum": 2.0026282072649337e-06
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 2.894714441481483e-07,
+            "grad_abs_sum": 6.416607902792748e-07
+          }
+        }
+      },
+      {
+        "epoch": 8,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.02630971372127533,
+            "grad_abs_sum": 0.6608842015266418
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0016244694124907255,
+            "grad_abs_sum": 0.0521685890853405
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 0.00019226138829253614,
+            "grad_abs_sum": 0.00044310116209089756
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 5.6143526308005676e-05,
+            "grad_abs_sum": 0.00012654249439947307
+          }
+        }
+      },
+      {
+        "epoch": 9,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 7.319092401303351e-05,
+            "grad_abs_sum": 0.0009886057814583182
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 1.5112398159544682e-06,
+            "grad_abs_sum": 4.400862962938845e-05
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 1.4770512279937975e-07,
+            "grad_abs_sum": 3.0461268352155457e-07
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 6.662441620619575e-08,
+            "grad_abs_sum": 1.1173953140541926e-07
+          }
+        }
+      },
+      {
+        "epoch": 10,
+        "value": {
+          "blocks.0.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.06852284073829651,
+            "grad_abs_sum": 1.4734375476837158
+          },
+          "blocks.1.attn.scorer.weight": {
+            "grad_is_none": false,
+            "grad_norm": 0.0005980614223517478,
+            "grad_abs_sum": 0.013744596391916275
+          },
+          "blocks.1.attn.alpha": {
+            "grad_is_none": false,
+            "grad_norm": 0.00012827191676478833,
+            "grad_abs_sum": 0.00019995150796603411
+          },
+          "blocks.1.attn.beta": {
+            "grad_is_none": false,
+            "grad_norm": 2.30897367146099e-05,
+            "grad_abs_sum": 3.5838067560689524e-05
+          }
+        }
+      }
+    ],
+    "alpha": [
+      {
+        "epoch": 1,
+        "value": {
+          "blocks.1.attn.alpha": [
+            -0.0008404469699598849,
+            -0.0005744643858633935,
+            0.0004782834439538419,
+            -0.0018096771091222763,
+            -0.0008971233619377017,
+            -0.005593922454863787,
+            -0.006997710559517145,
+            0.00023682885512243956
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "value": {
+          "blocks.1.attn.alpha": [
+            -0.00023558315297123045,
+            0.0016009119572117925,
+            0.0006542318151332438,
+            -0.0032314113341271877,
+            -0.0007503290544264019,
+            -0.004205838777124882,
+            -0.009648100472986698,
+            0.0007414196734316647
+          ]
+        }
+      },
+      {
+        "epoch": 3,
+        "value": {
+          "blocks.1.attn.alpha": [
+            0.0003959536552429199,
+            8.517789683537558e-05,
+            0.0004337668069638312,
+            -0.0036308702547103167,
+            -0.0012887027114629745,
+            -0.003719438100233674,
+            -0.010272215120494366,
+            0.0007969128200784326
+          ]
+        }
+      },
+      {
+        "epoch": 4,
+        "value": {
+          "blocks.1.attn.alpha": [
+            0.00043459809967316687,
+            -0.0011128098703920841,
+            -0.0008986848988570273,
+            -0.003804875770583749,
+            -0.0013148640282452106,
+            -0.003152760909870267,
+            -0.010072981007397175,
+            0.0016763372113928199
+          ]
+        }
+      },
+      {
+        "epoch": 5,
+        "value": {
+          "blocks.1.attn.alpha": [
+            0.002108044922351837,
+            -0.0006883750320412219,
+            -0.0007629099418409169,
+            -0.0038905171677470207,
+            -0.001107537653297186,
+            -0.004323252942413092,
+            -0.010056140832602978,
+            0.0013915550662204623
+          ]
+        }
+      },
+      {
+        "epoch": 6,
+        "value": {
+          "blocks.1.attn.alpha": [
+            0.0008262358605861664,
+            -0.0017392236040905118,
+            -0.0015473481034860015,
+            -0.004055336117744446,
+            -0.0015752509934827685,
+            -0.0021338274236768484,
+            -0.01049923337996006,
+            -0.00026588657055981457
+          ]
+        }
+      },
+      {
+        "epoch": 7,
+        "value": {
+          "blocks.1.attn.alpha": [
+            0.0012551131658256054,
+            -0.0018548429943621159,
+            -0.0012083788169547915,
+            -0.0040803104639053345,
+            -0.0017134613590314984,
+            -0.002378140576183796,
+            -0.011424840427935123,
+            -0.00021189615654293448
+          ]
+        }
+      },
+      {
+        "epoch": 8,
+        "value": {
+          "blocks.1.attn.alpha": [
+            -0.00020991619385313243,
+            0.00023043699911795557,
+            0.0005037504015490413,
+            -0.0036953212693333626,
+            -0.0019171609310433269,
+            -0.0015007930342108011,
+            -0.01256190799176693,
+            -0.0016847103834152222
+          ]
+        }
+      },
+      {
+        "epoch": 9,
+        "value": {
+          "blocks.1.attn.alpha": [
+            0.0015162818599492311,
+            0.002778722206130624,
+            0.00011642766185104847,
+            -0.004818507470190525,
+            -0.0007152280304580927,
+            -0.0024940252769738436,
+            -0.009529163129627705,
+            -0.0008235690766014159
+          ]
+        }
+      },
+      {
+        "epoch": 10,
+        "value": {
+          "blocks.1.attn.alpha": [
+            0.004043416120111942,
+            0.0022183062974363565,
+            0.0007310634828172624,
+            -0.007577971089631319,
+            -0.001515644253231585,
+            -0.002217923291027546,
+            -0.00943687278777361,
+            0.002177592134103179
+          ]
+        }
+      }
+    ],
+    "beta": [
+      {
+        "epoch": 1,
+        "value": {
+          "blocks.1.attn.beta": [
+            -0.0017944092396646738,
+            -0.00042826015851460397,
+            0.00013822814798913896,
+            -0.002940327627584338,
+            -0.00061743677360937,
+            -0.005920026451349258,
+            -0.005685567855834961,
+            -2.1540441593970172e-05
+          ]
+        }
+      },
+      {
+        "epoch": 2,
+        "value": {
+          "blocks.1.attn.beta": [
+            -0.001504712039604783,
+            0.0012058439897373319,
+            -0.0007644440047442913,
+            -0.004021041560918093,
+            -0.0015404059085994959,
+            -0.005867465864866972,
+            -0.006697961129248142,
+            0.0007029837579466403
+          ]
+        }
+      },
+      {
+        "epoch": 3,
+        "value": {
+          "blocks.1.attn.beta": [
+            -0.00014566845493391156,
+            -0.00024203101929742843,
+            -0.0008262736955657601,
+            -0.005435180384665728,
+            -0.001662895199842751,
+            -0.004395041149109602,
+            -0.006674342323094606,
+            0.0014410075964406133
+          ]
+        }
+      },
+      {
+        "epoch": 4,
+        "value": {
+          "blocks.1.attn.beta": [
+            0.0016950677381828427,
+            -0.0009952638065442443,
+            -0.0010348818032070994,
+            -0.005161912180483341,
+            -0.0017077841330319643,
+            -0.0031869113445281982,
+            -0.004533490631729364,
+            0.0025530834682285786
+          ]
+        }
+      },
+      {
+        "epoch": 5,
+        "value": {
+          "blocks.1.attn.beta": [
+            0.005129581782966852,
+            -0.0003817848046310246,
+            -0.00021209788974374533,
+            -0.004573852755129337,
+            -0.0016759606078267097,
+            -0.003974593710154295,
+            -0.004864761605858803,
+            0.0028992812149226665
+          ]
+        }
+      },
+      {
+        "epoch": 6,
+        "value": {
+          "blocks.1.attn.beta": [
+            0.004020232241600752,
+            -0.0005944461445324123,
+            -0.0005896193906664848,
+            -0.0036759008653461933,
+            -0.0021823467686772346,
+            -0.002387881511822343,
+            -0.004547640215605497,
+            0.0020121431443840265
+          ]
+        }
+      },
+      {
+        "epoch": 7,
+        "value": {
+          "blocks.1.attn.beta": [
+            0.0045028873719275,
+            0.00027825715369544923,
+            8.318087930092588e-05,
+            -0.004056983627378941,
+            -0.0021708253771066666,
+            -0.002388162538409233,
+            -0.004242259543389082,
+            0.0021616225130856037
+          ]
+        }
+      },
+      {
+        "epoch": 8,
+        "value": {
+          "blocks.1.attn.beta": [
+            0.003472745418548584,
+            0.0028620439115911722,
+            0.0031085810624063015,
+            -0.004141721874475479,
+            -0.0023322992492467165,
+            -0.001934525091201067,
+            -0.0043728831224143505,
+            0.0015938227297738194
+          ]
+        }
+      },
+      {
+        "epoch": 9,
+        "value": {
+          "blocks.1.attn.beta": [
+            0.005261568818241358,
+            0.005501614883542061,
+            0.002392760245129466,
+            -0.005474455188959837,
+            -0.0020732581615448,
+            -0.0034506884403526783,
+            -0.0009451824589632452,
+            0.002818338805809617
+          ]
+        }
+      },
+      {
+        "epoch": 10,
+        "value": {
+          "blocks.1.attn.beta": [
+            0.007174014113843441,
+            0.005678160581737757,
+            0.003448259551078081,
+            -0.007299103308469057,
+            -0.0030043909791857004,
+            -0.002880894346162677,
+            0.0006855312385596335,
+            0.006491962820291519
+          ]
+        }
+      }
+    ]
+  }
+}

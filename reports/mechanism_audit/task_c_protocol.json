@@ -1,0 +1,56 @@
+[
+  {
+    "model": "resa_v1",
+    "seed": 42,
+    "split": "val_only",
+    "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL/bracs-conch-v15/outputs/formal/bracs_conch_v15/resa_v1/seed42/checkpoint_best.pt",
+    "modes": [
+      "original_cls",
+      "disable_layer2_cls",
+      "cross_wsi_cls_swap"
+    ],
+    "test_features_access": false,
+    "paired_wsi": true,
+    "note": "fixed checkpoint intervention; not a retrained strategy comparison"
+  },
+  {
+    "model": "resa_v1",
+    "seed": 123,
+    "split": "val_only",
+    "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL/bracs-conch-v15/outputs/formal/bracs_conch_v15/resa_v1/seed123/checkpoint_best.pt",
+    "modes": [
+      "original_cls",
+      "disable_layer2_cls",
+      "cross_wsi_cls_swap"
+    ],
+    "test_features_access": false,
+    "paired_wsi": true,
+    "note": "fixed checkpoint intervention; not a retrained strategy comparison"
+  },
+  {
+    "model": "resa_v2",
+    "seed": 42,
+    "split": "val_only",
+    "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL/bracs-conch-v15/outputs/formal/bracs_conch_v15/resa_v2/seed42/checkpoint_best.pt",
+    "modes": [
+      "original_history",
+      "disable_alpha_beta"
+    ],
+    "test_features_access": false,
+    "paired_wsi": true,
+    "note": "fixed checkpoint intervention; not a retrained strategy comparison"
+  },
+  {
+    "model": "resa_v2",
+    "seed": 123,
+    "split": "val_only",
+    "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL/bracs-conch-v15/outputs/formal/bracs_conch_v15/resa_v2/seed123/checkpoint_best.pt",
+    "modes": [
+      "original_history",
+      "disable_alpha_beta"
+    ],
+    "test_features_access": false,
+    "paired_wsi": true,
+    "note": "fixed checkpoint intervention; not a retrained strategy comparison"
+  }
+]

@@ -1,0 +1,17 @@
+{
+  "classification": {
+    "parameter_learning": "SUPPORTED",
+    "selection_changes": "SUPPORTED",
+    "selection_prediction_effect": "PARTIALLY_SUPPORTED",
+    "positive_performance_contribution": "NOT_SUPPORTED",
+    "v1_cls_conditioning_path_active": "SUPPORTED",
+    "v1_positive_performance_contribution": "NOT_SUPPORTED",
+    "v2_history_path_active": "SUPPORTED",
+    "v2_positive_performance_contribution": "NOT_SUPPORTED",
+    "retrained_causal_mechanism_claim": "INSUFFICIENT_EVIDENCE"
+  },
+  "task_a_rows": 2313,
+  "task_b_rows": 12,
+  "task_c_rows": 10,
+  "report": "reports/mechanism_audit/mechanism_audit_report.md"
+}
