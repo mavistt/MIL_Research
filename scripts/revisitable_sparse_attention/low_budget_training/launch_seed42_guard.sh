@@ -14,7 +14,11 @@ if [ -e "$OUTPUT/experiment_status.json" ]; then
 fi
 
 while true; do
-  GPU=$(nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader,nounits | awk -F, '{gsub(/ /,"",$1); gsub(/ /,"",$2); gsub(/ /,"",$3); if ($2 < 1000 && $3 < 5) {print $1; exit}}')
+  # Shared-GPU gate: leave a conservative 12 GB of total free capacity and
+  # only use a card whose current utilization is below 35%. This permits the
+  # user's low-budget run to progress without killing or taking over another
+  # user's active process.
+  GPU=$(nvidia-smi --query-gpu=index,memory.used,utilization.gpu --format=csv,noheader,nounits | awk -F, '{gsub(/ /,"",$1); gsub(/ /,"",$2); gsub(/ /,"",$3); if ($2 < 12000 && $3 < 35) {print $1; exit}}')
   if [ -n "$GPU" ]; then
     echo "launching learned seed42 on physical GPU $GPU"
     cd "$ROOT"
