@@ -1,0 +1,72 @@
+{
+  "duplicate_label_slide_ids": [],
+  "duplicate_patient_ids": 358,
+  "expected_feature_dim_values": [
+    "768.0"
+  ],
+  "expected_magnification_values": [
+    "20x"
+  ],
+  "expected_patch_size_px_values": [
+    "256.0"
+  ],
+  "extra_feature_ids": [],
+  "feature_metadata_bracs_rows": 547,
+  "feature_metadata_sha256": "eec3c5081b8f2bceb8f431a88783b16e16a2c1b2a424f818753d79cc2a6aae99",
+  "feature_revision": "a511289348760870f0bb2ac397fb4134b0b04e52",
+  "feature_unique_slide_ids": 547,
+  "label_rows": 547,
+  "label_source": "public mirror of official BRACS summary workbook",
+  "label_source_sha256": "9622108cf2bbf05b997e03611587ef35e29a658b13afc22f248240c5eb854edf",
+  "label_source_url": "https://raw.githubusercontent.com/AtlasAnalyticsLab/GatedSRP/main/data/labels/bracs/BRACS.xlsx",
+  "label_unique_slide_ids": 547,
+  "labels": {
+    "ADH": 48,
+    "DCIS": 61,
+    "FEA": 41,
+    "IC": 132,
+    "N": 44,
+    "PB": 147,
+    "UDH": 74
+  },
+  "missing_feature_ids": [],
+  "patient_count": 189,
+  "patient_split_leakage": 1,
+  "source_repository_values": [
+    "MahmoodLab/CONCH"
+  ],
+  "split_label_counts": {
+    "test": {
+      "ADH": 12,
+      "DCIS": 12,
+      "FEA": 11,
+      "IC": 20,
+      "N": 7,
+      "PB": 16,
+      "UDH": 9
+    },
+    "train": {
+      "ADH": 28,
+      "DCIS": 40,
+      "FEA": 24,
+      "IC": 100,
+      "N": 27,
+      "PB": 120,
+      "UDH": 56
+    },
+    "val": {
+      "ADH": 8,
+      "DCIS": 9,
+      "FEA": 6,
+      "IC": 12,
+      "N": 10,
+      "PB": 11,
+      "UDH": 9
+    }
+  },
+  "splits": {
+    "test": 87,
+    "train": 395,
+    "val": 65
+  }
+}

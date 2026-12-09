@@ -1,0 +1,99 @@
+{
+  "dataset": "BRACS",
+  "feature_source": "OzzyChen97/TC-SSA",
+  "hf_revision": "a511289348760870f0bb2ac397fb4134b0b04e52",
+  "feature_index_sha256": "eec3c5081b8f2bceb8f431a88783b16e16a2c1b2a424f818753d79cc2a6aae99",
+  "official_label_source": "BRACS official BRACS.xlsx / WSI_Information",
+  "official_label_sha256": "9622108cf2bbf05b997e03611587ef35e29a658b13afc22f248240c5eb854edf",
+  "official_source_url": "https://www.bracs.icar.cnr.it/details/",
+  "hdf5_count": 547,
+  "official_slide_count": 547,
+  "feature_slide_count": 547,
+  "feature_dimensions": {
+    "768": 547
+  },
+  "coordinates": {
+    "present": 547
+  },
+  "finite_features_all": true,
+  "finite_coords_all": true,
+  "problems": [],
+  "raw_patient_split_leakage": {
+    "67": [
+      "train",
+      "val"
+    ]
+  },
+  "effective_patient_split_leakage": {},
+  "effective_split_rule": "majority official split per patient; ties train > val > test",
+  "raw_split_counts": {
+    "test": 87,
+    "val": 65,
+    "train": 395
+  },
+  "effective_split_counts": {
+    "test": 87,
+    "val": 63,
+    "train": 397
+  },
+  "raw_split_label_counts": {
+    "train": {
+      "Malignant": 140,
+      "Atypical": 52,
+      "Benign": 203
+    },
+    "val": {
+      "Benign": 30,
+      "Malignant": 21,
+      "Atypical": 14
+    },
+    "test": {
+      "Benign": 32,
+      "Malignant": 32,
+      "Atypical": 23
+    }
+  },
+  "effective_split_label_counts": {
+    "train": {
+      "Malignant": 140,
+      "Atypical": 52,
+      "Benign": 205
+    },
+    "val": {
+      "Benign": 28,
+      "Malignant": 21,
+      "Atypical": 14
+    },
+    "test": {
+      "Benign": 32,
+      "Malignant": 32,
+      "Atypical": 23
+    }
+  },
+  "patient_count": 189,
+  "bag_length": {
+    "min": 193,
+    "median": 12740.0,
+    "mean": 13642.862888482632,
+    "p75": 18428.0,
+    "p90": 22010.4,
+    "p95": 24639.099999999995,
+    "max": 31554,
+    "empty": 0
+  },
+  "three_class_mapping": {
+    "N": "Benign",
+    "PB": "Benign",
+    "UDH": "Benign",
+    "FEA": "Atypical",
+    "ADH": "Atypical",
+    "DCIS": "Malignant",
+    "IC": "Malignant"
+  },
+  "three_class_ids": {
+    "Benign": 0,
+    "Atypical": 1,
+    "Malignant": 2
+  },
+  "no_raw_wsi_extensions": {}
+}

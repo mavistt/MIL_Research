@@ -1,0 +1,36 @@
+{
+  "status": "STRUCTURAL_PREFLIGHT_ONLY",
+  "finite_scan_status": "RUNNING_SEPARATELY",
+  "official_rows": 547,
+  "hdf5_count": 547,
+  "feature_dimensions": {
+    "768": 547
+  },
+  "coordinates": {
+    "present": 547
+  },
+  "missing_feature_ids": [],
+  "raw_patient_split_leakage": {
+    "67": [
+      "train",
+      "val"
+    ]
+  },
+  "effective_patient_split_leakage": {},
+  "effective_split_rule": "majority official split per patient; ties train > val > test",
+  "split_counts": {
+    "test": 87,
+    "val": 63,
+    "train": 397
+  },
+  "bag_length": {
+    "min": 193,
+    "median": 12740.0,
+    "mean": 13642.862888482632,
+    "p75": 18428.0,
+    "p90": 22010.4,
+    "p95": 24639.099999999995,
+    "max": 31554,
+    "empty": 0
+  }
+}

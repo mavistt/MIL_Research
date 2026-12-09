@@ -1,0 +1,19 @@
+data:
+  task: BRACS
+  manifest: reports/datasets/bracs_conch_v15/bracs_manifest.csv
+  data_root: data/bracs_conch_v15/conch_v1_5/loc_path_data
+model:
+  name: abmil
+  input_dim: 768
+  n_classes: 3
+  att_dim: 128
+  dropout: 0.0
+training:
+  epochs: 30
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  optimizer: adam
+  early_stopping: true
+  early_stopping_patience: 8
+  num_workers: 0
+  device: auto

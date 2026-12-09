@@ -22,3 +22,5 @@ logs/
 *.part
 *.log
 
+/data/bracs_conch_v15/
+/reports/datasets/bracs_conch_v15/max_bag_gate/*.pt
