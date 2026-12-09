@@ -1,0 +1,25 @@
+data:
+  task: BRACS
+  manifest: /data2/lyt/WSI-MIL-ReSA-MIL-low-budget-training/reports/datasets/bracs_conch_v15/bracs_manifest.csv
+  data_root: /data2/lyt/WSI-MIL-ReSA-MIL/bracs-conch-v15/data/bracs_conch_v15/conch_v1_5/loc_path_data
+model:
+  name: resa_ablation
+  policy: static
+  input_dim: 768
+  n_classes: 3
+  hidden_dim: 256
+  heads: 8
+  layers: 2
+  mlp_ratio: 4.0
+  dropout: 0.0
+  budget: 0.05
+  selection_temperature: 1.0
+training:
+  epochs: 30
+  learning_rate: 0.0001
+  weight_decay: 0.00001
+  optimizer: adam
+  early_stopping: true
+  early_stopping_patience: 8
+  num_workers: 0
+  device: auto
