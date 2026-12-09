@@ -1,0 +1,56 @@
+[
+  {
+    "model": "resa_v0",
+    "seed": 42,
+    "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL/bracs-conch-v15/outputs/formal/bracs_conch_v15/resa_v0/seed42/checkpoint_best.pt",
+    "split": "val_only",
+    "training_budget": 0.25,
+    "inference_budget": 0.05,
+    "modes": [
+      "original_dynamic",
+      "static_selection",
+      "frozen_input_scoring",
+      "uniform_random_7",
+      "uniform_random_17",
+      "uniform_random_29"
+    ],
+    "random_seeds": [
+      7,
+      17,
+      29
+    ],
+    "test_features_access": false,
+    "paired_wsi": true,
+    "cls_always_retained": true,
+    "full_bag_no_truncation": true,
+    "frozen_input_layernorm": "each_layer_norm1_on_initial_representation",
+    "note": "25% trained checkpoint under 5% fixed-checkpoint inference; not a retrained strategy comparison"
+  },
+  {
+    "model": "resa_v0",
+    "seed": 123,
+    "checkpoint": "/data2/lyt/WSI-MIL-ReSA-MIL/bracs-conch-v15/outputs/formal/bracs_conch_v15/resa_v0/seed123/checkpoint_best.pt",
+    "split": "val_only",
+    "training_budget": 0.25,
+    "inference_budget": 0.05,
+    "modes": [
+      "original_dynamic",
+      "static_selection",
+      "frozen_input_scoring",
+      "uniform_random_7",
+      "uniform_random_17",
+      "uniform_random_29"
+    ],
+    "random_seeds": [
+      7,
+      17,
+      29
+    ],
+    "test_features_access": false,
+    "paired_wsi": true,
+    "cls_always_retained": true,
+    "full_bag_no_truncation": true,
+    "frozen_input_layernorm": "each_layer_norm1_on_initial_representation",
+    "note": "25% trained checkpoint under 5% fixed-checkpoint inference; not a retrained strategy comparison"
+  }
+]
