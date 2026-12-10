@@ -1,52 +1,38 @@
-# 数据说明
+# 数据目录约定
 
-本目录保存 CAMELYON16 的项目数据、固定划分和数据说明。原始 WSI、UNI 权重和 ResNet 特征不在本项目范围内。
+本目录只保留数据入口、轻量 Manifest/Split 和审计元数据。大型 Feature Payload 不复制、不按 Foundation Model 重复保存。
 
-## 数据来源与下载内容
+## 推荐入口：按数据集，再按 Feature 来源
 
-来源：Hugging Face 数据集 `torchmil/Camelyon16_MIL`。
+```text
+data/datasets/
+├── camelyon16/uni/
+├── tcga_nsclc/uni2h/          # LUAD + LUSC，UNI2-h，1536-d
+├── tcga_rcc/uni2h/            # KICH + KIRC + KIRP，UNI2-h，1536-d
+├── bracs/conch_v1_5/           # CONCH v1.5，768-d
+└── bcnb_her2/conch_v1/         # CONCH v1，512-d
+```
 
-只下载以下五项：
+这个顺序适合实验：先回答“我要研究哪个数据集”，再明确“这个数据集使用哪个 Feature 来源”。同一数据集未来有多个 Encoder 时，只需在其下面增加新的 Feature 版本目录。
 
-| 文件 | 大小 |
-|---|---:|
-| `downloads/camelyon16_hf/dataset/patches_512/features/features_UNI.tar.gz` | 13,736,145,354 bytes |
-| `downloads/camelyon16_hf/dataset/patches_512/labels.tar.gz` | 4,834 bytes |
-| `downloads/camelyon16_hf/dataset/patches_512/coords.tar.gz` | 7,059,298 bytes |
-| `downloads/camelyon16_hf/dataset/patches_512/patch_labels.tar.gz` | 110,041 bytes |
-| `downloads/camelyon16_hf/dataset/splits.csv` | 6,300 bytes |
+`data/datasets/` 中的内容是导航软链接，不是第二份数据。实际 Payload 位置见项目根目录 `DATASETS.md`。
 
-归档文件保留在 `downloads/`，解压后的数据位于 `camelyon16/`。下载器使用 Range 请求和 `.part` 断点文件，完成后才会原子重命名。
+## 实际存储与兼容路径
 
-## 数据审计结果
+- CAMELYON16 实际数据：`archive/legacy/WSI-MIL-Resarch/data/camelyon16/`。
+- CAMELYON16 下载归档：`archive/legacy/WSI-MIL-Resarch/data/downloads/camelyon16_hf/`。
+- TCGA UNI2-h 实际 HDF5：`data/external/uni2h_features/`。
+- BRACS/BCNB 实际数据：对应 `archive/worktrees/*/data/`。
+- `data/camelyon16/` 与 `data/downloads/camelyon16_hf/` 仅作为旧脚本兼容入口，指向上述真实位置，不是独立副本。
 
-审计依据官方 `splits.csv`，结果如下：
+`data/manifests/` 保存跨数据集索引，`data/splits/` 保存历史固定划分；它们是元数据，不是 Feature Payload。`data/samples/uni2h/` 保留 HF 下载诊断样本，作为来源审计证据。
 
-- WSI 总数：399
-- 官方 train：270；官方 test：129
-- 阳性 WSI：160；阴性 WSI：239
-- train/test 重叠：0
-- 重复 WSI ID：0
-- 特征：所有文件均为二维矩阵 `[N, 1024]`
-- 特征值：未发现 NaN、Inf 或空特征文件
-- 坐标：与特征数量匹配，形状为 `[N, 2]`
-- patch 标签：与对应特征数量匹配
-- patch 数量：最小 140，最大 44,402，均值约 9,066.62，中位数 7,984
-- 缺失文件：0
-- 数据审计报告：`../reports/data_audit.md`
+## CAMELYON16 历史审计摘要
 
-## 弱监督约束
+- 来源：Hugging Face `torchmil/Camelyon16_MIL`。
+- WSI 总数：399；官方 train 270、test 129。
+- 当前固定划分：train 216、validation 54、test 129。
+- Feature：二维矩阵 `[N,1024]`；坐标、patch label 与 Feature 数量匹配；未发现 NaN、Inf 或空 Feature 文件。
+- `coords` 和 `y_inst` 只用于定位、可视化和实例级评估，不参与当前 baseline 的训练监督。
 
-ABMIL 训练只使用 patch 特征 `X` 和切片级标签 `Y`。`coords` 和 `y_inst` 仅为后续定位、可视化和实例级评估保留，不参与当前 baseline 的训练监督。
-
-## 固定划分
-
-`splits/seed1234.csv` 是在官方 train 分区内按切片标签分层、随机种子 1234 生成的 80/20 train/validation 划分；官方 test 分区保持不变。
-
-| 分区 | 总数 | 阴性 | 阳性 |
-|---|---:|---:|---:|
-| train | 216 | 127 | 89 |
-| validation | 54 | 32 | 22 |
-| test | 129 | 80 | 49 |
-
-具体划分规则见 `splits/README.md`。测试集不用于早停、模型选择或阈值优化。
+新实验不要在兼容路径下新增文件；请使用 `data/datasets/` 入口，并在配置中记录数据集、Feature 来源和维度。

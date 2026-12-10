@@ -1,17 +1,33 @@
 # 数据集索引
 
-`data/datasets/` 是统一的数据集入口。这里优先按“数据集 + feature extractor/版本”命名，避免只写 `data` 或 `features` 造成混淆。
+`data/datasets/` 是新实验的统一入口，采用“数据集 → Feature 来源/版本”的层级。`data/external/` 和 `archive/` 是物理存储区，不是新实验的命名入口。
 
-| 目录 | 数据集 | Feature 来源 | 维度 | 主要用途 |
+| 入口 | 数据集 | Feature 来源 | 维度 | 主要用途 |
 |---|---|---|---:|---|
-| `camelyon16_uni` | CAMELYON16 | Hugging Face `torchmil/Camelyon16_MIL`，`features_UNI` | 1024 | 原始 MIL baseline、旧版 ReSA 验证 |
-| `tcga_uni2h` | TCGA KICH/KIRC/KIRP/LUAD/LUSC | Hugging Face `sofieneb/uni2h_features`，UNI2-h HDF5 | 1536 | ReSA-MIL v0、baseline 对比、跨癌种实验 |
-| `bracs_conch_v1_5` | BRACS | LoC-Path-Data，CONCH v1.5 | 768 | BRACS 正式实验与机制审计 |
-| `bcnb_her2_conch_v1` | BCNB-HER2 | LoC-Path-Data，CONCH v1 | 512 | BCNB-HER2 stage-1 验证 |
+| `data/datasets/camelyon16/uni` | CAMELYON16 | Hugging Face `torchmil/Camelyon16_MIL`，UNI | 1024 | 原始 MIL baseline、旧版 ReSA 验证 |
+| `data/datasets/tcga_nsclc/uni2h` | TCGA-NSCLC（LUAD/LUSC） | Hugging Face `sofieneb/uni2h_features`，UNI2-h HDF5 | 1536 | ReSA-MIL v0/v1、baseline 对比 |
+| `data/datasets/tcga_rcc/uni2h` | TCGA-RCC（KICH/KIRC/KIRP） | Hugging Face `sofieneb/uni2h_features`，UNI2-h HDF5 | 1536 | 后续 RCC 实验 |
+| `data/datasets/bracs/conch_v1_5` | BRACS | LoC-Path-Data，CONCH v1.5 | 768 | BRACS 正式实验与机制审计 |
+| `data/datasets/bcnb_her2/conch_v1` | BCNB-HER2 | LoC-Path-Data，CONCH v1 | 512 | BCNB-HER2 stage-1 验证 |
 
-## 说明
+## 物理存储位置
 
-- `tcga_uni2h` 当前通过软链接指向原有 `data/external/uni2h_features`，因此不会复制约 156G 的 HDF5 特征。
-- `camelyon16_uni` 指向归档旧项目中的实际 CAMELYON16 数据；原来的 27G 特征和下载归档只保留一份。
-- BRACS 和 BCNB 的数据仍放在各自的归档 worktree 中，统一入口通过软链接暴露；数据来源、许可和 manifest 见各自的 `README` 与 `reports/datasets/`。
-- 旧代码中的 `data/camelyon16`、`data/external/uni2h_features` 等路径保持原样，便于历史命令复现；新的实验请使用 `data/datasets/` 入口并在配置中注明兼容路径。
+- CAMELYON16 实际数据：`archive/legacy/WSI-MIL-Resarch/data/camelyon16/`。
+- CAMELYON16 下载归档：`archive/legacy/WSI-MIL-Resarch/data/downloads/camelyon16_hf/`。
+- TCGA UNI2-h 实际 HDF5：`data/external/uni2h_features/`，共 5 个 Cohort、1947 个文件；NSCLC/RCC 入口分别指向其 Cohort 子目录。
+- BRACS 实际数据：`archive/worktrees/bracs_conch_v15/data/bracs_conch_v15/`。
+- BCNB 实际数据：`archive/worktrees/bcnb_her2_conch_v1/data/bcnb_her2_conch_v1/`。
+
+这些路径只保留一份 Payload，`data/datasets/` 不会造成第二份拷贝。
+
+## 元数据位置
+
+- 跨数据集 Manifest：`data/manifests/`。
+- 历史固定 Split：`data/splits/`。
+- HF 下载诊断样本：`data/samples/uni2h/`。
+
+## 选择规则
+
+- 新实验使用 `data/datasets/<dataset>/<feature_source>/`。
+- 查看真实物理目标：`readlink -f data/datasets/<dataset>/<feature_source>`。
+- `data/camelyon16`、`data/downloads/camelyon16_hf` 和 `data/external/uni2h_features` 只作为历史脚本兼容路径，不在其下新增实验产物。
