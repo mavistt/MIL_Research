@@ -1,0 +1,17 @@
+variant,device,bag_length,status,forward_seconds,forward_backward_seconds,peak_allocated_mb,peak_reserved_mb,attention_shape,full_attention_matrix_materialized,selected_patch_count
+dense,cpu,1000,ok,0.1982166636735201,,,,"(1, 8, 1000, 1000)",True,1000
+v0_reference,cpu,1000,ok,0.13443467393517494,,,,"(1, 8, 251, 251)",False,250
+a2_cls_attention_topk,cpu,1000,ok,0.0658156219869852,,,,"(1, 8, 251, 251)",False,250
+a3_cls_attention_hybrid,cpu,1000,ok,0.018241704441607,,,,"(1, 8, 251, 251)",False,250
+dense,cpu,4000,ok,0.027509230189025402,,,,"(1, 8, 4000, 4000)",True,4000
+v0_reference,cpu,4000,ok,0.012511073611676693,,,,"(1, 8, 1001, 1001)",False,1000
+a2_cls_attention_topk,cpu,4000,ok,0.019848397932946682,,,,"(1, 8, 1001, 1001)",False,1000
+a3_cls_attention_hybrid,cpu,4000,ok,0.026277804747223854,,,,"(1, 8, 1001, 1001)",False,1000
+dense,cpu,8000,skipped_cpu_guard_no_truncation,,,,,,,
+v0_reference,cpu,8000,skipped_cpu_guard_no_truncation,,,,,,,
+a2_cls_attention_topk,cpu,8000,skipped_cpu_guard_no_truncation,,,,,,,
+a3_cls_attention_hybrid,cpu,8000,skipped_cpu_guard_no_truncation,,,,,,,
+dense,cpu,16000,skipped_cpu_guard_no_truncation,,,,,,,
+v0_reference,cpu,16000,skipped_cpu_guard_no_truncation,,,,,,,
+a2_cls_attention_topk,cpu,16000,skipped_cpu_guard_no_truncation,,,,,,,
+a3_cls_attention_hybrid,cpu,16000,skipped_cpu_guard_no_truncation,,,,,,,

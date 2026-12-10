@@ -1,0 +1,34 @@
+common:
+  input_dim: 1536
+  n_classes: 2
+  hidden_dim: 256
+  heads: 8
+  layers: 2
+  mlp_ratio: 4.0
+  dropout: 0.0
+  budget: 0.25
+  selection_temperature: 1.0
+  hybrid_learned_fraction: 0.5
+  selection_seed: 20261210
+
+variants:
+  v0_reference:
+    implementation: legacy_v0
+    scorer: linear
+    selection: topk
+  a1_linear_hybrid:
+    implementation: hybrid
+    scorer: linear
+    selection: hybrid
+  a2_cls_attention_topk:
+    implementation: hybrid
+    scorer: cls_attention
+    selection: topk
+  a3_cls_attention_hybrid:
+    implementation: hybrid
+    scorer: cls_attention
+    selection: hybrid
+  a4_random:
+    implementation: hybrid
+    scorer: random
+    selection: random
