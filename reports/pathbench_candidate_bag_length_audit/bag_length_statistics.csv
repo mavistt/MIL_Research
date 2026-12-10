@@ -1,0 +1,10 @@
+cohort,csv_exists,csv_rows,gt_16k_ratio,gt_32k_ratio,gt_4k_ratio,gt_8k_ratio,matched_sampled_wsi,max,mean,median,missing_sampled_wsi,n,p25,p75,p90,p95,p99,sample_feature_dir,sampled_csv_rows,scope,task,total
+NanFang-GC,True,199,1.0,0.5,1.0,1.0,2,32643,26032.5,26032.5,0,2,22727.25,29337.75,31320.9,31981.949999999997,32510.79,/jhcnas7/Pathology/Patches/Gastric/Nanfang_GC/pt_files/uni2,2,sampled_matched_slide_tokens,Gastric HER2,52065
+YNCH-GC,True,248,0.0,0.0,1.0,0.0,2,5761,5200.5,5200.5,0,2,4920.25,5480.75,5648.9,5704.95,5749.79,/jhcnas7/Pathology/Patches/Gastric/FUSAN/pt_files/uni2,2,sampled_matched_slide_tokens,Gastric HER2,10401
+YNFirst-GC,True,228,0.0,0.0,1.0,0.5,2,9424,8419.0,8419.0,0,2,7916.5,8921.5,9223.0,9323.5,9403.9,/jhcnas7/Pathology/Patches/Gastric/FUYI/pt_files/uni2,2,sampled_matched_slide_tokens,Gastric HER2,16838
+Zhefuyi-GC,True,679,,,,,0,,,,12,,,,,,,/project/vcompath/Gastric/downstream/ZFY_GC,2,sampled_matched_slide_tokens,Gastric HER2,
+ZJ1-C1,True,153,0.0,0.0,1.0,0.75,4,15419,10855.25,10352.0,0,4,8387.0,12820.25,14379.5,14899.249999999998,15315.05,/jhcnas7/Pathology/Patches/Breast/ZJ1/pt_files/uni2,2,sampled_matched_slide_tokens,Breast pTNM,43421
+ZJ1-C2,True,136,0.0,0.0,1.0,0.5,2,8967,8016.0,8016.0,0,2,7540.5,8491.5,8776.8,8871.9,8947.98,/jhcnas7/Pathology/Patches/Breast/ZJ1/pt_files/uni2,2,sampled_matched_slide_tokens,Breast pTNM,16032
+ZJ1-C3,True,178,0.16666666666666666,0.0,0.8333333333333334,0.3333333333333333,6,16919,7932.833333333333,6866.0,0,6,5584.25,8611.25,12949.5,14934.25,16522.050000000003,/jhcnas7/Pathology/Patches/Breast/ZJ1/pt_files/uni2,2,sampled_matched_slide_tokens,Breast pTNM,47597
+Xijing-Surgery,False,0,,,,,0,,,,0,,,,,,,/jhcnas7/Pathology/Patches/Breast/ZJ1/pt_files/uni2,0,sampled_matched_slide_tokens,Breast pTNM,
+IHC_NF1_C-met_VALID_CASE,True,190,,,,,0,,,,7,,,,,,,/jhcnas4/Pathology/Patches/Nanfang_Lung_Cancerous/pt_files/uni2,2,sampled_matched_slide_tokens,Lung C-MET,

@@ -1,0 +1,25 @@
+{
+  "datasets_xlsx": "D:/Desktop/datasets.xlsx",
+  "datasets_xlsx_sha256": "not_transferred_to_server_audit",
+  "feature_path_xlsx": "/jhcnas7/Pathology/PathTasks/feature_path.xlsx",
+  "sample_per_csv": 2,
+  "encoder": "UNI2",
+  "feature_tensor_loaded": false,
+  "patch_count_source": "patches/*.h5 coords Dataset Shape",
+  "test_access": "not_applicable_to_metadata_audit",
+  "disk": [
+    {
+      "mount": "/data2",
+      "total_gib": 14783.47317123413,
+      "used_gib": 13271.31201171875,
+      "free_gib": 767.0455360412598
+    },
+    {
+      "mount": "/data3",
+      "total_gib": 14194.058586120605,
+      "used_gib": 13325.855545043945,
+      "free_gib": 152.7923812866211
+    }
+  ],
+  "generated_at": "2026-12-10T18:50:56+0800"
+}

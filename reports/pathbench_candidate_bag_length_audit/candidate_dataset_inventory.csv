@@ -1,0 +1,4 @@
+feature_ready,max_patches_sample,median_patches_sample,p95_patches_sample,pathbench_auroc,patients,sample_note,sampled_wsi_matched,task,task_rows
+True,32643,8419.0,29337.75,0.6179,1354,Sample-based; not a full-population statistic.,6,Gastric HER2,1354
+True,16919,8127.5,16093.999999999998,0.6142,464,Sample-based; not a full-population statistic.,12,Breast pTNM,467
+False,,,,0.7362,190,Sample-based; not a full-population statistic.,0,Lung C-MET,190
