@@ -1,0 +1,8 @@
+{
+  "device": "cpu",
+  "cuda_available": true,
+  "formal_training_started": false,
+  "dataset_accessed": false,
+  "rows": 16,
+  "long_bag_policy": "sparse up to sparse-max-length; dense and training are explicitly skipped beyond guards"
+}

@@ -1,0 +1,17 @@
+variant,device,bag_length,status,forward_seconds,forward_backward_seconds,peak_allocated_mb,peak_reserved_mb,training_peak_allocated_mb,training_peak_reserved_mb,attention_shape,full_attention_matrix_materialized,selected_patch_count
+dense,cpu,1000,ok,0.04850347060710192,0.2598133981227875,,,,,"(1, 8, 1000, 1000)",True,1000
+v0_reference,cpu,1000,ok,0.0047673555091023445,0.011325735598802567,,,,,"(1, 8, 251, 251)",False,250
+a2_cls_attention_topk,cpu,1000,ok,0.04417333099991083,0.0655466876924038,,,,,"(1, 8, 251, 251)",False,250
+a3_cls_attention_hybrid,cpu,1000,ok,0.0336824394762516,0.03255501016974449,,,,,"(1, 8, 251, 251)",False,250
+dense,cpu,4000,ok,0.265221337787807,skipped_training_guard,,,NA,NA,"(1, 8, 4000, 4000)",True,4000
+v0_reference,cpu,4000,ok,0.03810442704707384,skipped_training_guard,,,NA,NA,"(1, 8, 1001, 1001)",False,1000
+a2_cls_attention_topk,cpu,4000,ok,0.02499480824917555,skipped_training_guard,,,NA,NA,"(1, 8, 1001, 1001)",False,1000
+a3_cls_attention_hybrid,cpu,4000,ok,0.034125530160963535,skipped_training_guard,,,NA,NA,"(1, 8, 1001, 1001)",False,1000
+dense,cpu,8000,skipped_cpu_or_resource_guard,NA,NA,NA,NA,NA,NA,NA,NA,NA
+v0_reference,cpu,8000,ok,0.09087067935615778,skipped_training_guard,,,NA,NA,"(1, 8, 2001, 2001)",False,2000
+a2_cls_attention_topk,cpu,8000,ok,0.08240297064185143,skipped_training_guard,,,NA,NA,"(1, 8, 2001, 2001)",False,2000
+a3_cls_attention_hybrid,cpu,8000,ok,0.09207889158278704,skipped_training_guard,,,NA,NA,"(1, 8, 2001, 2001)",False,2000
+dense,cpu,16000,skipped_cpu_or_resource_guard,NA,NA,NA,NA,NA,NA,NA,NA,NA
+v0_reference,cpu,16000,ok,0.3170509561896324,skipped_training_guard,,,NA,NA,"(1, 8, 4001, 4001)",False,4000
+a2_cls_attention_topk,cpu,16000,ok,0.34462760016322136,skipped_training_guard,,,NA,NA,"(1, 8, 4001, 4001)",False,4000
+a3_cls_attention_hybrid,cpu,16000,ok,0.4108659829944372,skipped_training_guard,,,NA,NA,"(1, 8, 4001, 4001)",False,4000

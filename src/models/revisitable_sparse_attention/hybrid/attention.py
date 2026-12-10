@@ -44,6 +44,7 @@ class HybridAttentionTrace:
     selected_v_shape: tuple[int, ...]
     attention_shape: tuple[int, ...]
     full_attention_matrix_materialized: bool
+    key_projection_scope: str
 
     @property
     def scatter_seconds(self) -> float:
@@ -258,11 +259,18 @@ class AttentionDerivedHybridSparseAttention(nn.Module):
         device = x.device
         batch, length, _ = x.shape
 
-        def project_keys():
-            return self._project_heads(self.k_proj(x))
-
-        k_all, qkv_seconds = _timed(device, project_keys)
-        scores, selection_seconds = _timed(device, lambda: self._score_from_k(x, k_all))
+        # CLS-derived scoring is the only variant that needs all patch keys
+        # before selection. Linear/random scoring can select first and project
+        # K only for the selected tokens, which is the real sparse-QKV path.
+        k_all = None
+        q_cls = None
+        key_projection_scope = "selected_only"
+        if self.scorer_mode == "cls_attention":
+            k_all, key_seconds = _timed(device, lambda: self._project_heads(self.k_proj(x)))
+            key_projection_scope = "all_tokens_for_cls_scoring"
+        else:
+            key_seconds = 0.0
+        (scores, q_cls), selection_seconds = _timed(device, lambda: self._score_from_k(x, k_all))
         (indices, gate, learned, random), selection_extra = _timed(device, lambda: self.select_indices(x, scores))
         selection_seconds += selection_extra
 
@@ -271,9 +279,31 @@ class AttentionDerivedHybridSparseAttention(nn.Module):
         selected_states = torch.gather(state_source, 2, expanded_full)
         gate_full = gate.unsqueeze(-1)
         selected_states = selected_states * gate_full
-        selected_k = torch.gather(k_all, 2, indices.unsqueeze(-1).expand(-1, -1, -1, self.head_dim)) * gate.unsqueeze(-1)
-        selected_q = self._selected_projection(selected_states, self.q_proj)
-        selected_v = self._selected_projection(selected_states, self.v_proj)
+        if k_all is None:
+            selected_k, selected_k_seconds = _timed(
+                device, lambda: self._selected_projection(selected_states, self.k_proj)
+            )
+        else:
+            selected_k, selected_k_seconds = _timed(
+                device,
+                lambda: torch.gather(
+                    k_all,
+                    2,
+                    indices.unsqueeze(-1).expand(-1, -1, -1, self.head_dim),
+                ) * gate.unsqueeze(-1),
+            )
+        if q_cls is None:
+            selected_q_cls = self._selected_projection(selected_states[:, :, :1], self.q_proj)
+        else:
+            selected_q_cls = q_cls.unsqueeze(2)
+        selected_q_patches, selected_qv_seconds = _timed(
+            device, lambda: self._selected_projection(selected_states[:, :, 1:], self.q_proj)
+        )
+        selected_q = torch.cat([selected_q_cls, selected_q_patches], dim=2)
+        selected_v, selected_v_seconds = _timed(
+            device, lambda: self._selected_projection(selected_states, self.v_proj)
+        )
+        qkv_seconds = key_seconds + selected_k_seconds + selected_qv_seconds + selected_v_seconds
 
         def do_attention():
             return F.scaled_dot_product_attention(
@@ -301,23 +331,28 @@ class AttentionDerivedHybridSparseAttention(nn.Module):
             selection_seconds=selection_seconds,
             attention_seconds=attention_seconds,
             scatter_output_projection_seconds=scatter_seconds,
-            k_all_shape=tuple(k_all.shape),
+            k_all_shape=tuple(k_all.shape) if k_all is not None else tuple(),
             selected_q_shape=tuple(selected_q.shape),
             selected_k_shape=tuple(selected_k.shape),
             selected_v_shape=tuple(selected_v.shape),
             attention_shape=(batch, self.heads, indices.shape[-1], indices.shape[-1]),
             full_attention_matrix_materialized=False,
+            key_projection_scope=key_projection_scope,
         )
         return output, trace
 
-    def _score_from_k(self, x: torch.Tensor, k_all: torch.Tensor) -> torch.Tensor:
+    def _score_from_k(self, x: torch.Tensor, k_all: torch.Tensor | None) -> tuple[torch.Tensor, torch.Tensor | None]:
+        """Return scores and a reusable CLS query when attention scoring is active."""
         if self.scorer_mode == "linear":
             assert self.linear_scorer is not None
-            return self.linear_scorer(x[:, 1:]).transpose(1, 2)
+            return self.linear_scorer(x[:, 1:]).transpose(1, 2), None
         if self.scorer_mode == "random":
-            return torch.rand(x.shape[0], self.heads, x.shape[1] - 1, device=x.device, dtype=x.dtype)
+            return torch.zeros(x.shape[0], self.heads, x.shape[1] - 1, device=x.device, dtype=x.dtype), None
+        if k_all is None:
+            raise RuntimeError("CLS attention scoring requires all patch keys")
         q_cls = self._project_heads(self.q_proj(x[:, :1])).squeeze(2)
-        return torch.einsum("bhd,bhnd->bhn", q_cls, k_all[:, :, 1:]) / math.sqrt(self.head_dim)
+        scores = torch.einsum("bhd,bhnd->bhn", q_cls, k_all[:, :, 1:]) / math.sqrt(self.head_dim)
+        return scores, q_cls
 
 
 def copy_dense_attention_weights(dense_attention: nn.Module, hybrid_attention: AttentionDerivedHybridSparseAttention) -> None:

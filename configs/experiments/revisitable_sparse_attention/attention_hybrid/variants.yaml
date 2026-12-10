@@ -1,4 +1,7 @@
 common:
+  run_scope: smoke_only
+  formal_training: false
+  data_source: synthetic_tensors
   input_dim: 1536
   n_classes: 2
   hidden_dim: 256
