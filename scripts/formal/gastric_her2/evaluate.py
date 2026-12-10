@@ -23,7 +23,7 @@ from torch.utils.data import DataLoader
 
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "scripts/formal/gastric_her2"))
-from train import GastricBags, MODEL_NAMES, collate_one, make_model  # noqa: E402
+from train import GastricBags, MODEL_NAMES, choose_threshold, collate_one, make_model  # noqa: E402
 
 
 def metrics(labels: list[int], probs: list[float], threshold: float) -> dict:
@@ -93,10 +93,14 @@ def main() -> None:
             if not summary_path.exists() or not checkpoint.exists():
                 continue
             summary = json.loads(summary_path.read_text(encoding="utf-8"))
+            threshold = float(summary["val_threshold"])
+            best_val_path = run_dir / "val_predictions_best.json"
+            if best_val_path.exists():
+                threshold = choose_threshold(json.loads(best_val_path.read_text(encoding="utf-8")))
             model = make_model(name).to(device)
             state = torch.load(checkpoint, map_location=device, weights_only=True)
             model.load_state_dict(state["model"])
-            result, records = evaluate_one(model, name, loader, device, float(summary["val_threshold"]))
+            result, records = evaluate_one(model, name, loader, device, threshold)
             base = {"model": name, "seed": seed, "best_epoch": summary["best_epoch"], "best_val_auroc": summary["best_val_auroc"], **result}
             metric_rows.append(base)
             for record in records:
