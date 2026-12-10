@@ -1,0 +1,103 @@
+{
+  "device": "cpu",
+  "cuda_available": true,
+  "gpu_profiling": "not_run_cpu_resource_guard",
+  "variants": {
+    "dense": [
+      {
+        "length": 1000,
+        "selected_patch_count": 1000,
+        "learned_patch_count": 0,
+        "random_patch_count": 0,
+        "attention_shape": "(1, 8, 1000, 1000)",
+        "full_attention_matrix_materialized": true,
+        "forward_seconds": 0.1982166636735201
+      },
+      {
+        "length": 4000,
+        "selected_patch_count": 4000,
+        "learned_patch_count": 0,
+        "random_patch_count": 0,
+        "attention_shape": "(1, 8, 4000, 4000)",
+        "full_attention_matrix_materialized": true,
+        "forward_seconds": 0.027509230189025402
+      }
+    ],
+    "v0_reference": [
+      {
+        "length": 1000,
+        "selected_patch_count": 250,
+        "learned_patch_count": 250,
+        "random_patch_count": 0,
+        "attention_shape": "(1, 8, 251, 251)",
+        "full_attention_matrix_materialized": false,
+        "forward_seconds": 0.13443467393517494
+      },
+      {
+        "length": 4000,
+        "selected_patch_count": 1000,
+        "learned_patch_count": 1000,
+        "random_patch_count": 0,
+        "attention_shape": "(1, 8, 1001, 1001)",
+        "full_attention_matrix_materialized": false,
+        "forward_seconds": 0.012511073611676693
+      }
+    ],
+    "a2_cls_attention_topk": [
+      {
+        "length": 1000,
+        "selected_patch_count": 250,
+        "learned_patch_count": 250,
+        "random_patch_count": 0,
+        "attention_shape": "(1, 8, 251, 251)",
+        "full_attention_matrix_materialized": false,
+        "forward_seconds": 0.0658156219869852
+      },
+      {
+        "length": 4000,
+        "selected_patch_count": 1000,
+        "learned_patch_count": 1000,
+        "random_patch_count": 0,
+        "attention_shape": "(1, 8, 1001, 1001)",
+        "full_attention_matrix_materialized": false,
+        "forward_seconds": 0.019848397932946682
+      }
+    ],
+    "a3_cls_attention_hybrid": [
+      {
+        "length": 1000,
+        "selected_patch_count": 250,
+        "learned_patch_count": 125,
+        "random_patch_count": 125,
+        "attention_shape": "(1, 8, 251, 251)",
+        "full_attention_matrix_materialized": false,
+        "forward_seconds": 0.018241704441607
+      },
+      {
+        "length": 4000,
+        "selected_patch_count": 1000,
+        "learned_patch_count": 500,
+        "random_patch_count": 500,
+        "attention_shape": "(1, 8, 1001, 1001)",
+        "full_attention_matrix_materialized": false,
+        "forward_seconds": 0.026277804747223854
+      }
+    ]
+  },
+  "long_lengths_skipped_without_truncation": [
+    8000,
+    16000
+  ],
+  "end_to_end_gradient_smoke": {
+    "status": "ok",
+    "loss": 1.2024004459381104,
+    "logits_shape": [
+      1,
+      2
+    ],
+    "seconds": 0.3795739971101284,
+    "peak_allocated_mb": null,
+    "peak_reserved_mb": null,
+    "test_hdf5_accessed": false
+  }
+}
