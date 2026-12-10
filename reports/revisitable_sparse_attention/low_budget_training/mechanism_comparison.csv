@@ -1,0 +1,2 @@
+policy,budget,seed,best_epoch,selection_jaccard,layer2_newly_selected_ratio,cross_head_diversity,patch_coverage,scorer_grad_norm,scorer_update_norm
+learned_dynamic_independent,0.05,42,7,[0.06424012324459627],[0.8993454405661535],"[0.8850917532241077, 0.9081546639549712]","[0.2434452382298863, 0.26561995171695596]","{""layer_0"": 0.012139127292423522, ""layer_1"": 0.001115115474491265}","{""layer_0"": 0.0008658687063238891, ""layer_1"": 0.0008782935552741812}"

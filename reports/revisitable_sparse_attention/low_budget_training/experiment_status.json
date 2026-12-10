@@ -23,7 +23,7 @@
     {"policy": "static", "budget": 0.05, "seed": 42, "priority": "P1", "status": "PENDING"},
     {"policy": "static", "budget": 0.05, "seed": 123, "priority": "P1", "status": "PENDING"}
   ],
-  "completed": [],
-  "running": {"policy": "learned_dynamic_independent", "budget": 0.05, "seed": 42, "physical_gpu": 4, "pid": 3611083, "status": "RUNNING"},
+  "completed": [{"policy": "learned_dynamic_independent", "budget": 0.05, "seed": 42, "status": "COMPLETED", "epochs": 15, "best_epoch": 7, "best_validation_macro_auroc": 0.9387107223841918, "gpu": 4}],
+  "running": {"policy": "uniform_random", "budget": 0.05, "seed": 42, "status": "STARTING"},
   "failed": []
 }

@@ -1,0 +1,2 @@
+policy,budget,seed,status,epochs,best_epoch,best_val_auroc,best_val_auprc_macro,best_val_macro_f1,best_val_balanced_accuracy,best_atypical_recall,gpu,peak_gpu_memory_mb
+learned_dynamic_independent,0.05,42,COMPLETED,15,7,0.9387107223841918,0.8328591497953924,0.5464266230223677,0.623015873015873,0.0,4,1363.78

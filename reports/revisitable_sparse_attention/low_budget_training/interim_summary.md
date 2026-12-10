@@ -1,6 +1,6 @@
 # BRACS ReSA low-budget training — interim summary
 
-Status: RUNNING — Seed 42 Learned Dynamic
+Status: RUNNING — Seed 42 Learned completed; Seed 42 Random starting
 
 This report belongs to branch `research/resa-low-budget-training`, based on
 `research/bracs-resa-mechanism-audit`. The experiment is restricted to BRACS
@@ -34,9 +34,11 @@ reload all passed. Validation and Test HDF5 files were not opened.
 The machine was checked without terminating or interfering with other users'
 processes. The shared HDF5 data are not copied.
 
-Seed 42 Learned Dynamic has now started on shared physical GPU 4, selected with
-approximately 14.4 GB free and low contemporaneous utilization. The first
-complete WSI epoch is in progress; no OOM or non-finite error has appeared.
+Seed 42 Learned Dynamic completed on shared physical GPU 4 after 15 epochs of
+early stopping. Best epoch was 7 with Validation Macro AUROC `0.9387107`.
+Layer 1 and Layer 2 scorer gradients were finite and non-zero throughout the
+reported epochs, and Best/Latest Checkpoints plus per-epoch predictions were
+written. The matched Seed 42 Uniform Random run is now being started.
 
 Per-epoch CSV, predictions, checkpoints, and status JSON are written during a
 run, so an interim report remains inspectable before training finishes.
