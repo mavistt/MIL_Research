@@ -14,6 +14,11 @@ __pycache__/
 /outputs/revisitable_sparse_attention/
 /checkpoints/revisitable_sparse_attention/
 /experiments/
+/results/
+/archive/
+/models/v1
+/models/v2
+/models/new/
 reports/environment_*.txt
 reports/revisitable_sparse_attention/phase2b2_artifacts/**/checkpoint*.pt
 reports/revisitable_sparse_attention/phase2b2_artifacts/**/predictions_val_epoch_*.csv
@@ -22,3 +27,18 @@ logs/
 *.part
 *.log
 
+# Large local datasets, model weights, caches and archives.
+*.h5
+*.hdf5
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.tar
+*.tar.gz
+*.zip
+
+# Local HPC-only navigation links; lightweight documentation remains tracked.
+/data/datasets/*
+!/data/datasets/README.md
