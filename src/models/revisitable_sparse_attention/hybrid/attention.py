@@ -18,8 +18,10 @@ sequence.
 from __future__ import annotations
 
 import math
+import hashlib
 import time
 from dataclasses import dataclass
+from collections.abc import Sequence
 from typing import Any
 
 import torch
@@ -45,6 +47,7 @@ class HybridAttentionTrace:
     attention_shape: tuple[int, ...]
     full_attention_matrix_materialized: bool
     key_projection_scope: str
+    profiling_enabled: bool
 
     @property
     def scatter_seconds(self) -> float:
@@ -63,8 +66,11 @@ class HybridAttentionTrace:
         return int(self.random_patch_indices.shape[-1])
 
 
-def _timed(device: torch.device, function):
-    """Time CPU work or synchronized CUDA work without fake GPU timing."""
+def _timed(device: torch.device, function, *, enabled: bool = False):
+    """Run normally by default; synchronize only in explicit profiling mode."""
+
+    if not enabled:
+        return function(), 0.0
 
     if device.type == "cuda":
         started = torch.cuda.Event(enable_timing=True)
@@ -100,6 +106,7 @@ class AttentionDerivedHybridSparseAttention(nn.Module):
         hybrid_learned_fraction: float = 0.5,
         selection_seed: int = 0,
         layer_index: int = 0,
+        selection_gradient: str = "ste",
     ) -> None:
         super().__init__()
         if dim % heads != 0:
@@ -114,6 +121,8 @@ class AttentionDerivedHybridSparseAttention(nn.Module):
             raise ValueError(f"unknown selection_mode={selection_mode}")
         if not 0.0 < hybrid_learned_fraction <= 1.0:
             raise ValueError("hybrid_learned_fraction must be in (0, 1]")
+        if selection_gradient not in {"ste", "detached"}:
+            raise ValueError("selection_gradient must be 'ste' or 'detached'")
 
         self.dim = int(dim)
         self.heads = int(heads)
@@ -126,6 +135,7 @@ class AttentionDerivedHybridSparseAttention(nn.Module):
         self.hybrid_learned_fraction = float(hybrid_learned_fraction)
         self.selection_seed = int(selection_seed)
         self.layer_index = int(layer_index)
+        self.selection_gradient = selection_gradient
 
         self.q_proj = nn.Linear(dim, dim)
         self.k_proj = nn.Linear(dim, dim)
@@ -151,20 +161,41 @@ class AttentionDerivedHybridSparseAttention(nn.Module):
             return torch.rand(
                 x.shape[0], self.heads, patches.shape[1], device=x.device, dtype=x.dtype
             )
-        cls_q = self._project_heads(self.q_proj(x[:, :1])).squeeze(2)
-        patch_k = self._project_heads(self.k_proj(patches))
+        cls_q = self._headwise_project_tokens(x[:, :1], self.q_proj).squeeze(2)
+        patch_k = self._headwise_project_tokens(patches, self.k_proj)
         return torch.einsum("bhd,bhnd->bhn", cls_q, patch_k) / math.sqrt(self.head_dim)
 
-    def _evaluation_generator(self, device: torch.device) -> torch.Generator:
+    def _evaluation_seed(self, slide_id: str | None, head: int) -> int:
+        """Derive a stable stream from seed, slide, layer and head."""
+
+        token = f"{self.selection_seed}|{slide_id or '__unspecified__'}|{self.layer_index}|{head}"
+        digest = hashlib.sha256(token.encode("utf-8")).digest()
+        return int.from_bytes(digest[:8], "big") % (2**63 - 1)
+
+    def _evaluation_generator(self, device: torch.device, slide_id: str | None, head: int) -> torch.Generator:
         generator = torch.Generator(device=device)
-        generator.manual_seed(self.selection_seed + self.layer_index * 1_000_003)
+        generator.manual_seed(self._evaluation_seed(slide_id, head))
         return generator
+
+    @staticmethod
+    def _normalize_slide_ids(slide_ids: Sequence[str] | str | None, batch: int) -> list[str | None]:
+        if slide_ids is None:
+            return [None] * batch
+        if isinstance(slide_ids, str):
+            if batch != 1:
+                raise ValueError("a scalar slide_id is valid only for batch_size=1")
+            return [slide_ids]
+        values = [str(value) for value in slide_ids]
+        if len(values) != batch:
+            raise ValueError(f"slide_ids must have {batch} values, got {len(values)}")
+        return values
 
     def _random_complement(
         self,
         scores: torch.Tensor,
         learned_indices: torch.Tensor,
         random_count: int,
+        slide_ids: list[str | None],
     ) -> torch.Tensor:
         if random_count == 0:
             return torch.empty(
@@ -172,7 +203,6 @@ class AttentionDerivedHybridSparseAttention(nn.Module):
             )
         batch, heads, patch_count = scores.shape
         result = torch.empty(batch, heads, random_count, dtype=torch.long, device=scores.device)
-        generator = self._evaluation_generator(scores.device) if not self.training else None
         for b in range(batch):
             for head in range(heads):
                 allowed = torch.ones(patch_count, dtype=torch.bool, device=scores.device)
@@ -180,15 +210,19 @@ class AttentionDerivedHybridSparseAttention(nn.Module):
                 candidates = torch.nonzero(allowed, as_tuple=False).flatten()
                 if candidates.numel() < random_count:
                     raise RuntimeError("hybrid random branch has too few complement patches")
-                if generator is None:
+                if self.training:
                     permutation = torch.randperm(candidates.numel(), device=scores.device)
                 else:
+                    generator = self._evaluation_generator(scores.device, slide_ids[b], head)
                     permutation = torch.randperm(candidates.numel(), generator=generator, device=scores.device)
                 result[b, head] = candidates[permutation[:random_count]]
         return result
 
     def select_indices(
-        self, x: torch.Tensor, scores: torch.Tensor | None = None
+        self,
+        x: torch.Tensor,
+        scores: torch.Tensor | None = None,
+        slide_ids: Sequence[str] | str | None = None,
     ) -> tuple[torch.Tensor, torch.Tensor, torch.Tensor, torch.Tensor]:
         """Return full indices, STE gate, learned indices and random indices."""
 
@@ -197,6 +231,7 @@ class AttentionDerivedHybridSparseAttention(nn.Module):
             raise ValueError("hybrid ReSA requires CLS plus at least one patch")
         patch_count = length - 1
         total = min(patch_count, max(1, math.ceil(patch_count * self.budget)))
+        normalized_slide_ids = self._normalize_slide_ids(slide_ids, batch)
         if scores is None:
             scores = self._score(x)
 
@@ -205,19 +240,19 @@ class AttentionDerivedHybridSparseAttention(nn.Module):
             random_count = total
             learned = torch.empty(batch, self.heads, 0, dtype=torch.long, device=x.device)
             random = torch.empty(batch, self.heads, total, dtype=torch.long, device=x.device)
-            generator = self._evaluation_generator(x.device) if not self.training else None
             for b in range(batch):
                 for head in range(self.heads):
-                    if generator is None:
+                    if self.training:
                         permutation = torch.randperm(patch_count, device=x.device)
                     else:
+                        generator = self._evaluation_generator(x.device, normalized_slide_ids[b], head)
                         permutation = torch.randperm(patch_count, generator=generator, device=x.device)
                     random[b, head] = permutation[:total]
         else:
             learned_count = total if self.selection_mode == "topk" else min(total, max(1, math.ceil(total * self.hybrid_learned_fraction)))
             random_count = total - learned_count
             learned = scores.topk(learned_count, dim=-1, largest=True, sorted=False).indices
-            random = self._random_complement(scores, learned, random_count)
+            random = self._random_complement(scores, learned, random_count, normalized_slide_ids)
 
         patch_indices = torch.cat([learned, random], dim=-1)
         if patch_indices.shape[-1] > 1:
@@ -235,25 +270,48 @@ class AttentionDerivedHybridSparseAttention(nn.Module):
         else:
             probabilities = F.softmax(scores / self.selection_temperature, dim=-1)
             gathered = torch.gather(probabilities, -1, patch_indices - 1)
-            soft_patch = gathered
+            soft_patch = gathered if self.selection_gradient == "ste" else gathered.detach()
         cls_gate = torch.ones(batch, self.heads, 1, dtype=x.dtype, device=x.device)
         soft_gate = torch.cat([cls_gate, soft_patch], dim=-1)
         hard_gate = torch.ones_like(soft_gate)
         straight_through_gate = hard_gate + soft_gate - soft_gate.detach()
         return indices, straight_through_gate, sorted_learned, sorted_random
 
+    def _headwise_projection(self, states: torch.Tensor, projection: nn.Linear) -> torch.Tensor:
+        """Project ``[B,H,T,D]`` using only each head's ``D -> d_head`` rows."""
+
+        if states.ndim != 4 or states.shape[1] != self.heads or states.shape[-1] != self.dim:
+            raise ValueError(f"Expected selected states [B,{self.heads},T,{self.dim}], got {tuple(states.shape)}")
+        weight = projection.weight.reshape(self.heads, self.head_dim, self.dim)
+        projected = torch.einsum("bhtd,hkd->bhtk", states, weight)
+        if projection.bias is not None:
+            projected = projected + projection.bias.reshape(1, self.heads, 1, self.head_dim)
+        return projected
+
+    def _headwise_project_tokens(self, states: torch.Tensor, projection: nn.Linear) -> torch.Tensor:
+        """Project ``[B,T,D]`` to per-head ``[B,H,T,d_head]`` without D output."""
+
+        if states.ndim != 3 or states.shape[-1] != self.dim:
+            raise ValueError(f"Expected tokens [B,T,{self.dim}], got {tuple(states.shape)}")
+        weight = projection.weight.reshape(self.heads, self.head_dim, self.dim)
+        projected = torch.einsum("btd,hkd->bhtk", states, weight)
+        if projection.bias is not None:
+            projected = projected + projection.bias.reshape(1, self.heads, 1, self.head_dim)
+        return projected
+
     def _selected_projection(self, states: torch.Tensor, projection: nn.Linear) -> torch.Tensor:
-        """Project selected full-dim states and retain each head's diagonal slice."""
+        """Head-wise projection with the original Linear weight/bias semantics."""
 
-        batch, heads, length, dim = states.shape
-        projected = projection(states.reshape(batch * heads * length, dim))
-        projected = projected.reshape(batch, heads, length, self.heads, self.head_dim)
-        # Avoid advanced-indexing dimension reordering here: the explicit
-        # stack keeps the contract [B, H, T, d] unambiguous and makes the
-        # per-head Q/V projection easy to audit.
-        return torch.stack([projected[:, head, :, head, :] for head in range(heads)], dim=1).contiguous()
+        return self._headwise_projection(states, projection)
 
-    def forward(self, x: torch.Tensor, *, return_trace: bool = False):
+    def forward(
+        self,
+        x: torch.Tensor,
+        *,
+        return_trace: bool = False,
+        profile: bool = False,
+        slide_ids: Sequence[str] | str | None = None,
+    ):
         if x.ndim != 3 or x.shape[-1] != self.dim:
             raise ValueError(f"Expected x [B,N,{self.dim}], got {tuple(x.shape)}")
         device = x.device
@@ -266,22 +324,23 @@ class AttentionDerivedHybridSparseAttention(nn.Module):
         q_cls = None
         key_projection_scope = "selected_only"
         if self.scorer_mode == "cls_attention":
-            k_all, key_seconds = _timed(device, lambda: self._project_heads(self.k_proj(x)))
+            k_all, key_seconds = _timed(device, lambda: self._headwise_project_tokens(x, self.k_proj), enabled=profile)
             key_projection_scope = "all_tokens_for_cls_scoring"
         else:
             key_seconds = 0.0
-        (scores, q_cls), selection_seconds = _timed(device, lambda: self._score_from_k(x, k_all))
-        (indices, gate, learned, random), selection_extra = _timed(device, lambda: self.select_indices(x, scores))
+        (scores, q_cls), selection_seconds = _timed(device, lambda: self._score_from_k(x, k_all), enabled=profile)
+        (indices, gate, learned, random), selection_extra = _timed(
+            device, lambda: self.select_indices(x, scores, slide_ids=slide_ids), enabled=profile
+        )
         selection_seconds += selection_extra
 
-        expanded_full = indices.unsqueeze(-1).expand(-1, -1, -1, self.dim)
-        state_source = x.unsqueeze(1).expand(batch, self.heads, length, self.dim)
-        selected_states = torch.gather(state_source, 2, expanded_full)
+        batch_indices = torch.arange(batch, device=device).view(batch, 1, 1).expand_as(indices)
+        selected_states = x[batch_indices, indices]
         gate_full = gate.unsqueeze(-1)
         selected_states = selected_states * gate_full
         if k_all is None:
             selected_k, selected_k_seconds = _timed(
-                device, lambda: self._selected_projection(selected_states, self.k_proj)
+                device, lambda: self._selected_projection(selected_states, self.k_proj), enabled=profile
             )
         else:
             selected_k, selected_k_seconds = _timed(
@@ -291,17 +350,18 @@ class AttentionDerivedHybridSparseAttention(nn.Module):
                     2,
                     indices.unsqueeze(-1).expand(-1, -1, -1, self.head_dim),
                 ) * gate.unsqueeze(-1),
+                enabled=profile,
             )
         if q_cls is None:
             selected_q_cls = self._selected_projection(selected_states[:, :, :1], self.q_proj)
         else:
             selected_q_cls = q_cls.unsqueeze(2)
         selected_q_patches, selected_qv_seconds = _timed(
-            device, lambda: self._selected_projection(selected_states[:, :, 1:], self.q_proj)
+            device, lambda: self._selected_projection(selected_states[:, :, 1:], self.q_proj), enabled=profile
         )
         selected_q = torch.cat([selected_q_cls, selected_q_patches], dim=2)
         selected_v, selected_v_seconds = _timed(
-            device, lambda: self._selected_projection(selected_states, self.v_proj)
+            device, lambda: self._selected_projection(selected_states, self.v_proj), enabled=profile
         )
         qkv_seconds = key_seconds + selected_k_seconds + selected_qv_seconds + selected_v_seconds
 
@@ -313,14 +373,14 @@ class AttentionDerivedHybridSparseAttention(nn.Module):
                 dropout_p=self.dropout if self.training else 0.0,
             )
 
-        selected_out, attention_seconds = _timed(device, do_attention)
+        selected_out, attention_seconds = _timed(device, do_attention, enabled=profile)
         def scatter_and_project():
             full_out = torch.zeros(batch, self.heads, length, self.head_dim, dtype=x.dtype, device=device)
             full_out.scatter_(2, indices.unsqueeze(-1).expand(-1, -1, -1, self.head_dim), selected_out)
             merged = full_out.transpose(1, 2).reshape(batch, length, self.dim)
             return self.out_proj(merged)
 
-        output, scatter_seconds = _timed(device, scatter_and_project)
+        output, scatter_seconds = _timed(device, scatter_and_project, enabled=profile)
         if not return_trace:
             return output
         trace = HybridAttentionTrace(
@@ -338,6 +398,7 @@ class AttentionDerivedHybridSparseAttention(nn.Module):
             attention_shape=(batch, self.heads, indices.shape[-1], indices.shape[-1]),
             full_attention_matrix_materialized=False,
             key_projection_scope=key_projection_scope,
+            profiling_enabled=profile,
         )
         return output, trace
 
@@ -350,7 +411,7 @@ class AttentionDerivedHybridSparseAttention(nn.Module):
             return torch.zeros(x.shape[0], self.heads, x.shape[1] - 1, device=x.device, dtype=x.dtype), None
         if k_all is None:
             raise RuntimeError("CLS attention scoring requires all patch keys")
-        q_cls = self._project_heads(self.q_proj(x[:, :1])).squeeze(2)
+        q_cls = self._headwise_project_tokens(x[:, :1], self.q_proj).squeeze(2)
         scores = torch.einsum("bhd,bhnd->bhn", q_cls, k_all[:, :, 1:]) / math.sqrt(self.head_dim)
         return scores, q_cls
 

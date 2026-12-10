@@ -1,0 +1,15 @@
+{
+  "device": "cpu",
+  "dtype": "float32",
+  "lengths": "1000,4000,8000,16000,32000",
+  "variants": [
+    "dense",
+    "v0_reference",
+    "a2_cls_attention_topk",
+    "a3_cls_attention_hybrid"
+  ],
+  "kinds": "attention,mil",
+  "modes": "inference,training",
+  "process_isolated": true,
+  "formal_training_started": false
+}

@@ -1,6 +1,10 @@
 from __future__ import annotations
 
+import copy
+
 import torch
+import torch.nn.functional as F
+from torch.autograd.graph import saved_tensors_hooks
 
 from src.models.revisitable_sparse_attention.hybrid.attention import (
     AttentionDerivedHybridSparseAttention,
@@ -113,3 +117,83 @@ def test_linear_and_random_variants_keep_exact_budget():
         assert trace.selected_patch_count == 25
         assert trace.indices[0, :, 1:].unique(dim=-1).shape[-1] == 25
         assert trace.full_attention_matrix_materialized is False
+
+
+def _reference_headwise_projection(states: torch.Tensor, projection: torch.nn.Linear, heads: int) -> torch.Tensor:
+    batch, _, length, dim = states.shape
+    full = F.linear(states.reshape(batch * heads * length, dim), projection.weight, projection.bias)
+    full = full.reshape(batch, heads, length, heads, dim // heads)
+    return torch.stack([full[:, head, :, head, :] for head in range(heads)], dim=1)
+
+
+def test_headwise_projection_matches_legacy_diagonal_and_gradients():
+    module = _attention(scorer_mode="cls_attention", selection_mode="topk")
+    torch.manual_seed(123)
+    projection_a = torch.nn.Linear(32, 32)
+    projection_b = copy.deepcopy(projection_a)
+    states_a = torch.randn(2, 4, 7, 32, requires_grad=True)
+    states_b = states_a.detach().clone().requires_grad_(True)
+    actual = module._selected_projection(states_a, projection_a)
+    expected = _reference_headwise_projection(states_b, projection_b, heads=4)
+    assert actual.shape == (2, 4, 7, 8)
+    assert torch.allclose(actual, expected, atol=1e-6, rtol=1e-6)
+    actual.square().sum().backward()
+    expected.square().sum().backward()
+    assert torch.allclose(states_a.grad, states_b.grad, atol=1e-6, rtol=1e-6)
+    assert torch.allclose(projection_a.weight.grad, projection_b.weight.grad, atol=1e-6, rtol=1e-6)
+    assert torch.allclose(projection_a.bias.grad, projection_b.bias.grad, atol=1e-6, rtol=1e-6)
+
+
+def test_selected_gather_does_not_save_full_head_expansion():
+    module = _attention(scorer_mode="cls_attention", selection_mode="hybrid")
+    x = torch.randn(2, 65, 32, requires_grad=True)
+    saved_shapes = []
+
+    def pack(tensor):
+        saved_shapes.append(tuple(tensor.shape))
+        return tensor
+
+    with saved_tensors_hooks(pack, lambda tensor: tensor):
+        module(x).square().mean().backward()
+    assert (2, 4, 65, 32) not in saved_shapes
+
+
+def test_normal_forward_has_no_synchronizing_trace_and_profile_is_explicit():
+    module = _attention(scorer_mode="cls_attention", selection_mode="topk")
+    _, normal_trace = module(torch.randn(1, 25, 32), return_trace=True)
+    assert normal_trace.profiling_enabled is False
+    assert normal_trace.qkv_projection_seconds == 0.0
+    _, profiled_trace = module(torch.randn(1, 25, 32), return_trace=True, profile=True)
+    assert profiled_trace.profiling_enabled is True
+
+
+def test_scoring_ste_adds_selection_path_gradient_with_fixed_indices():
+    ste = _attention(scorer_mode="cls_attention", selection_mode="topk")
+    detached = copy.deepcopy(ste)
+    detached.selection_gradient = "detached"
+    ste.eval()
+    detached.eval()
+    x = torch.randn(1, 33, 32)
+    scores = ste._score(x)
+    ste_indices, ste_gate, *_ = ste.select_indices(x, scores)
+    detached_indices, detached_gate, *_ = detached.select_indices(x, scores.detach())
+    assert torch.equal(ste_indices, detached_indices)
+    ste_gate[:, :, 1:].sum().backward()
+    (detached_gate.sum() + detached.q_proj.weight.sum() * 0.0).backward()
+    assert ste.q_proj.weight.grad is not None
+    assert ste.k_proj.weight.grad is not None
+    assert ste.q_proj.weight.grad.norm() > 0
+    assert detached.q_proj.weight.grad is not None
+    assert detached.q_proj.weight.grad.norm() == 0
+    assert detached.k_proj.weight.grad is None or detached.k_proj.weight.grad.norm() == 0
+
+
+def test_eval_random_stream_uses_slide_layer_head_and_seed():
+    module = _attention(scorer_mode="random", selection_mode="random")
+    module.eval()
+    x = torch.randn(1, 65, 32)
+    _, same_a = module(x, return_trace=True, slide_ids="slide-A")
+    _, same_b = module(x, return_trace=True, slide_ids="slide-A")
+    _, other = module(x, return_trace=True, slide_ids="slide-B")
+    assert torch.equal(same_a.indices, same_b.indices)
+    assert not torch.equal(same_a.random_patch_indices, other.random_patch_indices)

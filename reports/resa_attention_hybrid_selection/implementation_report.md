@@ -29,10 +29,12 @@ The implementation under test is the isolated hybrid module. V0 Reference remain
 The dedicated suite plus the existing hybrid suite passed:
 
 ```text
-28 passed in 3.13s
+33 passed in 3.57s
 ```
 
 Covered checks include forward shapes, CLS retention, exact budget, per-head uniqueness, complement-only random sampling, deterministic eval selection, training-time random resampling, CLS-derived score sensitivity, Q/K finite non-zero gradients, parameter updates, and budget-one dense/sparse forward parity.
+
+The new engineering checks additionally compare the optimized head-wise projection against the legacy diagonal-slice calculation for both forward values and parameter/input gradients, inspect autograd saved tensor shapes for the forbidden `[B,H,N,D]` expansion, compare STE vs detached-score selection-only gradients under fixed indices, verify explicit profiling opt-in, and verify Slide ID/layer/head/seed deterministic random streams.
 
 ## CPU Smoke results
 
@@ -49,13 +51,15 @@ Representative trace shapes (the direct attention smoke input includes CLS in th
 
 For A3, every recorded head had exactly a 50/50 split and `unique_count == total_count`. Every sparse trace reported `full_attention_matrix_materialized=False`.
 
-CUDA profiling is pending because all eight RTX 3090 devices were occupied by other jobs at smoke-test time. The benchmark CSV therefore has `None` for CUDA allocated/reserved memory, rather than claiming a GPU result.
+The process-isolated benchmark runner is now separate from the functional smoke runner. It records inference and training modes independently, warms up before measuring, runs each variant/mode/length in a child process, records dtype/GPU/backend/profiler evidence, and keeps logical attention shape separate from the question of actual matrix materialization. The current `memory_benchmark.csv` is a CPU fallback: 16 rows at length 1k are executed and the remaining requested 4k/8k/16k/32k rows are explicitly marked `skipped_cpu_resource_guard`.
+
+CUDA profiling remains pending because the GPUs were occupied during this audit. The benchmark script is ready to run on an explicitly selected non-interfering GPU; it will not infer a full matrix from logical shape and will report profiler/backend evidence separately.
 
 ## Answers for the next decision
 
 1. **How the new scorer uses attention:** current-layer CLS Q and all patch K produce per-head scaled dot-product logits; Layer 2 repeats this using Layer 1's updated CLS.
 2. **Why no independent Linear scorer is needed for A2/A3:** the score is derived from the same Q/K projections used by the attention layer, so it has no extra scorer network or disconnected importance signal.
 3. **How hybrid avoids duplicates:** learned Top-K is converted into a complement mask; random indices are sampled without replacement only from that complement; CLS is inserted separately.
-4. **Does it really reduce memory:** the implementation removes full Q/V projection before selection and avoids an N×N attention matrix. It still computes all K for CLS scoring and still allocates a full-length scatter buffer, so GPU peak-memory improvement must be measured on an idle GPU before making a quantitative claim.
+4. **Does it really reduce memory:** the implementation removes redundant full D→D Q/K/V projection, avoids the expanded `[B,H,N,D]` gather source, and avoids an N×N attention input. It still computes all K for CLS scoring and still allocates a full-length scatter buffer, so GPU peak-memory improvement must be measured on a non-interfering GPU before making a quantitative claim.
 5. **Ready for the next small experiment:** A2 CLS Attention + Top-K, A3 CLS Attention + Hybrid, and matched V0 Reference are ready for a controlled smoke/pilot comparison with the same 2-layer/8-head/25% protocol.
 6. **Still requiring validation:** idle-GPU allocated/reserved memory, end-to-end GPU latency, multi-seed stability, real-bag behavior on PathBench/TCGA, and the optional four-probe Multi-Query scorer. Multi-Query Mean vs Max remains a design alternative, not a formal variant in this branch.

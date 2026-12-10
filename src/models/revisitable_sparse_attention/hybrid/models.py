@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Any
 
 import torch
@@ -35,11 +36,18 @@ class _HybridBlock(nn.Module):
         self.norm2 = nn.LayerNorm(dim)
         self.mlp = _MLP(dim, mlp_ratio, dropout)
 
-    def forward(self, x: torch.Tensor, *, return_trace: bool = False):
+    def forward(
+        self,
+        x: torch.Tensor,
+        *,
+        return_trace: bool = False,
+        profile: bool = False,
+        slide_ids: Sequence[str] | str | None = None,
+    ):
         if return_trace:
-            attn_out, trace = self.attn(self.norm1(x), return_trace=True)
+            attn_out, trace = self.attn(self.norm1(x), return_trace=True, profile=profile, slide_ids=slide_ids)
         else:
-            attn_out = self.attn(self.norm1(x))
+            attn_out = self.attn(self.norm1(x), profile=profile, slide_ids=slide_ids)
             trace = None
         x = x + attn_out
         x = x + self.mlp(self.norm2(x))
@@ -109,20 +117,35 @@ class HybridRevisitableMIL(nn.Module):
         cls = self.cls_token.expand(x.shape[0], -1, -1)
         return torch.cat([cls, h], dim=1)
 
-    def forward(self, x: torch.Tensor, mask: torch.Tensor | None = None, *, return_trace: bool = False):
+    def forward(
+        self,
+        x: torch.Tensor,
+        mask: torch.Tensor | None = None,
+        *,
+        return_trace: bool = False,
+        profile: bool = False,
+        slide_ids: Sequence[str] | str | None = None,
+    ):
         h = self._prepare(x, mask)
         traces: list[HybridAttentionTrace] = []
         for block in self.blocks:
             if return_trace:
-                h, trace = block(h, return_trace=True)
+                h, trace = block(h, return_trace=True, profile=profile, slide_ids=slide_ids)
                 traces.append(trace)
             else:
-                h = block(h)
+                h = block(h, profile=profile, slide_ids=slide_ids)
         logits = self.classifier(self.norm(h[:, 0]))
         return (logits, traces) if return_trace else logits
 
-    def compute_training_loss(self, y: torch.Tensor, x: torch.Tensor, mask: torch.Tensor | None = None):
-        logits = self(x, mask)
+    def compute_training_loss(
+        self,
+        y: torch.Tensor,
+        x: torch.Tensor,
+        mask: torch.Tensor | None = None,
+        *,
+        slide_ids: Sequence[str] | str | None = None,
+    ):
+        logits = self(x, mask, slide_ids=slide_ids)
         loss = F.cross_entropy(logits, y.reshape(-1).long())
         return logits, loss, {"bag_loss": loss}
 

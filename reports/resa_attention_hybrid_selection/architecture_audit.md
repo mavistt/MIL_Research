@@ -24,3 +24,12 @@
 ## V0 的优化机会
 
 V0 先完整 QKV 再选择，无法把“选择前只计算 K、选择后计算 Q/V”的收益兑现。本轮 V3 保留 per-head gather/scatter/residual 语义，但拆开 Q/K/V：CLS Attention scorer 先计算全部 K 和 CLS Q，选中后复用 K，只对 selected states 做 Q/V projection。
+
+## 本轮工程修复复核
+
+- `hybrid/attention.py::_headwise_projection()` 将 `Linear.weight` 视图为 `[H,d_head,D]`，每个 Head 只执行 `D -> d_head` 的 einsum，并按 Head 切分 bias；不再产生完整 `D -> D` 输出后丢弃其它 Head。
+- selected states 使用 `x[batch_indices, indices]` 的直接 batch/head 索引，只生成 `[B,H,K+1,D]`，不再先构造 `[B,H,N,D]` 的 expanded state source。
+- CLS Attention 路径的全量 K 和 CLS Q 使用同一轮 head-wise projection；selected K 复用全量 K，selected Q/V 只在选择后计算。
+- `_timed(..., enabled=False)` 默认不创建 CUDA Event，也不 synchronize；只有显式 `profile=True` 才允许同步计时。`return_trace=True` 只返回 shape/selection metadata，不隐式打开 profiling。
+- 选择梯度对照支持 `selection_gradient="ste"` 与 `"detached"`，用于隔离证明 STE gate 的额外 scoring gradient。
+- eval random stream 使用 `SelectionSeed + Slide ID + Layer + Head` 的 SHA256 派生 seed；没有 Slide ID 时仍保留确定性 fallback，但正式验证应传入真实 Slide ID。
