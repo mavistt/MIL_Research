@@ -1,0 +1,17 @@
+{
+  "task": "IHC-HER-2",
+  "split_seed": 20261210,
+  "strategy": "patient-level stratified by cohort and numeric label",
+  "ratios": {"train": 0.7, "val": 0.1, "test": 0.2},
+  "totals": {"patients": 675, "slides": 675, "train": 474, "val": 68, "test": 133},
+  "cohort_label_counts": {
+    "NanFang-GC:0": {"train": 120, "val": 17, "test": 34},
+    "NanFang-GC:1": {"train": 20, "val": 3, "test": 5},
+    "YNCH-GC:0": {"train": 119, "val": 17, "test": 34},
+    "YNCH-GC:1": {"train": 55, "val": 8, "test": 15},
+    "YNFirst-GC:0": {"train": 146, "val": 21, "test": 41},
+    "YNFirst-GC:1": {"train": 14, "val": 2, "test": 4}
+  },
+  "patient_leakage": false,
+  "test_used_for_selection": false
+}

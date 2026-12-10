@@ -1,0 +1,306 @@
+{
+  "p95_patch_count": 24930,
+  "max_patch_count": 38573,
+  "rows": [
+    {
+      "attention_shapes": [
+        [
+          1,
+          8,
+          24931,
+          24931
+        ],
+        [
+          1,
+          8,
+          24931,
+          24931
+        ]
+      ],
+      "q_shapes": [
+        [
+          1,
+          8,
+          24930,
+          32
+        ],
+        [
+          1,
+          8,
+          24930,
+          32
+        ]
+      ],
+      "k_shapes": [
+        [
+          1,
+          8,
+          24930,
+          32
+        ],
+        [
+          1,
+          8,
+          24930,
+          32
+        ]
+      ],
+      "v_shapes": [
+        [
+          1,
+          8,
+          24930,
+          32
+        ],
+        [
+          1,
+          8,
+          24930,
+          32
+        ]
+      ],
+      "selected_patch_counts": [
+        24929,
+        24929
+      ],
+      "trace_profile_enabled": false,
+      "variant": "dense",
+      "slide_id": "PA2332711-21-22",
+      "patch_count": 24930,
+      "device": "cuda:0",
+      "gpu_model": "NVIDIA GeForce RTX 3090",
+      "forward_mean_ms": 195.18680637702346,
+      "forward_p95_ms": 192.8234426304698,
+      "training_forward_backward_ms": 6922.193117439747,
+      "peak_allocated_mb_training": 1128.773,
+      "peak_reserved_mb_training": 1204.0,
+      "status": "ok"
+    },
+    {
+      "attention_shapes": [
+        [
+          1,
+          8,
+          38574,
+          38574
+        ],
+        [
+          1,
+          8,
+          38574,
+          38574
+        ]
+      ],
+      "q_shapes": [
+        [
+          1,
+          8,
+          38573,
+          32
+        ],
+        [
+          1,
+          8,
+          38573,
+          32
+        ]
+      ],
+      "k_shapes": [
+        [
+          1,
+          8,
+          38573,
+          32
+        ],
+        [
+          1,
+          8,
+          38573,
+          32
+        ]
+      ],
+      "v_shapes": [
+        [
+          1,
+          8,
+          38573,
+          32
+        ],
+        [
+          1,
+          8,
+          38573,
+          32
+        ]
+      ],
+      "selected_patch_counts": [
+        38572,
+        38572
+      ],
+      "trace_profile_enabled": false,
+      "variant": "dense",
+      "slide_id": "2403842-23-24",
+      "patch_count": 38573,
+      "device": "cuda:0",
+      "gpu_model": "NVIDIA GeForce RTX 3090",
+      "forward_mean_ms": 565.2628317475319,
+      "forward_p95_ms": 563.2869694381952,
+      "training_forward_backward_ms": 18165.20218271762,
+      "peak_allocated_mb_training": 1715.08,
+      "peak_reserved_mb_training": 1806.0,
+      "status": "ok"
+    },
+    {
+      "attention_shapes": [
+        [
+          1,
+          8,
+          6234,
+          6234
+        ],
+        [
+          1,
+          8,
+          6234,
+          6234
+        ]
+      ],
+      "q_shapes": [
+        [
+          1,
+          8,
+          6234,
+          32
+        ],
+        [
+          1,
+          8,
+          6234,
+          32
+        ]
+      ],
+      "k_shapes": [
+        [
+          1,
+          8,
+          6234,
+          32
+        ],
+        [
+          1,
+          8,
+          6234,
+          32
+        ]
+      ],
+      "v_shapes": [
+        [
+          1,
+          8,
+          6234,
+          32
+        ],
+        [
+          1,
+          8,
+          6234,
+          32
+        ]
+      ],
+      "selected_patch_counts": [
+        6233,
+        6233
+      ],
+      "trace_profile_enabled": false,
+      "variant": "v0_reference",
+      "slide_id": "PA2332711-21-22",
+      "patch_count": 24930,
+      "device": "cuda:0",
+      "gpu_model": "NVIDIA GeForce RTX 3090",
+      "forward_mean_ms": 20.639292430132627,
+      "forward_p95_ms": 20.5900389701128,
+      "training_forward_backward_ms": 537.7789922058582,
+      "peak_allocated_mb_training": 1216.298,
+      "peak_reserved_mb_training": 1298.0,
+      "status": "ok"
+    },
+    {
+      "attention_shapes": [
+        [
+          1,
+          8,
+          9645,
+          9645
+        ],
+        [
+          1,
+          8,
+          9645,
+          9645
+        ]
+      ],
+      "q_shapes": [
+        [
+          1,
+          8,
+          9645,
+          32
+        ],
+        [
+          1,
+          8,
+          9645,
+          32
+        ]
+      ],
+      "k_shapes": [
+        [
+          1,
+          8,
+          9645,
+          32
+        ],
+        [
+          1,
+          8,
+          9645,
+          32
+        ]
+      ],
+      "v_shapes": [
+        [
+          1,
+          8,
+          9645,
+          32
+        ],
+        [
+          1,
+          8,
+          9645,
+          32
+        ]
+      ],
+      "selected_patch_counts": [
+        9644,
+        9644
+      ],
+      "trace_profile_enabled": false,
+      "variant": "v0_reference",
+      "slide_id": "2403842-23-24",
+      "patch_count": 38573,
+      "device": "cuda:0",
+      "gpu_model": "NVIDIA GeForce RTX 3090",
+      "forward_mean_ms": 43.55292487889528,
+      "forward_p95_ms": 43.524676002562046,
+      "training_forward_backward_ms": 1064.5242324098945,
+      "peak_allocated_mb_training": 1851.224,
+      "peak_reserved_mb_training": 1944.0,
+      "status": "ok"
+    }
+  ],
+  "no_truncation": true,
+  "budget": 0.25,
+  "layers": 2,
+  "heads": 8
+}

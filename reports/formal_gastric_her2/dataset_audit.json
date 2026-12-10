@@ -1,0 +1,81 @@
+{
+  "task": "IHC-HER-2",
+  "cohorts": [
+    "NanFang-GC",
+    "YNCH-GC",
+    "YNFirst-GC"
+  ],
+  "excluded_cohorts": [
+    "Zhefuyi-GC"
+  ],
+  "records": 675,
+  "matched_records": 675,
+  "matching_errors": [],
+  "cohort_counts": {
+    "NanFang-GC": {
+      "0": 171,
+      "1": 28
+    },
+    "YNCH-GC": {
+      "0": 170,
+      "1": 78
+    },
+    "YNFirst-GC": {
+      "0": 208,
+      "1": 20
+    }
+  },
+  "duplicate_slide_keys": [],
+  "duplicate_patient_count": 0,
+  "inconsistent_patient_labels": {},
+  "label_definition": "Preserve the task CSV numeric class exactly: class 0 -> 0, class 1 -> 1. No biological remapping is inferred.",
+  "feature_registry": {
+    "NanFang-GC": {
+      "xlsx_dataset": "NanFang-GC",
+      "xlsx_feature_path": "/jhcnas7/Pathology/Patches/Gastric/Nanfang_GC",
+      "expected_root": "/jhcnas7/Pathology/Patches/Gastric/Nanfang_GC",
+      "matches_expected_root": true
+    },
+    "YNCH-GC": {
+      "xlsx_dataset": "YNCH-GC",
+      "xlsx_feature_path": "/jhcnas7/Pathology/Patches/Gastric/FUSAN",
+      "expected_root": "/jhcnas7/Pathology/Patches/Gastric/FUSAN",
+      "matches_expected_root": true
+    },
+    "YNFirst-GC": {
+      "xlsx_dataset": "YNFirst-GC",
+      "xlsx_feature_path": "/jhcnas7/Pathology/Patches/Gastric/FUYI",
+      "expected_root": "/jhcnas7/Pathology/Patches/Gastric/FUYI",
+      "matches_expected_root": true
+    }
+  },
+  "foundation_model_evidence": "The task mapping and feature_path.xlsx registry point to the cohort-specific pt_files/uni2 roots; local tensor validation must confirm finite [N,1536] tensors. The .pt payload itself is not self-describing.",
+  "split_seed": 20261210,
+  "split_ratios_target": {
+    "train": 0.7,
+    "val": 0.1,
+    "test": 0.2
+  },
+  "split_counts": {
+    "NanFang-GC|0|test": 34,
+    "NanFang-GC|0|train": 120,
+    "NanFang-GC|0|val": 17,
+    "NanFang-GC|1|test": 5,
+    "NanFang-GC|1|train": 20,
+    "NanFang-GC|1|val": 3,
+    "YNCH-GC|0|test": 34,
+    "YNCH-GC|0|train": 119,
+    "YNCH-GC|0|val": 17,
+    "YNCH-GC|1|test": 15,
+    "YNCH-GC|1|train": 55,
+    "YNCH-GC|1|val": 8,
+    "YNFirst-GC|0|test": 41,
+    "YNFirst-GC|0|train": 146,
+    "YNFirst-GC|0|val": 21,
+    "YNFirst-GC|1|test": 4,
+    "YNFirst-GC|1|train": 14,
+    "YNFirst-GC|1|val": 2
+  },
+  "patient_count": 675,
+  "manifest": "reports/formal_gastric_her2/dataset_manifest.csv"
+}
